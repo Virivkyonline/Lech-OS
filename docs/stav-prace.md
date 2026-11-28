@@ -479,6 +479,10 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    zoznam známych spojení nového základu `spec/povolene-spojenia-gos.txt` (servery GrapheneOS, operátor SIM);
    audit ho použije pri `gos.sh`. Ostáva zmerať, kam sa pripája `com.google.android.euicc` pri zapnutej
    podpore (dlhší záznam, nie súrne), a meranie mimo telefónu.
+   28. 11.: otázka vlastníka na Pixel 11 Pro 1 TB. Podľa webu (neoficiálne zdroje, november 2026) základ
+   GrapheneOS Pixel 11 zatiaľ oficiálne nepodporuje (chýbalo označovanie pamäte MTE; podpora sa čaká do konca
+   decembra 2026) – LECH OS naň teda dnes nahrať nevieme. Odomknutie bootloadera na predajných kusoch
+   nepotvrdené; verzie viazané na operátora ho nemajú. Pred kúpou overiť na grapheneos.org.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
