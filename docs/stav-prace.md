@@ -488,6 +488,12 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    s ostrými kľúčmi namiesto skúšobných (`~/lech-keys/test`) a ich zálohu, server aktualizácií (dnes len káblom),
    postup nahrania a zamknutia pre nové kusy, právne preverenie (záruka, značky Google/Pixel, šírenie
    ovládačov výrobcu, text o Aurora Store), meranie súkromia zvonku.
+   28. 11.: vlastník kúpil zostavu na server (objednávka z 27. 11.): Ryzen 9 9900X (12 jadier), 64 GB DDR5,
+   doska Gigabyte B650 Gaming X AX V2, zdroj Seasonic 750 W, skrinka Fractal Pop Silent, disk Seagate IronWolf
+   8 TB, záložný zdroj CyberPower 900 VA; druhá objednávka (iný predajca) – obsah neznámy. V zozname nevidno
+   SSD (NVMe) ani chladič procesora – overiť. Navrhovaná úloha stroja: zostavovanie LECH OS na natívnom Ubuntu
+   (namiesto WSL na notebooku), zálohy a archív na 8 TB disku; balíky aktualizácií zákazníkom z hostingu
+   (IONOS/Cloudflare), nie z domáceho stroja; podpisové kľúče nie na stroji dostupnom z internetu.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
