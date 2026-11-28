@@ -483,6 +483,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    GrapheneOS Pixel 11 zatiaľ oficiálne nepodporuje (chýbalo označovanie pamäte MTE; podpora sa čaká do konca
    decembra 2026) – LECH OS naň teda dnes nahrať nevieme. Odomknutie bootloadera na predajných kusoch
    nepotvrdené; verzie viazané na operátora ho nemajú. Pred kúpou overiť na grapheneos.org.
+   28. 11.: zámer vlastníka – kupovať telefóny, na ktoré LECH OS vieme nahrať (Pixely podporované základom),
+   a predávať ich s prirážkou ~200 € na kus. Pred prvým predajom treba: ostrú zostavu (`user`, nie `userdebug`)
+   s ostrými kľúčmi namiesto skúšobných (`~/lech-keys/test`) a ich zálohu, server aktualizácií (dnes len káblom),
+   postup nahrania a zamknutia pre nové kusy, právne preverenie (záruka, značky Google/Pixel, šírenie
+   ovládačov výrobcu, text o Aurora Store), meranie súkromia zvonku.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
