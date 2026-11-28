@@ -490,8 +490,8 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    ovládačov výrobcu, text o Aurora Store), meranie súkromia zvonku.
    28. 11.: vlastník kúpil zostavu na server (objednávka z 27. 11.): Ryzen 9 9900X (12 jadier), 64 GB DDR5,
    doska Gigabyte B650 Gaming X AX V2, zdroj Seasonic 750 W, skrinka Fractal Pop Silent, disk Seagate IronWolf
-   8 TB, záložný zdroj CyberPower 900 VA; druhá objednávka (iný predajca) – obsah neznámy. V zozname nevidno
-   SSD (NVMe) ani chladič procesora – overiť. Navrhovaná úloha stroja: zostavovanie LECH OS na natívnom Ubuntu
+   8 TB, záložný zdroj CyberPower 900 VA; druhá objednávka: 2× SSD Samsung 990 PRO 2 TB (NVMe, s chladičom) a chladič
+   procesora Arctic Freezer 36 – zostava je tým úplná. Navrhovaná úloha stroja: zostavovanie LECH OS na natívnom Ubuntu
    (namiesto WSL na notebooku), zálohy a archív na 8 TB disku; balíky aktualizácií zákazníkom z hostingu
    (IONOS/Cloudflare), nie z domáceho stroja; podpisové kľúče nie na stroji dostupnom z internetu.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
