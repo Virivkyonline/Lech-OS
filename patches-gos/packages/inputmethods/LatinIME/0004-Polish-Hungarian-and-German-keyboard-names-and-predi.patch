@@ -1,0 +1,109 @@
+From e6223c000915d3573316c0e2e1301dbe009ba672 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Polish, Hungarian and German keyboard names and predictive
+ text switch
+
+The keyboard is named without Android (AOSP) and the predictive text switch is translated.
+---
+ java/res/values-de/lech_strings.xml    | 6 ++++++
+ java/res/values-de/strings-appname.xml | 8 ++++----
+ java/res/values-hu/lech_strings.xml    | 6 ++++++
+ java/res/values-hu/strings-appname.xml | 8 ++++----
+ java/res/values-pl/lech_strings.xml    | 6 ++++++
+ java/res/values-pl/strings-appname.xml | 8 ++++----
+ 6 files changed, 30 insertions(+), 12 deletions(-)
+ create mode 100644 java/res/values-de/lech_strings.xml
+ create mode 100644 java/res/values-hu/lech_strings.xml
+ create mode 100644 java/res/values-pl/lech_strings.xml
+
+diff --git a/java/res/values-de/lech_strings.xml b/java/res/values-de/lech_strings.xml
+new file mode 100644
+index 0000000..eb75522
+--- /dev/null
++++ b/java/res/values-de/lech_strings.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: German texts of the predictive text switch. -->
++<resources>
++    <string name="lech_predictive_text">Textvorschläge</string>
++    <string name="lech_predictive_text_summary">Wörter beim Tippen vorschlagen</string>
++</resources>
+diff --git a/java/res/values-de/strings-appname.xml b/java/res/values-de/strings-appname.xml
+index cb5dc34..b376ac1 100644
+--- a/java/res/values-de/strings-appname.xml
++++ b/java/res/values-de/strings-appname.xml
+@@ -20,8 +20,8 @@
+ 
+ <resources xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="english_ime_name" msgid="4475547506953371028">"Android-Tastatur (AOSP)"</string>
+-    <string name="spell_checker_service_name" msgid="7417621022652876777">"Android-Rechtschreibprüfung (AOSP)"</string>
+-    <string name="english_ime_settings" msgid="1497566567404939275">"Android-Tastatureinstellungen (AOSP)"</string>
+-    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Einstellungen für die Android-Rechtschreibprüfung (AOSP)"</string>
++    <string name="english_ime_name" msgid="4475547506953371028">"Tastatur"</string>
++    <string name="spell_checker_service_name" msgid="7417621022652876777">"Rechtschreibprüfung"</string>
++    <string name="english_ime_settings" msgid="1497566567404939275">"Tastatureinstellungen"</string>
++    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Einstellungen für die Rechtschreibprüfung"</string>
+ </resources>
+diff --git a/java/res/values-hu/lech_strings.xml b/java/res/values-hu/lech_strings.xml
+new file mode 100644
+index 0000000..193f56d
+--- /dev/null
++++ b/java/res/values-hu/lech_strings.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Hungarian texts of the predictive text switch. -->
++<resources>
++    <string name="lech_predictive_text">Prediktív szövegbevitel</string>
++    <string name="lech_predictive_text_summary">Szavak felajánlása írás közben</string>
++</resources>
+diff --git a/java/res/values-hu/strings-appname.xml b/java/res/values-hu/strings-appname.xml
+index 42515a0..400a36c 100644
+--- a/java/res/values-hu/strings-appname.xml
++++ b/java/res/values-hu/strings-appname.xml
+@@ -20,8 +20,8 @@
+ 
+ <resources xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="english_ime_name" msgid="4475547506953371028">"Android-billentyűzet (AOSP)"</string>
+-    <string name="spell_checker_service_name" msgid="7417621022652876777">"Androidos helyesírás-ellenőrző (AOSP)"</string>
+-    <string name="english_ime_settings" msgid="1497566567404939275">"Android-billentyűzet beállításai (AOSP)"</string>
+-    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Androidos helyesírás-ellenőrző beállításai (AOSP)"</string>
++    <string name="english_ime_name" msgid="4475547506953371028">"Billentyűzet"</string>
++    <string name="spell_checker_service_name" msgid="7417621022652876777">"Helyesírás-ellenőrző"</string>
++    <string name="english_ime_settings" msgid="1497566567404939275">"Billentyűzet beállításai"</string>
++    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Helyesírás-ellenőrző beállításai"</string>
+ </resources>
+diff --git a/java/res/values-pl/lech_strings.xml b/java/res/values-pl/lech_strings.xml
+new file mode 100644
+index 0000000..c460b6a
+--- /dev/null
++++ b/java/res/values-pl/lech_strings.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Polish texts of the predictive text switch. -->
++<resources>
++    <string name="lech_predictive_text">Tekst przewidywany</string>
++    <string name="lech_predictive_text_summary">Podpowiadaj słowa podczas pisania</string>
++</resources>
+diff --git a/java/res/values-pl/strings-appname.xml b/java/res/values-pl/strings-appname.xml
+index eae1ea4..7dac090 100644
+--- a/java/res/values-pl/strings-appname.xml
++++ b/java/res/values-pl/strings-appname.xml
+@@ -20,8 +20,8 @@
+ 
+ <resources xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="english_ime_name" msgid="4475547506953371028">"Klawiatura Android (AOSP)"</string>
+-    <string name="spell_checker_service_name" msgid="7417621022652876777">"Sprawdzanie pisowni w Androidzie (AOSP)"</string>
+-    <string name="english_ime_settings" msgid="1497566567404939275">"Ustawienia klawiatury Android (AOSP)"</string>
+-    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Ustawienia sprawdzania pisowni w Androidzie (AOSP)"</string>
++    <string name="english_ime_name" msgid="4475547506953371028">"Klawiatura"</string>
++    <string name="spell_checker_service_name" msgid="7417621022652876777">"Sprawdzanie pisowni"</string>
++    <string name="english_ime_settings" msgid="1497566567404939275">"Ustawienia klawiatury"</string>
++    <string name="android_spell_checker_settings" msgid="2821003654878860820">"Ustawienia sprawdzania pisowni"</string>
+ </resources>
+-- 
+2.43.0
+

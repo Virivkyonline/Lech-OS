@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galéria</string>
+    <string name="subtitle">Fotók és videók</string>
+    <string name="chip_photos">Fotók</string>
+    <string name="chip_albums">Albumok</string>
+    <string name="chip_videos">Videók</string>
+    <string name="chip_favorites">Kedvencek</string>
+    <string name="nav_gallery">Galéria</string>
+    <string name="nav_share">Megosztás</string>
+    <string name="nav_edit">Szerkesztés</string>
+    <string name="nav_trash">Kuka</string>
+    <string name="nav_more">Több</string>
+    <string name="today">Ma</string>
+    <string name="yesterday">Tegnap</string>
+    <string name="items" formatted="false">Elemek: %d</string>
+    <string name="search_hint">Albumok és fájlok keresése</string>
+    <string name="search">Keresés</string>
+    <string name="camera">Kamera</string>
+    <string name="more">Továbbiak</string>
+    <string name="back">Vissza</string>
+    <string name="empty_photos">Még nincsenek fotók és videók</string>
+    <string name="empty_photos_text">A kamerával készített fotók itt jelennek meg.</string>
+    <string name="empty_albums">Nincsenek albumok</string>
+    <string name="empty_videos">Nincsenek videók</string>
+    <string name="empty_favorites">Nincsenek kedvencek. A fotót a csillaggal jelölheti meg.</string>
+    <string name="empty_trash">A kuka üres</string>
+    <string name="empty_search">Nincs találat</string>
+    <string name="trash_title">Kuka</string>
+    <string name="trash_info">A kukában lévő elemek 30 nap után törlődnek.</string>
+    <string name="permission_needed">A Galériának hozzáférésre van szüksége a fotókhoz és videókhoz.</string>
+    <string name="permission_grant">Hozzáférés engedélyezése</string>
+    <string name="select_first">Fotót hosszan nyomva jelölhet ki.</string>
+    <string name="select_one">Szerkesztéshez válasszon ki egy fotót.</string>
+    <string name="selected" formatted="false">Kijelölve: %d</string>
+    <string name="select_all">Összes kijelölése</string>
+    <string name="cancel_selection">Kijelölés törlése</string>
+    <string name="add_favorite">Hozzáadás a kedvencekhez</string>
+    <string name="remove_favorite">Eltávolítás a kedvencek közül</string>
+    <string name="restore">Visszaállítás</string>
+    <string name="delete_forever">Végleges törlés</string>
+    <string name="empty_trash_action">Kuka ürítése</string>
+    <string name="move_to_trash">Áthelyezés a kukába</string>
+    <string name="rotate">Forgatás</string>
+    <string name="save_copy">Másolat mentése</string>
+    <string name="saved">Másolatként mentve</string>
+    <string name="save_failed">Nem sikerült menteni</string>
+    <string name="edit_video">Csak fotók szerkeszthetők.</string>
+    <string name="details">Részletek</string>
+    <string name="file_name">Név</string>
+    <string name="file_date">Dátum</string>
+    <string name="file_size">Méret</string>
+    <string name="file_resolution">Felbontás</string>
+    <string name="file_album">Album</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Mégse</string>
+    <string name="no_app">Ehhez a művelethez nincs alkalmazás.</string>
+    <string name="cannot_open">A fájl nem nyitható meg.</string>
+    <string name="sort_newest">Legújabb elöl</string>
+    <string name="sort_oldest">Legrégebbi elöl</string>
+    <string name="play">Lejátszás</string>
+</resources>

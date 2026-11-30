@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kamera</string>
+    <string name="mode_photo">FOTO</string>
+    <string name="mode_video">VIDEO</string>
+    <string name="shutter">Foto aufnehmen</string>
+    <string name="record">Video aufnehmen</string>
+    <string name="stop">Aufnahme beenden</string>
+    <string name="switch_camera">Kamera wechseln</string>
+    <string name="flash">Blitz</string>
+    <string name="grid">Raster</string>
+    <string name="timer">Selbstauslöser</string>
+    <string name="last_photo">Letztes Foto</string>
+    <string name="permission_needed">Die Kamera benötigt Zugriff auf Kamera und Mikrofon (für Videos).</string>
+    <string name="permission_grant">Zugriff erlauben</string>
+    <string name="saved">Gespeichert</string>
+    <string name="save_failed">Foto konnte nicht gespeichert werden.</string>
+    <string name="camera_error">Kamera nicht verfügbar.</string>
+    <string name="video_failed">Video konnte nicht aufgenommen werden.</string>
+    <string name="back">Zurück</string>
+    <string name="qr_code">QR-Code</string>
+    <string name="qr_link">QR-Code · Link</string>
+    <string name="qr_wifi">QR-Code · WLAN</string>
+    <string name="qr_phone">QR-Code · Telefonnummer</string>
+    <string name="qr_mail">QR-Code · E-Mail</string>
+    <string name="qr_text">QR-Code · Text</string>
+    <string name="qr_open">Öffnen</string>
+    <string name="qr_connect">Verbinden</string>
+    <string name="qr_call">Anrufen</string>
+    <string name="qr_write">Schreiben</string>
+    <string name="qr_copy">Kopieren</string>
+    <string name="qr_copy_password">Passwort kopieren</string>
+    <string name="qr_close">Schließen</string>
+    <string name="qr_no_app">Keine App kann das öffnen.</string>
+    <string name="qr_wifi_manual">Dieses Netzwerk muss manuell in den WLAN-Einstellungen hinzugefügt werden.</string>
+</resources>

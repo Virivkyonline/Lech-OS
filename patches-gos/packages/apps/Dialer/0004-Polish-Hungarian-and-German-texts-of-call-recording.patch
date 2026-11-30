@@ -1,0 +1,144 @@
+From 934fb9c65798fd0cf791bf747b33798eec959c57 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Polish, Hungarian and German texts of call recording
+
+Translations of the call recording and automatic recording texts.
+---
+ .../impl/res/values-de/strings_lech.xml       |  9 +++++++++
+ .../impl/res/values-hu/strings_lech.xml       |  9 +++++++++
+ .../impl/res/values-pl/strings_lech.xml       |  9 +++++++++
+ .../incallui/res/values-de/strings_ext.xml    | 19 +++++++++++++++++++
+ .../incallui/res/values-hu/strings_ext.xml    | 19 +++++++++++++++++++
+ .../incallui/res/values-pl/strings_ext.xml    | 19 +++++++++++++++++++
+ 6 files changed, 84 insertions(+)
+ create mode 100644 java/com/android/incallui/incall/impl/res/values-de/strings_lech.xml
+ create mode 100644 java/com/android/incallui/incall/impl/res/values-hu/strings_lech.xml
+ create mode 100644 java/com/android/incallui/incall/impl/res/values-pl/strings_lech.xml
+ create mode 100644 java/com/android/incallui/res/values-de/strings_ext.xml
+ create mode 100644 java/com/android/incallui/res/values-hu/strings_ext.xml
+ create mode 100644 java/com/android/incallui/res/values-pl/strings_ext.xml
+
+diff --git a/java/com/android/incallui/incall/impl/res/values-de/strings_lech.xml b/java/com/android/incallui/incall/impl/res/values-de/strings_lech.xml
+new file mode 100644
+index 0000000..68b4155
+--- /dev/null
++++ b/java/com/android/incallui/incall/impl/res/values-de/strings_lech.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: German texts of automatic call recording (the base has them in English only). -->
++<resources>
++  <string name="auto_call_recording_started_message">Automatische Anrufaufzeichnung ist aktiviert</string>
++  <string name="auto_call_recording_will_start_message">Der Anruf wird automatisch aufgezeichnet</string>
++  <string name="auto_call_recording_mic_permission_message">Zugriff auf das Mikrofon erforderlich</string>
++  <string name="auto_call_recording_contacts_permission_message">Zugriff auf Kontakte erforderlich</string>
++  <string name="auto_call_recording_permissions_message">Mikrofon und Kontakte erforderlich</string>
++</resources>
+diff --git a/java/com/android/incallui/incall/impl/res/values-hu/strings_lech.xml b/java/com/android/incallui/incall/impl/res/values-hu/strings_lech.xml
+new file mode 100644
+index 0000000..9727d1a
+--- /dev/null
++++ b/java/com/android/incallui/incall/impl/res/values-hu/strings_lech.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Hungarian texts of automatic call recording (the base has them in English only). -->
++<resources>
++  <string name="auto_call_recording_started_message">Az automatikus hívásrögzítés be van kapcsolva</string>
++  <string name="auto_call_recording_will_start_message">A hívás rögzítése automatikusan történik</string>
++  <string name="auto_call_recording_mic_permission_message">Hozzáférés szükséges a mikrofonhoz</string>
++  <string name="auto_call_recording_contacts_permission_message">Hozzáférés szükséges a névjegyekhez</string>
++  <string name="auto_call_recording_permissions_message">Mikrofon és névjegyek szükségesek</string>
++</resources>
+diff --git a/java/com/android/incallui/incall/impl/res/values-pl/strings_lech.xml b/java/com/android/incallui/incall/impl/res/values-pl/strings_lech.xml
+new file mode 100644
+index 0000000..e6422e3
+--- /dev/null
++++ b/java/com/android/incallui/incall/impl/res/values-pl/strings_lech.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Polish texts of automatic call recording (the base has them in English only). -->
++<resources>
++  <string name="auto_call_recording_started_message">Automatyczne nagrywanie rozmowy jest włączone</string>
++  <string name="auto_call_recording_will_start_message">Rozmowa zostanie nagrana automatycznie</string>
++  <string name="auto_call_recording_mic_permission_message">Wymagany jest dostęp do mikrofonu</string>
++  <string name="auto_call_recording_contacts_permission_message">Wymagany jest dostęp do kontaktów</string>
++  <string name="auto_call_recording_permissions_message">Wymagany jest mikrofon i kontakty</string>
++</resources>
+diff --git a/java/com/android/incallui/res/values-de/strings_ext.xml b/java/com/android/incallui/res/values-de/strings_ext.xml
+new file mode 100644
+index 0000000..26e7db3
+--- /dev/null
++++ b/java/com/android/incallui/res/values-de/strings_ext.xml
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: German texts of call recording (the base has them in English only). -->
++<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <string name="call_recording_failed_message">Anrufaufzeichnung konnte nicht gestartet werden</string>
++    <string name="call_recording_error_title">Anrufaufzeichnung fehlgeschlagen</string>
++    <string name="call_recording_error_message">Die Anrufaufzeichnung wurde wegen eines Fehlers beendet</string>
++    <string name="call_recording_file_location">Die Anrufaufzeichnung wurde in <xliff:g id="filename">%1$s</xliff:g> gespeichert</string>
++    <string name="call_recording_permission_required_title">Mikrofonberechtigung erforderlich</string>
++    <string name="call_recording_permission_required_message">Die Anrufaufzeichnung benötigt Zugriff auf das Mikrofon. Erlauben Sie ihn in den Einstellungen und versuchen Sie es erneut.</string>
++    <string name="call_recording_permission_open_settings">Einstellungen öffnen</string>
++    <string name="call_recording_unlock_to_record_message">Telefon entsperren, um Anrufe aufzuzeichnen</string>
++    <string name="onscreenCallRecordText">Anruf aufzeichnen</string>
++    <string name="onscreenCallRecordingText">Aufzeichnung – <xliff:g id="duration" example="00:10">%1$s</xliff:g></string>
++    <string name="onscreenStopCallRecordText">Aufzeichnung beenden</string>
++    <string name="call_recording_warning_settings_title">Hinweis zur Anrufaufzeichnung</string>
++    <string name="recording_time_text">Aufzeichnung</string>
++    <string name="recording_warning_title">Anrufaufzeichnung aktivieren?</string>
++    <string name="recording_warning_text">Hinweis: Für die Einhaltung aller Gesetze, Vorschriften und Regeln, die für die Aufzeichnung von Anrufen sowie die Verwendung oder Weitergabe der Aufzeichnungen gelten, sind Sie in vollem Umfang selbst verantwortlich. Mit der weiteren Nutzung der Anrufaufzeichnung bestätigen Sie, dass Sie diesen Hinweis gelesen haben und dass LECH OS keine Verantwortung für etwaige Folgen der Nutzung der Anrufaufzeichnung trägt.</string>
++</resources>
+diff --git a/java/com/android/incallui/res/values-hu/strings_ext.xml b/java/com/android/incallui/res/values-hu/strings_ext.xml
+new file mode 100644
+index 0000000..e972901
+--- /dev/null
++++ b/java/com/android/incallui/res/values-hu/strings_ext.xml
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Hungarian texts of call recording (the base has them in English only). -->
++<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <string name="call_recording_failed_message">Nem sikerült elindítani a hívásrögzítést</string>
++    <string name="call_recording_error_title">A hívásrögzítés sikertelen</string>
++    <string name="call_recording_error_message">A hívásrögzítés hiba miatt leállt</string>
++    <string name="call_recording_file_location">A hívásfelvétel mentési helye: <xliff:g id="filename">%1$s</xliff:g></string>
++    <string name="call_recording_permission_required_title">Mikrofonengedély szükséges</string>
++    <string name="call_recording_permission_required_message">A hívásrögzítéshez hozzáférés kell a mikrofonhoz. Engedélyezze a Beállításokban, majd próbálja újra.</string>
++    <string name="call_recording_permission_open_settings">Beállítások megnyitása</string>
++    <string name="call_recording_unlock_to_record_message">Hívásrögzítéshez oldja fel a telefont</string>
++    <string name="onscreenCallRecordText">Hívás rögzítése</string>
++    <string name="onscreenCallRecordingText">Rögzítés – <xliff:g id="duration" example="00:10">%1$s</xliff:g></string>
++    <string name="onscreenStopCallRecordText">Rögzítés leállítása</string>
++    <string name="call_recording_warning_settings_title">Figyelmeztetés a hívásrögzítéshez</string>
++    <string name="recording_time_text">Rögzítés</string>
++    <string name="recording_warning_title">Bekapcsolja a hívásrögzítést?</string>
++    <string name="recording_warning_text">Figyelmeztetés: A hívások rögzítésére, valamint a felvételek felhasználására vagy terjesztésére vonatkozó összes törvény, előírás és szabály betartásáért teljes mértékben Ön felel. A hívásrögzítés további használatával megerősíti, hogy elolvasta ezt a figyelmeztetést, és hogy a LECH OS nem vállal semmilyen felelősséget a hívásrögzítési funkció használatának esetleges következményeiért.</string>
++</resources>
+diff --git a/java/com/android/incallui/res/values-pl/strings_ext.xml b/java/com/android/incallui/res/values-pl/strings_ext.xml
+new file mode 100644
+index 0000000..3bcb834
+--- /dev/null
++++ b/java/com/android/incallui/res/values-pl/strings_ext.xml
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Polish texts of call recording (the base has them in English only). -->
++<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <string name="call_recording_failed_message">Nie udało się rozpocząć nagrywania rozmowy</string>
++    <string name="call_recording_error_title">Nagrywanie rozmowy nie powiodło się</string>
++    <string name="call_recording_error_message">Nagrywanie rozmowy zostało zatrzymane z powodu błędu</string>
++    <string name="call_recording_file_location">Nagranie rozmowy zapisano w <xliff:g id="filename">%1$s</xliff:g></string>
++    <string name="call_recording_permission_required_title">Wymagane jest uprawnienie do mikrofonu</string>
++    <string name="call_recording_permission_required_message">Nagrywanie rozmów wymaga dostępu do mikrofonu. Zezwól na niego w Ustawieniach i spróbuj ponownie.</string>
++    <string name="call_recording_permission_open_settings">Otwórz ustawienia</string>
++    <string name="call_recording_unlock_to_record_message">Aby nagrywać rozmowy, odblokuj telefon</string>
++    <string name="onscreenCallRecordText">Nagraj rozmowę</string>
++    <string name="onscreenCallRecordingText">Nagrywanie – <xliff:g id="duration" example="00:10">%1$s</xliff:g></string>
++    <string name="onscreenStopCallRecordText">Zatrzymaj nagrywanie</string>
++    <string name="call_recording_warning_settings_title">Ostrzeżenie dotyczące nagrywania rozmów</string>
++    <string name="recording_time_text">Nagrywanie</string>
++    <string name="recording_warning_title">Włączyć nagrywanie rozmów?</string>
++    <string name="recording_warning_text">Uwaga: pełną odpowiedzialność za przestrzeganie wszystkich przepisów prawa, regulacji i zasad dotyczących nagrywania rozmów oraz wykorzystywania lub rozpowszechniania nagrań ponosisz Ty. Dalsze korzystanie z nagrywania rozmów oznacza potwierdzenie, że zapoznano się z tym ostrzeżeniem i że LECH OS nie ponosi żadnej odpowiedzialności za ewentualne skutki korzystania z funkcji nagrywania rozmów.</string>
++</resources>
+-- 
+2.43.0
+

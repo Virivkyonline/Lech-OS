@@ -1,0 +1,544 @@
+From 7cfc3bad648ecaa8e9568e7a04ee644b993c5d48 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Google zone settings of LECH OS: Polish, Hungarian and German
+ texts
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Translations of the Slovak texts; the app is named Strefa Google, Google zóna and Google-Zone.
+---
+ res/values-de/strings.xml | 168 ++++++++++++++++++++++++++++++++++++++
+ res/values-hu/strings.xml | 168 ++++++++++++++++++++++++++++++++++++++
+ res/values-pl/strings.xml | 168 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 504 insertions(+)
+ create mode 100644 res/values-de/strings.xml
+ create mode 100644 res/values-hu/strings.xml
+ create mode 100644 res/values-pl/strings.xml
+
+diff --git a/res/values-de/strings.xml b/res/values-de/strings.xml
+new file mode 100644
+index 0000000..b31b83e
+--- /dev/null
++++ b/res/values-de/strings.xml
+@@ -0,0 +1,168 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- German texts of LECH OS. "Sandboxed Google Play" is called "Zóna Google" in LECH OS. -->
++<resources>
++    <string name="app_name">Google-Zone</string>
++    <string name="activity_name">Google-Zone</string>
++    <string name="reroute_location_requests_to_os_apis">Standortanfragen beantwortet das System, nicht Google</string>
++    <string name="open_app_info">App-Info öffnen</string>
++    <string name="open_settings">Einstellungen öffnen</string>
++    <string name="persistent_fg_service_notif">Google-Zone wird ausgeführt</string>
++
++    <string name="usage_guide">Anleitung</string>
++    <string name="play_services">Play-Dienste</string>
++    <string name="play_services_special_permissions">Sonderberechtigungen der Play-Dienste</string>
++    <string name="play_services_special_permissions_summary">SIM-Authentifizierung, RCS-Aktivierung</string>
++    <string name="play_store">Play Store</string>
++    <string name="android_auto">Android Auto</string>
++    <string name="google_settings">Google-Einstellungen</string>
++    <string name="component_system_settings">%s – App-Info</string>
++    <string name="gms_network_location_opt_in">Google-Standortgenauigkeit</string>
++    <string name="no_gms_network_location">Der Standortdienst von Google ist deaktiviert. Tippen Sie auf „%1$s“, um mehr zu erfahren.\nWenn Sie ihn deaktiviert lassen, sollten Sie die Option „%2$s“ aktivieren – Apps funktionieren dann besser.</string>
++    <string name="revoke_location_permission">Den Play-Diensten die Berechtigung „Standort“ entziehen.</string>
++
++    <string name="play_services_settings">Play-Dienste – App-Info</string>
++    <string name="play_store_settings">Play Store – App-Info</string>
++
++    <string name="potential_issues">Mögliche Probleme</string>
++
++    <string name="geolocation">Standortbestimmung</string>
++    <string name="location_access_is_off_for_all_apps">Der Standortzugriff ist für alle Apps deaktiviert.</string>
++    <string name="location_settings">Standorteinstellungen</string>
++    <string name="location_redirection_extra_permissions">Standortanfragen beantwortet das System, die Play-Dienste haben aber weiterhin die Berechtigung „Standort“.</string>
++    <string name="play_services_no_location_permission">Die Play-Dienste benötigen die Berechtigung „Standort“ mit der Einstellung „%s“ und die aktivierte Option „Genauen Standort verwenden“.</string>
++    <string name="play_services_no_wifi_control_appop">Die Play-Dienste benötigen die Berechtigung „WLAN-Steuerung“ für die Suche nach WLAN-Netzwerken, anhand derer der Standort geschätzt wird.\nDie Berechtigung wird unter Einstellungen ⮕ Apps ⮕ Spezieller App-Zugriff ⮕ WLAN-Steuerung aktiviert.</string>
++    <string name="play_services_no_ble_location">Die Standortbestimmung per Bluetooth-Suche erfordert die Berechtigung „Geräte in der Nähe“.</string>
++    <string name="always_on_scanning_settings">Einstellungen für die ständige Suche</string>
++    <string name="always_on_wifi_scanning_disabled">Die ständige WLAN-Suche ist deaktiviert.</string>
++    <string name="always_on_bluetooth_scanning_disabled">Die ständige Bluetooth-Suche ist deaktiviert.</string>
++
++    <string name="push_notifications">App-Benachrichtigungen (Push)</string>
++    <string name="play_services_no_battery_exemption">Wenn das Telefon nicht verwendet wird, werden Benachrichtigungen zugunsten der Akkulaufzeit verzögert.\nUm sie schneller zu erhalten, stellen Sie in der App-Info der Play-Dienste „Akkunutzung“ auf „Uneingeschränkt“.</string>
++
++    <string name="pending_play_store_update_notif_title">Play Store muss %1$s aktualisieren</string>
++    <string name="pending_play_store_update_notif_text">Wir empfehlen, dies zu erlauben. Zum Fortfahren tippen.</string>
++    <string name="play_store_pending_user_action_notif">Im Play Store ist eine Bestätigung erforderlich</string>
++    <string name="missing_permission">Fehlende Berechtigung</string>
++    <string name="missing_optional_permission">Fehlende optionale Berechtigung</string>
++    <string name="missing_app">Fehlende App</string>
++    <string name="play_store_missing_obb_permission_notif">Zum Installieren dieser App benötigt der Play Store Zugriff auf den Ordner Android/obb</string>
++
++    <string name="missing_permission_nearby_exposurenotifications">Die Play-Dienste benötigen die Berechtigung „Geräte in der Nähe“, um Benachrichtigungen zu möglichen Ansteckungen zu aktivieren</string>
++    <string name="missing_permission_nearby_NearbyShare">Die Play-Dienste benötigen die Berechtigung „Geräte in der Nähe“ für das Teilen in der Nähe</string>
++
++    <string name="notif_ch_missing_play_games_app">Die App Play Spiele fehlt</string>
++    <string name="missing_play_games_app">%1$s benötigt die App Play Spiele</string>
++    <string name="install">Installieren</string>
++
++    <string name="notif_channel_bg_activity_start">Anfrage zum Anzeigen eines Bildschirms</string>
++    <string name="notif_bg_activity_start">%s muss einen Bildschirm anzeigen. Zum Erlauben tippen</string>
++
++    <string name="notif_gmscore_missing_nearby_devices_perm_generic">Die Play-Dienste benötigen die Berechtigung „Geräte in der Nähe“</string>
++
++    <string name="notif_missing_nofications_perm">%1$s wollte eine Benachrichtigung anzeigen</string>
++
++    <string name="notif_ch_app_crash">App-Absturz</string>
++    <string name="notif_gms_crash_title">%1$s ist abgestürzt</string>
++    <string name="notif_gms_crash_text">Für Details tippen</string>
++    <string name="notif_gms_crash_report">An Entwickler melden</string>
++
++    <string name="notif_gmscore_power_exemption">Benachrichtigungen werden verzögert, da die Play-Dienste nicht dauerhaft im Hintergrund laufen dürfen. Zum Beheben tippen.</string>
++    <string name="notif_gmscore_background_data_exemption">Benachrichtigungen werden verzögert, da die Play-Dienste im Hintergrund keine mobilen Daten nutzen dürfen. Tippen öffnet die Einstellungen der Play-Dienste, wo sich auch die mobile Datennutzung befindet.</string>
++    <string name="dont_show_again">Nicht mehr anzeigen</string>
++
++    <string name="missing_speech_services">Diese App benötigt die Komponente „Sprachdienste“</string>
++
++    <string name="notif_contacts_sync_prompt">Zum Synchronisieren der Kontakte aus dem Google-Konto benötigen die Play-Dienste die Berechtigung „Kontakte“. Tippen öffnet die Einstellungen.</string>
++
++    <string name="notif_screen_capture_is_running">Bildschirmaufnahme läuft</string>
++
++    <string name="notif_GmsCore_missing_nearby_devices_perm_generic">%1$s erfordert, dass die Play-Dienste die Berechtigung „Geräte in der Nähe“ haben</string>
++
++    <string name="notif_android_auto_needs_baseline_perms_title">Android Auto muss eingerichtet werden</string>
++    <string name="notif_android_auto_needs_baseline_perms_text">Öffnen Sie Einstellungen ➔ Apps ➔ Google-Zone ➔ Android Auto</string>
++    <string name="notif_android_auto_car_connection_lost">Die Verbindung von Android Auto zum Auto wurde unerwartet getrennt</string>
++
++    <string name="notif_ch_manage_play_integrity_api">Verwendung der Play-Integritätsprüfung (Play Integrity)</string>
++    <string name="notif_app_used_play_integrity_api_title">Verwendung der Play-Integritätsprüfung</string>
++    <string name="notif_app_used_play_integrity_api">%1$s hat die Play-Integritätsprüfung (Play Integrity) verwendet</string>
++    <string name="notif_app_play_integrity_api_blocked">Für %1$s wurde die Verwendung der Play-Integritätsprüfung blockiert</string>
++    <string name="notif_app_used_play_integrity_api_action_more_info">Weitere Informationen</string>
++
++    <string name="sign_in_with_google_notif_ch">Über Google anmelden</string>
++    <string name="sign_in_with_google_notif_title">Google-Dienst für Anmeldedaten aktivieren</string>
++    <string name="sign_in_with_google_notif_text">„Über Google anmelden“ erfordert den aktivierten Google-Dienst für Anmeldedaten. Tippen öffnet die Einstellungen.</string>
++
++    <string name="toast_app_location_access_is_globally_off">Der Standortzugriff ist für alle Apps deaktiviert</string>
++
++    <string name="grant_dialog_button_allow">Erlauben</string>
++    <string name="aauto_settings">Android Auto-Einstellungen</string>
++    <string name="aauto_settings_summary_disabled">Android Auto ist deaktiviert</string>
++
++    <string name="permissions_category">Berechtigungen</string>
++
++    <string name="aauto_wired_perms_title">Android Auto per Kabel erlauben</string>
++    <string name="aauto_wired_perms_confirm">Diese Berechtigungen erlauben Android Auto:\n\n• sich per USB mit dem Auto zu verbinden\n• das Bild des Autodisplays zu senden und zu empfangen\n• Apps, die Android Auto unterstützen, auf dem Autodisplay zu starten\n• den USB-Anschluss zurückzusetzen und USB-Geräte neu zu verbinden\n</string>
++
++    <string name="audio_routing_perm_title">Audioumleitung vom Telefon zum Auto erlauben</string>
++    <string name="audio_routing_perm_confirm">Diese Berechtigung erlaubt Android Auto, Audiowiedergabe und -aufnahme vom Telefon zum Auto umzuleiten. Die Audioaufnahme ist nur möglich, wenn „Mikrofon“ erlaubt ist.</string>
++
++    <string name="aauto_wireless_perms_title">Kabelloses Android Auto erlauben</string>
++    <string name="aauto_wireless_perms_confirm">Diese Berechtigungen erlauben Android Auto:\n\n• sich mit Bluetooth-, WLAN- und USB-Geräten zu verbinden und mit ihnen zu arbeiten\n• den USB-Anschluss zurückzusetzen und USB-Geräte neu zu verbinden\n• WLAN und Bluetooth ein- und auszuschalten\n• die Liste der WLAN-Netzwerke zu lesen\n• sich ohne Bestätigung mit WLAN-Netzwerken zu verbinden\n• die Seriennummer des Telefons und die MAC-Adressen der Bluetooth- und WLAN-Schnittstellen zu lesen\n• das Bild des Autodisplays zu senden und zu empfangen\n• Apps, die Android Auto unterstützen, auf dem Autodisplay zu starten\n\nAuch der Netzwerkzugriff wird erlaubt – er ist für die Kommunikation mit dem Auto über WLAN nötig.\n</string>
++
++    <string name="aauto_phone_perm_title">Telefonieren über Android Auto erlauben</string>
++    <string name="aauto_phone_perm_confirm">Diese Berechtigungen erlauben Android Auto:\n\n• Anrufe zu tätigen und anzunehmen\n• laufende Anrufe zu verwalten\n• Bluetooth ein- und auszuschalten\n• das Telefon per Bluetooth mit der Freisprecheinrichtung des Autos zu koppeln und zu verbinden\n</string>
++
++    <string name="aauto_app_info_title">Android Auto – App-Info</string>
++    <string name="aauto_app_info_summary">Enthält die üblichen Berechtigungseinstellungen</string>
++
++    <string name="notif_listener_settings_title">Benachrichtigungszugriff</string>
++    <string name="notif_listener_settings_summary">Auswählen, auf welche Benachrichtigungen Android Auto zugreifen darf</string>
++
++    <string name="potential_issues_category">Mögliche Probleme</string>
++
++    <string name="aauto_issue_voice_commands">Sprachbefehle</string>
++    <string name="aauto_issue_voice_commands_header">Damit Sprachbefehle funktionieren:</string>
++    <string name="aauto_issue_aauto_no_microphone_perm">Android Auto benötigt die Berechtigung „Mikrofon“</string>
++    <string name="aauto_issue_gsa_not_installed">Die Google App muss aus dem Play Store installiert werden</string>
++    <string name="aauto_issue_gsa_disabled">Die Google App muss aktiviert sein</string>
++    <string name="aauto_issue_gsa_no_network_perm">Die Google App benötigt die Berechtigung „Netzwerk“</string>
++    <string name="aauto_issue_gsa_no_microphone_perm">Die Google App benötigt die Berechtigung „Mikrofon“</string>
++
++    <string name="optional_deps_category">Optionale Ergänzungen</string>
++
++    <string name="app_dep_missing_summary">Nicht installiert, Tippen öffnet den Play Store</string>
++    <string name="app_dep_missing_summary_no_play_store">Nicht installiert</string>
++    <string name="app_dep_installed">Installiert, Tippen öffnet die App-Info</string>
++    <string name="app_dep_disabled">Deaktiviert, Tippen öffnet die App-Info</string>
++
++    <string name="google_maps_app">Google Maps</string>
++    <string name="speech_services_app">Spracherkennung und Sprachausgabe</string>
++    <string name="google_search_app">Google App</string>
++    <string name="google_messages_app">Google Messages</string>
++
++    <string name="gmscore_settings">Berechtigungen der Play-Dienste</string>
++    <string name="gmscore_app_info_title">Play-Dienste – App-Info</string>
++    <string name="gmscore_app_info_summary">Enthält die üblichen Berechtigungseinstellungen</string>
++    <string name="rcs_activation_category">RCS-Aktivierung</string>
++    <string name="gmscore_icc_auth_perms_title">SIM-Authentifizierung mit Gerätekennungen erlauben</string>
++    <string name="gmscore_icc_auth_perms_confirm">Diese Berechtigung erlaubt den Google Play-Diensten:\n\n• Ihre SIM-Karte und Gerätekennungen zur Authentifizierung bei Ihrem Mobilfunkanbieter zu verwenden\n\nManche Anbieter verlangen diese Authentifizierung, um die Telefonnummer zu bestätigen und RCS in Google Messages zu aktivieren.\n</string>
++
++    <string name="rcs_potential_issues">Mögliche Probleme bei der RCS-Aktivierung</string>
++    <string name="rcs_issue_header">Mindestanforderungen für die RCS-Aktivierung:</string>
++    <string name="rcs_issue_gmscore_no_phone_perm">Die Google Play-Dienste benötigen die Berechtigung „Telefon“</string>
++    <string name="rcs_issue_gmscore_no_internet_perm">Die Google Play-Dienste benötigen die Berechtigung „Netzwerk“</string>
++    <string name="rcs_issue_bugle_not_installed">Google Messages muss aus dem Play Store installiert werden</string>
++    <string name="rcs_issue_bugle_disabled">Google Messages muss aktiviert sein</string>
++    <string name="rcs_issue_bugle_not_from_play_store">Google Messages wurde nicht aus dem Play Store installiert. RCS kann funktionieren, ist aber möglicherweise nicht stabil.</string>
++    <string name="rcs_issue_bugle_not_sms_app">Google Messages muss die Standard-App für SMS sein</string>
++    <string name="rcs_issue_bugle_no_internet_perm">Google Messages benötigt die Berechtigung „Netzwerk“</string>
++    <string name="rcs_issue_not_owner_user">RCS in Google Messages funktioniert derzeit nur beim Hauptnutzer</string>
++    <string name="rcs_issue_gmscore_no_icc_auth_perm">Die Google Play-Dienste benötigen möglicherweise die Berechtigung zur SIM-Authentifizierung mit Gerätekennungen</string>
++
++    <string name="notif_rcs_needs_baseline_perms_title">RCS benötigt möglicherweise Berechtigungen</string>
++    <string name="notif_rcs_not_owner_user_title">RCS funktioniert möglicherweise nicht</string>
++    <string name="notif_rcs_not_owner_user_text">RCS funktioniert derzeit nur beim Hauptnutzer.</string>
++    <string name="notif_rcs_needs_baseline_perms_text">Einigen Apps fehlen Berechtigungen für RCS, die Aktivierung wird möglicherweise nicht abgeschlossen. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc">Ihr Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc_and_other_perms">Ihr Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung, außerdem sind weitere Berechtigungen nötig. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
++</resources>
+diff --git a/res/values-hu/strings.xml b/res/values-hu/strings.xml
+new file mode 100644
+index 0000000..7aa4190
+--- /dev/null
++++ b/res/values-hu/strings.xml
+@@ -0,0 +1,168 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Hungarian texts of LECH OS. "Sandboxed Google Play" is called "Zóna Google" in LECH OS. -->
++<resources>
++    <string name="app_name">Google zóna</string>
++    <string name="activity_name">Google zóna</string>
++    <string name="reroute_location_requests_to_os_apis">A helykéréseket a rendszer kezeli, nem a Google</string>
++    <string name="open_app_info">Alkalmazásinformáció megnyitása</string>
++    <string name="open_settings">Beállítások megnyitása</string>
++    <string name="persistent_fg_service_notif">A Google zóna fut</string>
++
++    <string name="usage_guide">Használati útmutató</string>
++    <string name="play_services">Play-szolgáltatások</string>
++    <string name="play_services_special_permissions">A Play-szolgáltatások különleges engedélyei</string>
++    <string name="play_services_special_permissions_summary">SIM-alapú hitelesítés, RCS aktiválása</string>
++    <string name="play_store">Play Áruház</string>
++    <string name="android_auto">Android Auto</string>
++    <string name="google_settings">Google-beállítások</string>
++    <string name="component_system_settings">%s – alkalmazásinformáció</string>
++    <string name="gms_network_location_opt_in">Google Helypontosság</string>
++    <string name="no_gms_network_location">A Google helymeghatározó szolgáltatása ki van kapcsolva. További információért koppintson erre: „%1$s”.\nHa kikapcsolva hagyja, fontolja meg a(z) „%2$s” lehetőség bekapcsolását – az alkalmazások jobban fognak működni.</string>
++    <string name="revoke_location_permission">A Hely engedély visszavonása a Play-szolgáltatásoktól.</string>
++
++    <string name="play_services_settings">Play-szolgáltatások – alkalmazásinformáció</string>
++    <string name="play_store_settings">Play Áruház – alkalmazásinformáció</string>
++
++    <string name="potential_issues">Lehetséges problémák</string>
++
++    <string name="geolocation">Helymeghatározás</string>
++    <string name="location_access_is_off_for_all_apps">A helyhozzáférés minden alkalmazásnál ki van kapcsolva.</string>
++    <string name="location_settings">Helybeállítások</string>
++    <string name="location_redirection_extra_permissions">A helykéréseket a rendszer kezeli, de a Play-szolgáltatásoknak még megvan a Hely engedélye.</string>
++    <string name="play_services_no_location_permission">A Play-szolgáltatásoknak szükségük van a Hely engedélyre „%s” beállítással, valamint a bekapcsolt „Pontos helyadatok használata” lehetőségre.</string>
++    <string name="play_services_no_wifi_control_appop">A Play-szolgáltatásoknak szükségük van a „Wi-Fi vezérlése” engedélyre a Wi-Fi-hálózatok kereséséhez, amelyek alapján a hely megbecsülhető.\nAz engedély itt kapcsolható be: Beállítások ⮕ Alkalmazások ⮕ Különleges alkalmazás-hozzáférés ⮕ Wi-Fi vezérlése.</string>
++    <string name="play_services_no_ble_location">A Bluetooth-keresésen alapuló helymeghatározáshoz „Közeli eszközök” engedély szükséges.</string>
++    <string name="always_on_scanning_settings">A folyamatos keresés beállításai</string>
++    <string name="always_on_wifi_scanning_disabled">A folyamatos Wi-Fi-keresés ki van kapcsolva.</string>
++    <string name="always_on_bluetooth_scanning_disabled">A folyamatos Bluetooth-keresés ki van kapcsolva.</string>
++
++    <string name="push_notifications">Alkalmazásértesítések (push)</string>
++    <string name="play_services_no_battery_exemption">Amikor a telefon nincs használatban, az értesítések az akkumulátor kímélése miatt késnek.\nHa gyorsabban szeretné megkapni őket, a Play-szolgáltatások alkalmazásinformációjában állítsa az „Akkumulátorhasználat” lehetőséget „Korlátlan” értékre.</string>
++
++    <string name="pending_play_store_update_notif_title">A Play Áruháznak frissítenie kell ezt: %1$s</string>
++    <string name="pending_play_store_update_notif_text">Javasoljuk, hogy engedélyezze. A folytatáshoz koppintson.</string>
++    <string name="play_store_pending_user_action_notif">A Play Áruházban valamit meg kell erősíteni</string>
++    <string name="missing_permission">Hiányzó engedély</string>
++    <string name="missing_optional_permission">Hiányzó nem kötelező engedély</string>
++    <string name="missing_app">Hiányzó alkalmazás</string>
++    <string name="play_store_missing_obb_permission_notif">Az alkalmazás telepítéséhez a Play Áruháznak hozzáférés kell az Android/obb mappához</string>
++
++    <string name="missing_permission_nearby_exposurenotifications">A Play-szolgáltatásoknak „Közeli eszközök” engedély kell a kitettségi értesítések bekapcsolásához</string>
++    <string name="missing_permission_nearby_NearbyShare">A Play-szolgáltatásoknak „Közeli eszközök” engedély kell a közeli megosztáshoz</string>
++
++    <string name="notif_ch_missing_play_games_app">Hiányzik a Play Játékok alkalmazás</string>
++    <string name="missing_play_games_app">A(z) %1$s működéséhez a Play Játékok alkalmazás szükséges</string>
++    <string name="install">Telepítés</string>
++
++    <string name="notif_channel_bg_activity_start">Képernyő megjelenítésének kérése</string>
++    <string name="notif_bg_activity_start">A(z) %s képernyőt szeretne megjeleníteni. Koppintson az engedélyezéshez</string>
++
++    <string name="notif_gmscore_missing_nearby_devices_perm_generic">A Play-szolgáltatásoknak „Közeli eszközök” engedély kell</string>
++
++    <string name="notif_missing_nofications_perm">A(z) %1$s értesítést akart megjeleníteni</string>
++
++    <string name="notif_ch_app_crash">Alkalmazás-összeomlás</string>
++    <string name="notif_gms_crash_title">A(z) %1$s összeomlott</string>
++    <string name="notif_gms_crash_text">Koppintson a részletekért</string>
++    <string name="notif_gms_crash_report">Jelentés a fejlesztőknek</string>
++
++    <string name="notif_gmscore_power_exemption">Az értesítések késni fognak, mert a Play-szolgáltatások nem futhatnak folyamatosan a háttérben. Koppintson a megoldáshoz.</string>
++    <string name="notif_gmscore_background_data_exemption">Az értesítések késni fognak, mert a Play-szolgáltatások nem használhatnak mobiladatot a háttérben. Koppintson a Play-szolgáltatások beállításainak megnyitásához, ahol a mobiladat-használat is megtalálható.</string>
++    <string name="dont_show_again">Ne jelenjen meg többé</string>
++
++    <string name="missing_speech_services">Ennek az alkalmazásnak a Beszédszolgáltatások összetevőre van szüksége</string>
++
++    <string name="notif_contacts_sync_prompt">A Google-fiók névjegyeinek szinkronizálásához a Play-szolgáltatásoknak Névjegyek engedély kell. Koppintson a beállítások megnyitásához.</string>
++
++    <string name="notif_screen_capture_is_running">Képernyőrögzítés folyamatban</string>
++
++    <string name="notif_GmsCore_missing_nearby_devices_perm_generic">A(z) %1$s megköveteli, hogy a Play-szolgáltatásoknak legyen „Közeli eszközök” engedélyük</string>
++
++    <string name="notif_android_auto_needs_baseline_perms_title">Az Android Autót be kell állítani</string>
++    <string name="notif_android_auto_needs_baseline_perms_text">Nyissa meg: Beállítások ➔ Alkalmazások ➔ Google zóna ➔ Android Auto</string>
++    <string name="notif_android_auto_car_connection_lost">Az Android Auto kapcsolata az autóval váratlanul megszakadt</string>
++
++    <string name="notif_ch_manage_play_integrity_api">A Play eredetiség-ellenőrzésének (Play Integrity) használata</string>
++    <string name="notif_app_used_play_integrity_api_title">A Play eredetiség-ellenőrzésének használata</string>
++    <string name="notif_app_used_play_integrity_api">A(z) %1$s használta a Play eredetiség-ellenőrzését (Play Integrity)</string>
++    <string name="notif_app_play_integrity_api_blocked">A(z) %1$s alkalmazásnak le lett tiltva a Play eredetiség-ellenőrzésének használata</string>
++    <string name="notif_app_used_play_integrity_api_action_more_info">További információ</string>
++
++    <string name="sign_in_with_google_notif_ch">Bejelentkezés Google-fiókkal</string>
++    <string name="sign_in_with_google_notif_title">Kapcsolja be a Google hitelesítőadat-szolgáltatását</string>
++    <string name="sign_in_with_google_notif_text">A „Bejelentkezés Google-fiókkal” funkcióhoz be kell kapcsolni a Google hitelesítőadat-szolgáltatását. Koppintson a beállítások megnyitásához.</string>
++
++    <string name="toast_app_location_access_is_globally_off">A helyhozzáférés minden alkalmazásnál ki van kapcsolva</string>
++
++    <string name="grant_dialog_button_allow">Engedélyezés</string>
++    <string name="aauto_settings">Android Auto beállításai</string>
++    <string name="aauto_settings_summary_disabled">Az Android Auto ki van kapcsolva</string>
++
++    <string name="permissions_category">Engedélyek</string>
++
++    <string name="aauto_wired_perms_title">Vezetékes Android Auto engedélyezése</string>
++    <string name="aauto_wired_perms_confirm">Ezek az engedélyek lehetővé teszik az Android Auto számára:\n\n• a csatlakozást az autóhoz USB-n keresztül\n• az autó kijelzőjének képének küldését és fogadását\n• az Android Autót támogató alkalmazások indítását az autó kijelzőjén\n• az USB-port alaphelyzetbe állítását és az USB-eszközök újracsatlakoztatását\n</string>
++
++    <string name="audio_routing_perm_title">Hang átirányítása a telefonról az autóba</string>
++    <string name="audio_routing_perm_confirm">Ez az engedély lehetővé teszi, hogy az Android Auto a hang lejátszását és rögzítését a telefonról az autóba irányítsa át. A hangrögzítés csak akkor lehetséges, ha a Mikrofon engedélyezve van.</string>
++
++    <string name="aauto_wireless_perms_title">Vezeték nélküli Android Auto engedélyezése</string>
++    <string name="aauto_wireless_perms_confirm">Ezek az engedélyek lehetővé teszik az Android Auto számára:\n\n• a csatlakozást Bluetooth-, Wi-Fi- és USB-eszközökhöz, valamint azok használatát\n• az USB-port alaphelyzetbe állítását és az USB-eszközök újracsatlakoztatását\n• a Wi-Fi és a Bluetooth be- és kikapcsolását\n• a Wi-Fi-hálózatok listájának olvasását\n• a csatlakozást Wi-Fi-hálózatokhoz megerősítés nélkül\n• a telefon sorozatszámának, valamint a Bluetooth- és Wi-Fi-interfészek MAC-címének olvasását\n• az autó kijelzőjének képének küldését és fogadását\n• az Android Autót támogató alkalmazások indítását az autó kijelzőjén\n\nA hálózati hozzáférés is engedélyezve lesz – ez az autóval Wi-Fi-n folytatott kommunikációhoz szükséges.\n</string>
++
++    <string name="aauto_phone_perm_title">Telefonálás engedélyezése az Android Autón keresztül</string>
++    <string name="aauto_phone_perm_confirm">Ezek az engedélyek lehetővé teszik az Android Auto számára:\n\n• hívások indítását és fogadását\n• a folyamatban lévő hívások kezelését\n• a Bluetooth be- és kikapcsolását\n• a telefon párosítását és csatlakoztatását az autó kihangosítójához Bluetooth-on keresztül\n</string>
++
++    <string name="aauto_app_info_title">Android Auto – alkalmazásinformáció</string>
++    <string name="aauto_app_info_summary">A szokásos engedélybeállításokat tartalmazza</string>
++
++    <string name="notif_listener_settings_title">Hozzáférés az értesítésekhez</string>
++    <string name="notif_listener_settings_summary">Válassza ki, mely értesítésekhez férhet hozzá az Android Auto</string>
++
++    <string name="potential_issues_category">Lehetséges problémák</string>
++
++    <string name="aauto_issue_voice_commands">Hangparancsok</string>
++    <string name="aauto_issue_voice_commands_header">A hangparancsok működéséhez:</string>
++    <string name="aauto_issue_aauto_no_microphone_perm">Az Android Autónak Mikrofon engedély kell</string>
++    <string name="aauto_issue_gsa_not_installed">A Google alkalmazást a Play Áruházból kell telepíteni</string>
++    <string name="aauto_issue_gsa_disabled">A Google alkalmazásnak bekapcsolva kell lennie</string>
++    <string name="aauto_issue_gsa_no_network_perm">A Google alkalmazásnak Hálózat engedély kell</string>
++    <string name="aauto_issue_gsa_no_microphone_perm">A Google alkalmazásnak Mikrofon engedély kell</string>
++
++    <string name="optional_deps_category">Nem kötelező kiegészítők</string>
++
++    <string name="app_dep_missing_summary">Nincs telepítve, koppintson a Play Áruház megnyitásához</string>
++    <string name="app_dep_missing_summary_no_play_store">Nincs telepítve</string>
++    <string name="app_dep_installed">Telepítve, koppintson az alkalmazásinformáció megnyitásához</string>
++    <string name="app_dep_disabled">Kikapcsolva, koppintson az alkalmazásinformáció megnyitásához</string>
++
++    <string name="google_maps_app">Google Térkép</string>
++    <string name="speech_services_app">Beszédfelismerés és beszédszintézis</string>
++    <string name="google_search_app">Google alkalmazás</string>
++    <string name="google_messages_app">Google Üzenetek</string>
++
++    <string name="gmscore_settings">A Play-szolgáltatások engedélyei</string>
++    <string name="gmscore_app_info_title">Play-szolgáltatások – alkalmazásinformáció</string>
++    <string name="gmscore_app_info_summary">A szokásos engedélybeállításokat tartalmazza</string>
++    <string name="rcs_activation_category">RCS aktiválása</string>
++    <string name="gmscore_icc_auth_perms_title">SIM-alapú hitelesítés engedélyezése eszközazonosítókkal</string>
++    <string name="gmscore_icc_auth_perms_confirm">Ez az engedély lehetővé teszi a Google Play-szolgáltatások számára:\n\n• az Ön SIM-kártyájának és az eszközazonosítóknak a használatát a szolgáltatójánál történő hitelesítéshez\n\nEgyes szolgáltatók megkövetelik ezt a hitelesítést a telefonszám megerősítéséhez és az RCS aktiválásához a Google Üzenetekben.\n</string>
++
++    <string name="rcs_potential_issues">Lehetséges problémák az RCS aktiválásával</string>
++    <string name="rcs_issue_header">Az RCS aktiválásának minimális feltételei:</string>
++    <string name="rcs_issue_gmscore_no_phone_perm">A Google Play-szolgáltatásoknak Telefon engedély kell</string>
++    <string name="rcs_issue_gmscore_no_internet_perm">A Google Play-szolgáltatásoknak Hálózat engedély kell</string>
++    <string name="rcs_issue_bugle_not_installed">A Google Üzeneteket a Play Áruházból kell telepíteni</string>
++    <string name="rcs_issue_bugle_disabled">A Google Üzeneteknek bekapcsolva kell lennie</string>
++    <string name="rcs_issue_bugle_not_from_play_store">A Google Üzenetek nem a Play Áruházból lett telepítve. Az RCS működhet, de nem biztos, hogy stabil lesz.</string>
++    <string name="rcs_issue_bugle_not_sms_app">A Google Üzeneteknek kell az alapértelmezett SMS-alkalmazásnak lennie</string>
++    <string name="rcs_issue_bugle_no_internet_perm">A Google Üzeneteknek Hálózat engedély kell</string>
++    <string name="rcs_issue_not_owner_user">Az RCS a Google Üzenetekben egyelőre csak a fő felhasználónál működik</string>
++    <string name="rcs_issue_gmscore_no_icc_auth_perm">A Google Play-szolgáltatásoknak szükségük lehet az eszközazonosítókkal történő SIM-alapú hitelesítés engedélyére</string>
++
++    <string name="notif_rcs_needs_baseline_perms_title">Az RCS engedélyeket igényelhet</string>
++    <string name="notif_rcs_not_owner_user_title">Előfordulhat, hogy az RCS nem működik</string>
++    <string name="notif_rcs_not_owner_user_text">Az RCS egyelőre csak a fő felhasználónál működik.</string>
++    <string name="notif_rcs_needs_baseline_perms_text">Néhány alkalmazásnak hiányoznak az RCS-hez szükséges engedélyei, és előfordulhat, hogy az aktiválás nem fejeződik be. Koppintson a Play-szolgáltatások különleges engedélyeinek megnyitásához.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc">A szolgáltatója SIM-alapú hitelesítést kérhet az RCS beállításához. Koppintson a Play-szolgáltatások különleges engedélyeinek megnyitásához.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc_and_other_perms">A szolgáltatója SIM-alapú hitelesítést kérhet az RCS beállításához, és további engedélyek is kellenek. Koppintson a Play-szolgáltatások különleges engedélyeinek megnyitásához.</string>
++</resources>
+diff --git a/res/values-pl/strings.xml b/res/values-pl/strings.xml
+new file mode 100644
+index 0000000..fe956aa
+--- /dev/null
++++ b/res/values-pl/strings.xml
+@@ -0,0 +1,168 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Polish texts of LECH OS. "Sandboxed Google Play" is called "Zóna Google" in LECH OS. -->
++<resources>
++    <string name="app_name">Strefa Google</string>
++    <string name="activity_name">Strefa Google</string>
++    <string name="reroute_location_requests_to_os_apis">Żądania lokalizacji obsługuje system, a nie Google</string>
++    <string name="open_app_info">Otwórz informacje o aplikacji</string>
++    <string name="open_settings">Otwórz ustawienia</string>
++    <string name="persistent_fg_service_notif">Strefa Google działa</string>
++
++    <string name="usage_guide">Instrukcja użytkowania</string>
++    <string name="play_services">Usługi Play</string>
++    <string name="play_services_special_permissions">Specjalne uprawnienia usług Play</string>
++    <string name="play_services_special_permissions_summary">Uwierzytelnianie przez SIM, aktywacja RCS</string>
++    <string name="play_store">Sklep Play</string>
++    <string name="android_auto">Android Auto</string>
++    <string name="google_settings">Ustawienia Google</string>
++    <string name="component_system_settings">%s – informacje o aplikacji</string>
++    <string name="gms_network_location_opt_in">Dokładność lokalizacji Google</string>
++    <string name="no_gms_network_location">Usługa lokalizacyjna Google jest wyłączona. Kliknij „%1$s”, aby dowiedzieć się więcej.\nJeśli pozostawisz ją wyłączoną, rozważ włączenie opcji „%2$s” – aplikacje będą działać lepiej.</string>
++    <string name="revoke_location_permission">Odbierz usługom Play uprawnienie Lokalizacja.</string>
++
++    <string name="play_services_settings">Usługi Play – informacje o aplikacji</string>
++    <string name="play_store_settings">Sklep Play – informacje o aplikacji</string>
++
++    <string name="potential_issues">Możliwe problemy</string>
++
++    <string name="geolocation">Ustalanie lokalizacji</string>
++    <string name="location_access_is_off_for_all_apps">Dostęp do lokalizacji jest wyłączony dla wszystkich aplikacji.</string>
++    <string name="location_settings">Ustawienia lokalizacji</string>
++    <string name="location_redirection_extra_permissions">Żądania lokalizacji obsługuje system, ale usługi Play nadal mają uprawnienie Lokalizacja.</string>
++    <string name="play_services_no_location_permission">Usługi Play potrzebują uprawnienia Lokalizacja ustawionego na „%s” oraz włączonej opcji „Używaj dokładnej lokalizacji”.</string>
++    <string name="play_services_no_wifi_control_appop">Usługi Play potrzebują uprawnienia „Sterowanie Wi-Fi” do wyszukiwania sieci Wi-Fi, na podstawie których szacowana jest lokalizacja.\nUprawnienie włącza się w: Ustawienia ⮕ Aplikacje ⮕ Aplikacje ze specjalnym dostępem ⮕ Sterowanie Wi-Fi.</string>
++    <string name="play_services_no_ble_location">Ustalanie lokalizacji za pomocą skanowania Bluetooth wymaga uprawnienia „Urządzenia w pobliżu”.</string>
++    <string name="always_on_scanning_settings">Ustawienia ciągłego skanowania</string>
++    <string name="always_on_wifi_scanning_disabled">Ciągłe skanowanie Wi-Fi jest wyłączone.</string>
++    <string name="always_on_bluetooth_scanning_disabled">Ciągłe skanowanie Bluetooth jest wyłączone.</string>
++
++    <string name="push_notifications">Powiadomienia aplikacji (push)</string>
++    <string name="play_services_no_battery_exemption">Gdy telefon nie jest używany, powiadomienia są opóźniane, aby oszczędzać baterię.\nAby otrzymywać je szybciej, w informacjach o aplikacji Usługi Play ustaw „Wykorzystanie baterii” na „Bez ograniczeń”.</string>
++
++    <string name="pending_play_store_update_notif_title">Sklep Play musi zaktualizować: %1$s</string>
++    <string name="pending_play_store_update_notif_text">Zalecamy wyrażenie zgody. Kliknij, aby kontynuować.</string>
++    <string name="play_store_pending_user_action_notif">W Sklepie Play trzeba coś potwierdzić</string>
++    <string name="missing_permission">Brak uprawnienia</string>
++    <string name="missing_optional_permission">Brak opcjonalnego uprawnienia</string>
++    <string name="missing_app">Brak aplikacji</string>
++    <string name="play_store_missing_obb_permission_notif">Aby zainstalować tę aplikację, Sklep Play potrzebuje dostępu do folderu Android/obb</string>
++
++    <string name="missing_permission_nearby_exposurenotifications">Usługi Play potrzebują uprawnienia „Urządzenia w pobliżu”, aby włączyć powiadomienia o narażeniu na kontakt</string>
++    <string name="missing_permission_nearby_NearbyShare">Usługi Play potrzebują uprawnienia „Urządzenia w pobliżu” do udostępniania w pobliżu</string>
++
++    <string name="notif_ch_missing_play_games_app">Brak aplikacji Gry Play</string>
++    <string name="missing_play_games_app">%1$s wymaga aplikacji Gry Play</string>
++    <string name="install">Zainstaluj</string>
++
++    <string name="notif_channel_bg_activity_start">Prośba o wyświetlenie ekranu</string>
++    <string name="notif_bg_activity_start">%s chce wyświetlić ekran. Kliknij, aby zezwolić</string>
++
++    <string name="notif_gmscore_missing_nearby_devices_perm_generic">Usługi Play potrzebują uprawnienia „Urządzenia w pobliżu”</string>
++
++    <string name="notif_missing_nofications_perm">Aplikacja %1$s chciała wyświetlić powiadomienie</string>
++
++    <string name="notif_ch_app_crash">Awaria aplikacji</string>
++    <string name="notif_gms_crash_title">Aplikacja %1$s uległa awarii</string>
++    <string name="notif_gms_crash_text">Kliknij, aby zobaczyć szczegóły</string>
++    <string name="notif_gms_crash_report">Zgłoś programistom</string>
++
++    <string name="notif_gmscore_power_exemption">Powiadomienia będą opóźnione, ponieważ usługi Play nie mogą stale działać w tle. Kliknij, aby to rozwiązać.</string>
++    <string name="notif_gmscore_background_data_exemption">Powiadomienia będą opóźnione, ponieważ usługi Play nie mogą używać mobilnej transmisji danych w tle. Kliknij, aby otworzyć ustawienia usług Play, w tym użycie mobilnej transmisji danych.</string>
++    <string name="dont_show_again">Nie pokazuj ponownie</string>
++
++    <string name="missing_speech_services">Ta aplikacja wymaga komponentu Usługi mowy</string>
++
++    <string name="notif_contacts_sync_prompt">Do synchronizacji kontaktów z konta Google usługi Play potrzebują uprawnienia Kontakty. Kliknij, aby otworzyć ustawienia.</string>
++
++    <string name="notif_screen_capture_is_running">Trwa przechwytywanie ekranu</string>
++
++    <string name="notif_GmsCore_missing_nearby_devices_perm_generic">%1$s wymaga, aby usługi Play miały uprawnienie „Urządzenia w pobliżu”</string>
++
++    <string name="notif_android_auto_needs_baseline_perms_title">Android Auto wymaga konfiguracji</string>
++    <string name="notif_android_auto_needs_baseline_perms_text">Otwórz Ustawienia ➔ Aplikacje ➔ Strefa Google ➔ Android Auto</string>
++    <string name="notif_android_auto_car_connection_lost">Połączenie Android Auto z samochodem zostało nieoczekiwanie przerwane</string>
++
++    <string name="notif_ch_manage_play_integrity_api">Używanie kontroli integralności Play (Play Integrity)</string>
++    <string name="notif_app_used_play_integrity_api_title">Używanie kontroli integralności Play</string>
++    <string name="notif_app_used_play_integrity_api">Aplikacja %1$s użyła kontroli integralności Play (Play Integrity)</string>
++    <string name="notif_app_play_integrity_api_blocked">Aplikacji %1$s zablokowano użycie kontroli integralności Play</string>
++    <string name="notif_app_used_play_integrity_api_action_more_info">Więcej informacji</string>
++
++    <string name="sign_in_with_google_notif_ch">Logowanie przez Google</string>
++    <string name="sign_in_with_google_notif_title">Włącz usługę danych logowania Google</string>
++    <string name="sign_in_with_google_notif_text">„Logowanie przez Google” wymaga włączonej usługi danych logowania Google. Kliknij, aby otworzyć ustawienia.</string>
++
++    <string name="toast_app_location_access_is_globally_off">Dostęp do lokalizacji jest wyłączony dla wszystkich aplikacji</string>
++
++    <string name="grant_dialog_button_allow">Zezwól</string>
++    <string name="aauto_settings">Ustawienia Android Auto</string>
++    <string name="aauto_settings_summary_disabled">Android Auto jest wyłączone</string>
++
++    <string name="permissions_category">Uprawnienia</string>
++
++    <string name="aauto_wired_perms_title">Zezwól na Android Auto przez kabel</string>
++    <string name="aauto_wired_perms_confirm">Te uprawnienia pozwolą Android Auto:\n\n• łączyć się z samochodem przez USB\n• wysyłać i odbierać obraz wyświetlacza samochodu\n• uruchamiać na wyświetlaczu samochodu aplikacje obsługujące Android Auto\n• resetować port USB i ponownie podłączać urządzenia USB\n</string>
++
++    <string name="audio_routing_perm_title">Zezwól na przekierowanie dźwięku z telefonu do samochodu</string>
++    <string name="audio_routing_perm_confirm">To uprawnienie pozwoli Android Auto przekierować odtwarzanie i rejestrowanie dźwięku z telefonu do samochodu. Rejestrowanie dźwięku będzie możliwe tylko wtedy, gdy przyznano uprawnienie Mikrofon.</string>
++
++    <string name="aauto_wireless_perms_title">Zezwól na bezprzewodowe Android Auto</string>
++    <string name="aauto_wireless_perms_confirm">Te uprawnienia pozwolą Android Auto:\n\n• łączyć się z urządzeniami Bluetooth, Wi-Fi i USB oraz z nimi współpracować\n• resetować port USB i ponownie podłączać urządzenia USB\n• włączać i wyłączać Wi-Fi oraz Bluetooth\n• odczytywać listę sieci Wi-Fi\n• łączyć się z sieciami Wi-Fi bez potwierdzenia\n• odczytywać numer seryjny telefonu oraz adresy MAC interfejsów Bluetooth i Wi-Fi\n• wysyłać i odbierać obraz wyświetlacza samochodu\n• uruchamiać na wyświetlaczu samochodu aplikacje obsługujące Android Auto\n\nPrzyznany zostanie też dostęp do sieci – jest potrzebny do komunikacji z samochodem przez Wi-Fi.\n</string>
++
++    <string name="aauto_phone_perm_title">Zezwól na rozmowy telefoniczne przez Android Auto</string>
++    <string name="aauto_phone_perm_confirm">Te uprawnienia pozwolą Android Auto:\n\n• nawiązywać i odbierać połączenia\n• zarządzać trwającymi połączeniami\n• włączać i wyłączać Bluetooth\n• sparować i połączyć telefon z zestawem głośnomówiącym samochodu przez Bluetooth\n</string>
++
++    <string name="aauto_app_info_title">Android Auto – informacje o aplikacji</string>
++    <string name="aauto_app_info_summary">Zawiera zwykłe ustawienia uprawnień</string>
++
++    <string name="notif_listener_settings_title">Dostęp do powiadomień</string>
++    <string name="notif_listener_settings_summary">Wybierz, do których powiadomień Android Auto ma mieć dostęp</string>
++
++    <string name="potential_issues_category">Możliwe problemy</string>
++
++    <string name="aauto_issue_voice_commands">Polecenia głosowe</string>
++    <string name="aauto_issue_voice_commands_header">Aby działały polecenia głosowe:</string>
++    <string name="aauto_issue_aauto_no_microphone_perm">Android Auto potrzebuje uprawnienia Mikrofon</string>
++    <string name="aauto_issue_gsa_not_installed">Aplikację Google trzeba zainstalować ze Sklepu Play</string>
++    <string name="aauto_issue_gsa_disabled">Aplikacja Google musi być włączona</string>
++    <string name="aauto_issue_gsa_no_network_perm">Aplikacja Google potrzebuje uprawnienia Sieć</string>
++    <string name="aauto_issue_gsa_no_microphone_perm">Aplikacja Google potrzebuje uprawnienia Mikrofon</string>
++
++    <string name="optional_deps_category">Opcjonalne dodatki</string>
++
++    <string name="app_dep_missing_summary">Nie jest zainstalowana, kliknij, aby otworzyć Sklep Play</string>
++    <string name="app_dep_missing_summary_no_play_store">Nie jest zainstalowana</string>
++    <string name="app_dep_installed">Zainstalowana, kliknij, aby otworzyć informacje o aplikacji</string>
++    <string name="app_dep_disabled">Wyłączona, kliknij, aby otworzyć informacje o aplikacji</string>
++
++    <string name="google_maps_app">Mapy Google</string>
++    <string name="speech_services_app">Rozpoznawanie i synteza mowy</string>
++    <string name="google_search_app">Aplikacja Google</string>
++    <string name="google_messages_app">Wiadomości Google</string>
++
++    <string name="gmscore_settings">Uprawnienia usług Play</string>
++    <string name="gmscore_app_info_title">Usługi Play – informacje o aplikacji</string>
++    <string name="gmscore_app_info_summary">Zawiera zwykłe ustawienia uprawnień</string>
++    <string name="rcs_activation_category">Aktywacja RCS</string>
++    <string name="gmscore_icc_auth_perms_title">Zezwól na uwierzytelnianie przez SIM z identyfikatorami urządzenia</string>
++    <string name="gmscore_icc_auth_perms_confirm">To uprawnienie pozwoli usługom Google Play:\n\n• użyć Twojej karty SIM i identyfikatorów urządzenia do uwierzytelnienia u Twojego operatora\n\nNiektórzy operatorzy wymagają tego uwierzytelnienia do potwierdzenia numeru telefonu i aktywacji RCS w Wiadomościach Google.\n</string>
++
++    <string name="rcs_potential_issues">Możliwe problemy z aktywacją RCS</string>
++    <string name="rcs_issue_header">Minimalne wymagania do aktywacji RCS:</string>
++    <string name="rcs_issue_gmscore_no_phone_perm">Usługi Google Play potrzebują uprawnienia Telefon</string>
++    <string name="rcs_issue_gmscore_no_internet_perm">Usługi Google Play potrzebują uprawnienia Sieć</string>
++    <string name="rcs_issue_bugle_not_installed">Wiadomości Google trzeba zainstalować ze Sklepu Play</string>
++    <string name="rcs_issue_bugle_disabled">Wiadomości Google muszą być włączone</string>
++    <string name="rcs_issue_bugle_not_from_play_store">Wiadomości Google nie zostały zainstalowane ze Sklepu Play. RCS może działać, ale może nie być stabilne.</string>
++    <string name="rcs_issue_bugle_not_sms_app">Wiadomości Google muszą być domyślną aplikacją do SMS-ów</string>
++    <string name="rcs_issue_bugle_no_internet_perm">Wiadomości Google potrzebują uprawnienia Sieć</string>
++    <string name="rcs_issue_not_owner_user">RCS w Wiadomościach Google działa na razie tylko u głównego użytkownika</string>
++    <string name="rcs_issue_gmscore_no_icc_auth_perm">Usługi Google Play mogą potrzebować uprawnienia do uwierzytelniania przez SIM z identyfikatorami urządzenia</string>
++
++    <string name="notif_rcs_needs_baseline_perms_title">RCS może wymagać uprawnień</string>
++    <string name="notif_rcs_not_owner_user_title">RCS może nie działać</string>
++    <string name="notif_rcs_not_owner_user_text">RCS działa na razie tylko u głównego użytkownika.</string>
++    <string name="notif_rcs_needs_baseline_perms_text">Niektórym aplikacjom brakuje uprawnień do RCS i aktywacja może się nie zakończyć. Kliknij, aby otworzyć specjalne uprawnienia usług Play.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc">Twój operator może wymagać uwierzytelnienia przez SIM do skonfigurowania RCS. Kliknij, aby otworzyć specjalne uprawnienia usług Play.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc_and_other_perms">Twój operator może wymagać uwierzytelnienia przez SIM do skonfigurowania RCS, potrzebne są też inne uprawnienia. Kliknij, aby otworzyć specjalne uprawnienia usług Play.</string>
++</resources>
+-- 
+2.43.0
+

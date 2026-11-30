@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galerie</string>
+    <string name="subtitle">Fotos und Videos</string>
+    <string name="chip_photos">Fotos</string>
+    <string name="chip_albums">Alben</string>
+    <string name="chip_videos">Videos</string>
+    <string name="chip_favorites">Favoriten</string>
+    <string name="nav_gallery">Galerie</string>
+    <string name="nav_share">Teilen</string>
+    <string name="nav_edit">Bearbeiten</string>
+    <string name="nav_trash">Papierkorb</string>
+    <string name="nav_more">Mehr</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="items" formatted="false">Elemente: %d</string>
+    <string name="search_hint">Alben und Dateien suchen</string>
+    <string name="search">Suchen</string>
+    <string name="camera">Kamera</string>
+    <string name="more">Mehr</string>
+    <string name="back">Zurück</string>
+    <string name="empty_photos">Noch keine Fotos oder Videos</string>
+    <string name="empty_photos_text">Mit der Kamera aufgenommene Fotos werden hier angezeigt.</string>
+    <string name="empty_albums">Keine Alben</string>
+    <string name="empty_videos">Keine Videos</string>
+    <string name="empty_favorites">Keine Favoriten. Fotos mit dem Stern markieren.</string>
+    <string name="empty_trash">Papierkorb ist leer</string>
+    <string name="empty_search">Nichts gefunden</string>
+    <string name="trash_title">Papierkorb</string>
+    <string name="trash_info">Elemente im Papierkorb werden nach 30 Tagen gelöscht.</string>
+    <string name="permission_needed">Die Galerie benötigt Zugriff auf Fotos und Videos.</string>
+    <string name="permission_grant">Zugriff erlauben</string>
+    <string name="select_first">Zum Auswählen Foto gedrückt halten.</string>
+    <string name="select_one">Zum Bearbeiten ein Foto auswählen.</string>
+    <string name="selected" formatted="false">Ausgewählt: %d</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="cancel_selection">Auswahl aufheben</string>
+    <string name="add_favorite">Zu Favoriten hinzufügen</string>
+    <string name="remove_favorite">Aus Favoriten entfernen</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="delete_forever">Endgültig löschen</string>
+    <string name="empty_trash_action">Papierkorb leeren</string>
+    <string name="move_to_trash">In Papierkorb verschieben</string>
+    <string name="rotate">Drehen</string>
+    <string name="save_copy">Kopie speichern</string>
+    <string name="saved">Als Kopie gespeichert</string>
+    <string name="save_failed">Speichern fehlgeschlagen</string>
+    <string name="edit_video">Nur Fotos können bearbeitet werden.</string>
+    <string name="details">Details</string>
+    <string name="file_name">Name</string>
+    <string name="file_date">Datum</string>
+    <string name="file_size">Größe</string>
+    <string name="file_resolution">Auflösung</string>
+    <string name="file_album">Album</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="no_app">Keine App für diese Aktion vorhanden.</string>
+    <string name="cannot_open">Datei kann nicht geöffnet werden.</string>
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
+    <string name="play">Wiedergeben</string>
+</resources>

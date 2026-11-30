@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalkulator</string>
+    <string name="subtitle">Szybki • Naukowy • Przeliczanie</string>
+    <string name="tab_basic">Podstawowy</string>
+    <string name="tab_scientific">Naukowy</string>
+    <string name="tab_convert">Przeliczanie</string>
+    <string name="more">Więcej opcji</string>
+    <string name="history">Historia</string>
+    <string name="history_empty">Nie ma jeszcze obliczeń.</string>
+    <string name="history_hint">Kliknij, aby użyć wyniku; przytrzymaj, aby użyć całego działania.</string>
+    <string name="clear_history">Wyczyść historię</string>
+    <string name="close">Zamknij</string>
+    <string name="copy">Kopiuj wynik</string>
+    <string name="err_div_zero">Nie można dzielić przez zero</string>
+    <string name="err_domain">Wartość nieokreślona</string>
+    <string name="err_overflow">Zbyt duża liczba</string>
+    <string name="err_syntax">Niepełne działanie</string>
+    <string name="backspace">Usuń znak</string>
+    <string name="clear">Wyczyść wszystko</string>
+    <string name="plus_minus">Zmień znak</string>
+    <string name="swap">Zamień jednostki</string>
+    <string name="deg_rad">Stopnie lub radiany</string>
+    <string name="choose_unit">Wybierz jednostkę</string>
+    <string name="cat_length">Długość</string>
+    <string name="cat_mass">Masa</string>
+    <string name="cat_area">Powierzchnia</string>
+    <string name="cat_volume">Objętość</string>
+    <string name="cat_temperature">Temperatura</string>
+    <string name="cat_speed">Prędkość</string>
+    <string name="cat_time">Czas</string>
+    <string name="cat_data">Dane</string>
+
+    <!-- Jednotky ako „názov|značka“, v poradí podľa Units.java. -->
+    <string-array name="units_length">
+        <item>Milimetr|mm</item>
+        <item>Centymetr|cm</item>
+        <item>Decymetr|dm</item>
+        <item>Metr|m</item>
+        <item>Kilometr|km</item>
+        <item>Cal|in</item>
+        <item>Stopa|ft</item>
+        <item>Jard|yd</item>
+        <item>Mila|mi</item>
+        <item>Mila morska|nmi</item>
+    </string-array>
+    <string-array name="units_mass">
+        <item>Miligram|mg</item>
+        <item>Gram|g</item>
+        <item>Dekagram|dag</item>
+        <item>Kilogram|kg</item>
+        <item>Tona|t</item>
+        <item>Uncja|oz</item>
+        <item>Funt|lb</item>
+    </string-array>
+    <string-array name="units_area">
+        <item>Milimetr kwadratowy|mm²</item>
+        <item>Centymetr kwadratowy|cm²</item>
+        <item>Decymetr kwadratowy|dm²</item>
+        <item>Metr kwadratowy|m²</item>
+        <item>Ar|a</item>
+        <item>Hektar|ha</item>
+        <item>Kilometr kwadratowy|km²</item>
+        <item>Cal kwadratowy|in²</item>
+        <item>Stopa kwadratowa|ft²</item>
+        <item>Jard kwadratowy|yd²</item>
+        <item>Akr|ac</item>
+        <item>Mila kwadratowa|mi²</item>
+    </string-array>
+    <string-array name="units_volume">
+        <item>Mililitr|ml</item>
+        <item>Centylitr|cl</item>
+        <item>Decylitr|dl</item>
+        <item>Litr|l</item>
+        <item>Hektolitr|hl</item>
+        <item>Centymetr sześcienny|cm³</item>
+        <item>Metr sześcienny|m³</item>
+        <item>Uncja płynu (US)|fl oz</item>
+        <item>Pinta (US)|pt</item>
+        <item>Galon (US)|gal US</item>
+        <item>Galon (UK)|gal UK</item>
+    </string-array>
+    <string-array name="units_temperature">
+        <item>Stopień Celsjusza|°C</item>
+        <item>Stopień Fahrenheita|°F</item>
+        <item>Kelwin|K</item>
+    </string-array>
+    <string-array name="units_speed">
+        <item>Metr na sekundę|m/s</item>
+        <item>Kilometr na godzinę|km/h</item>
+        <item>Mila na godzinę|mph</item>
+        <item>Węzeł|kn</item>
+        <item>Stopa na sekundę|ft/s</item>
+    </string-array>
+    <string-array name="units_time">
+        <item>Milisekunda|ms</item>
+        <item>Sekunda|s</item>
+        <item>Minuta|min</item>
+        <item>Godzina|h</item>
+        <item>Dzień|d</item>
+        <item>Tydzień|tyg.</item>
+        <item>Rok (365 dni)|r.</item>
+    </string-array>
+    <string-array name="units_data">
+        <item>Bit|bit</item>
+        <item>Bajt|B</item>
+        <item>Kilobajt|kB</item>
+        <item>Megabajt|MB</item>
+        <item>Gigabajt|GB</item>
+        <item>Terabajt|TB</item>
+        <item>Kibibajt|KiB</item>
+        <item>Mebibajt|MiB</item>
+        <item>Gibibajt|GiB</item>
+        <item>Tebibajt|TiB</item>
+    </string-array>
+</resources>

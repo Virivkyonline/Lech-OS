@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galeria</string>
+    <string name="subtitle">Zdjęcia i filmy</string>
+    <string name="chip_photos">Zdjęcia</string>
+    <string name="chip_albums">Albumy</string>
+    <string name="chip_videos">Filmy</string>
+    <string name="chip_favorites">Ulubione</string>
+    <string name="nav_gallery">Galeria</string>
+    <string name="nav_share">Udostępnij</string>
+    <string name="nav_edit">Edytuj</string>
+    <string name="nav_trash">Kosz</string>
+    <string name="nav_more">Więcej</string>
+    <string name="today">Dzisiaj</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="items" formatted="false">Elementy: %d</string>
+    <string name="search_hint">Szukaj albumów i plików</string>
+    <string name="search">Szukaj</string>
+    <string name="camera">Aparat</string>
+    <string name="more">Więcej</string>
+    <string name="back">Wstecz</string>
+    <string name="empty_photos">Nie ma jeszcze zdjęć ani filmów</string>
+    <string name="empty_photos_text">Tutaj pojawią się zdjęcia zrobione aparatem.</string>
+    <string name="empty_albums">Brak albumów</string>
+    <string name="empty_videos">Brak filmów</string>
+    <string name="empty_favorites">Brak ulubionych. Zdjęcie oznaczysz gwiazdką.</string>
+    <string name="empty_trash">Kosz jest pusty</string>
+    <string name="empty_search">Nic nie znaleziono</string>
+    <string name="trash_title">Kosz</string>
+    <string name="trash_info">Elementy w koszu są usuwane po 30 dniach.</string>
+    <string name="permission_needed">Galeria potrzebuje dostępu do zdjęć i filmów.</string>
+    <string name="permission_grant">Zezwól na dostęp</string>
+    <string name="select_first">Zdjęcie wybierzesz, przytrzymując je palcem.</string>
+    <string name="select_one">Aby edytować, wybierz jedno zdjęcie.</string>
+    <string name="selected" formatted="false">Wybrano: %d</string>
+    <string name="select_all">Zaznacz wszystko</string>
+    <string name="cancel_selection">Anuluj wybór</string>
+    <string name="add_favorite">Dodaj do ulubionych</string>
+    <string name="remove_favorite">Usuń z ulubionych</string>
+    <string name="restore">Przywróć</string>
+    <string name="delete_forever">Usuń na zawsze</string>
+    <string name="empty_trash_action">Opróżnij kosz</string>
+    <string name="move_to_trash">Przenieś do kosza</string>
+    <string name="rotate">Obróć</string>
+    <string name="save_copy">Zapisz kopię</string>
+    <string name="saved">Zapisano jako kopię</string>
+    <string name="save_failed">Nie udało się zapisać</string>
+    <string name="edit_video">Edytować można tylko zdjęcia.</string>
+    <string name="details">Szczegóły</string>
+    <string name="file_name">Nazwa</string>
+    <string name="file_date">Data</string>
+    <string name="file_size">Rozmiar</string>
+    <string name="file_resolution">Rozdzielczość</string>
+    <string name="file_album">Album</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Anuluj</string>
+    <string name="no_app">Brak aplikacji do wykonania tej czynności.</string>
+    <string name="cannot_open">Nie można otworzyć pliku.</string>
+    <string name="sort_newest">Od najnowszych</string>
+    <string name="sort_oldest">Od najstarszych</string>
+    <string name="play">Odtwórz</string>
+</resources>

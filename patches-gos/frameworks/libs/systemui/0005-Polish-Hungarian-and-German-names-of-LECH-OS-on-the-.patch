@@ -1,0 +1,41 @@
+From 3506a13fbd3647d767b8e67f0a87b222b6e8486e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Polish, Hungarian and German names of LECH OS on the home
+ screen
+
+Names of the browser, the app store and the maps for the three languages.
+---
+ .../icons/cache/LauncherActivityCachingLogic.kt   | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt b/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt
+index 3ae49ea..840f7b2 100644
+--- a/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt
++++ b/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt
+@@ -35,13 +35,16 @@ object LauncherActivityCachingLogic : CachingLogic<LauncherActivityInfo> {
+     override fun getUser(info: LauncherActivityInfo): UserHandle = info.user
+ 
+     // LECH OS: names of LECH OS for apps whose own name a resource overlay cannot replace (prebuilt apps that
+-    // declare overlayable resources, such as the browser Vanadium): package -> names by device language
+-    // (Slovak, Czech); the English name in every other language.
++    // declare overlayable resources, such as the browser Vanadium): package -> names by device language; the
++    // English name ("") in every other language.
+     private val LECH_LABELS = mapOf(
+-        "app.vanadium.browser" to mapOf("sk" to "Prehliadač", "cs" to "Prohlížeč", "" to "Browser"),
+-        "org.fdroid.fdroid" to
+-            mapOf("sk" to "Obchod aplikácií", "cs" to "Obchod s aplikacemi", "" to "App store"),
+-        "app.organicmaps" to mapOf("sk" to "Mapy", "cs" to "Mapy", "" to "Maps"),
++        "app.vanadium.browser" to mapOf(
++            "sk" to "Prehliadač", "cs" to "Prohlížeč", "pl" to "Przeglądarka", "hu" to "Böngésző", "" to "Browser"),
++        "org.fdroid.fdroid" to mapOf(
++            "sk" to "Obchod aplikácií", "cs" to "Obchod s aplikacemi", "pl" to "Sklep z aplikacjami",
++            "hu" to "Alkalmazásbolt", "de" to "App-Shop", "" to "App store"),
++        "app.organicmaps" to mapOf(
++            "sk" to "Mapy", "cs" to "Mapy", "pl" to "Mapy", "hu" to "Térképek", "de" to "Karten", "" to "Maps"),
+     )
+ 
+     override fun getLabel(info: LauncherActivityInfo): CharSequence? =
+-- 
+2.43.0
+

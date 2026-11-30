@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aparat</string>
+    <string name="mode_photo">ZDJĘCIE</string>
+    <string name="mode_video">WIDEO</string>
+    <string name="shutter">Zrób zdjęcie</string>
+    <string name="record">Nagraj film</string>
+    <string name="stop">Zatrzymaj nagrywanie</string>
+    <string name="switch_camera">Przełącz aparat</string>
+    <string name="flash">Lampa błyskowa</string>
+    <string name="grid">Siatka</string>
+    <string name="timer">Samowyzwalacz</string>
+    <string name="last_photo">Ostatnie zdjęcie</string>
+    <string name="permission_needed">Aparat potrzebuje dostępu do aparatu i mikrofonu (do filmów).</string>
+    <string name="permission_grant">Zezwól na dostęp</string>
+    <string name="saved">Zapisano</string>
+    <string name="save_failed">Nie udało się zapisać zdjęcia.</string>
+    <string name="camera_error">Aparat jest niedostępny.</string>
+    <string name="video_failed">Nie udało się nagrać filmu.</string>
+    <string name="back">Wstecz</string>
+    <string name="qr_code">Kod QR</string>
+    <string name="qr_link">Kod QR · link</string>
+    <string name="qr_wifi">Kod QR · sieć Wi-Fi</string>
+    <string name="qr_phone">Kod QR · numer telefonu</string>
+    <string name="qr_mail">Kod QR · e-mail</string>
+    <string name="qr_text">Kod QR · tekst</string>
+    <string name="qr_open">Otwórz</string>
+    <string name="qr_connect">Połącz</string>
+    <string name="qr_call">Zadzwoń</string>
+    <string name="qr_write">Napisz</string>
+    <string name="qr_copy">Kopiuj</string>
+    <string name="qr_copy_password">Kopiuj hasło</string>
+    <string name="qr_close">Zamknij</string>
+    <string name="qr_no_app">Żadna aplikacja nie może tego otworzyć.</string>
+    <string name="qr_wifi_manual">Tę sieć trzeba dodać ręcznie w ustawieniach Wi-Fi.</string>
+</resources>

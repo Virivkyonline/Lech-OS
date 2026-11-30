@@ -1,0 +1,190 @@
+From 47a5fdb4e23fba81d3ba4cc9dbb5d41bc66cad6c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Polish, Hungarian and German system messages and LECH OS app
+ names
+
+System messages added by the base are translated and LechAppNames gets a name column per language; other languages keep the English names.
+---
+ .../java/android/content/pm/LechAppNames.java | 47 ++++++++++++-------
+ core/res/res/values-de/string_ext.xml         | 25 ++++++++++
+ core/res/res/values-hu/string_ext.xml         | 25 ++++++++++
+ core/res/res/values-pl/string_ext.xml         | 25 ++++++++++
+ 4 files changed, 105 insertions(+), 17 deletions(-)
+ create mode 100644 core/res/res/values-de/string_ext.xml
+ create mode 100644 core/res/res/values-hu/string_ext.xml
+ create mode 100644 core/res/res/values-pl/string_ext.xml
+
+diff --git a/core/java/android/content/pm/LechAppNames.java b/core/java/android/content/pm/LechAppNames.java
+index 8c4243f..b7fc0d6 100644
+--- a/core/java/android/content/pm/LechAppNames.java
++++ b/core/java/android/content/pm/LechAppNames.java
+@@ -34,15 +34,26 @@ public final class LechAppNames {
+     /** Only this name is replaced: activities and share targets of the app keep their own labels. */
+     private static final String BROWSER_NAME = "Vanadium";
+     private static final String ICONS_PACKAGE = "lech.os.ikony";
+-    /** Package, Slovak name, name in other languages, Czech name. */
++    /** Device languages with names of their own, in the order of the name columns; other languages get English. */
++    private static final String[] LANGUAGES = {"sk", "cs", "pl", "hu", "de"};
++    /** Names of the browser: English, then one per entry of {@link #LANGUAGES}. */
++    private static final String[] BROWSER_NAMES = {"Browser", "Prehliadač", "Prohlížeč", "Przeglądarka", "Böngésző",
++        "Browser"};
++    /** Package, English name, then one name per entry of {@link #LANGUAGES}. */
+     private static final String[][] SYSTEM_PARTS = {
+-        {"com.android.settings", "Nastavenia systému", "System settings", "Nastavení systému"},
+-        {"com.android.documentsui", "Výber súborov", "File picker", "Výběr souborů"},
+-        {"app.grapheneos.pdfviewer", "Zobrazovač PDF", "PDF renderer", "Zobrazovač PDF"},
+-        {"com.android.launcher3", "Plocha", "Home screen", "Plocha"},
+-        {"org.fdroid.fdroid", "Obchod aplikácií", "App store", "Obchod s aplikacemi"},
+-        {"app.organicmaps", "Mapy", "Maps", "Mapy"},
+-        {"app.grapheneos.apps", "Zóna Google", "Google zone", "Zóna Google"},
++        {"com.android.settings", "System settings", "Nastavenia systému", "Nastavení systému", "Ustawienia systemu",
++            "Rendszerbeállítások", "Systemeinstellungen"},
++        {"com.android.documentsui", "File picker", "Výber súborov", "Výběr souborů", "Wybór plików", "Fájlválasztó",
++            "Dateiauswahl"},
++        {"app.grapheneos.pdfviewer", "PDF renderer", "Zobrazovač PDF", "Zobrazovač PDF", "Podgląd PDF",
++            "PDF-megjelenítő", "PDF-Anzeige"},
++        {"com.android.launcher3", "Home screen", "Plocha", "Plocha", "Ekran główny", "Kezdőképernyő",
++            "Startbildschirm"},
++        {"org.fdroid.fdroid", "App store", "Obchod aplikácií", "Obchod s aplikacemi", "Sklep z aplikacjami",
++            "Alkalmazásbolt", "App-Shop"},
++        {"app.organicmaps", "Maps", "Mapy", "Mapy", "Mapy", "Térképek", "Karten"},
++        {"app.grapheneos.apps", "Google zone", "Zóna Google", "Zóna Google", "Strefa Google", "Google zóna",
++            "Google-Zone"},
+     };
+ 
+     private LechAppNames() {
+@@ -59,26 +70,28 @@ public final class LechAppNames {
+             return label;
+         }
+         if (BROWSER.equals(packageName) && BROWSER_NAME.contentEquals(label)) {
+-            String language = language();
+-            return "sk".equals(language) ? "Prehliadač" : "cs".equals(language) ? "Prohlížeč" : "Browser";
++            return BROWSER_NAMES[nameIndex()];
+         }
+         if (application) {
+             for (String[] part : SYSTEM_PARTS) {
+                 if (part[0].equals(packageName)) {
+-                    String language = language();
+-                    return "sk".equals(language) ? part[1] : "cs".equals(language) ? part[3] : part[2];
++                    return part[1 + nameIndex()];
+                 }
+             }
+         }
+         return label;
+     }
+ 
+-    /** The language of the device ("sk", "cs", …), or an empty string. */
+-    @NonNull
+-    private static String language() {
++    /** The index of the name for the device language: 0 for English, 1 + position in {@link #LANGUAGES} otherwise. */
++    private static int nameIndex() {
+         LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
+-        Locale locale = locales.isEmpty() ? null : locales.get(0);
+-        return locale == null ? "" : locale.getLanguage();
++        String language = locales.isEmpty() ? "" : locales.get(0).getLanguage();
++        for (int i = 0; i < LANGUAGES.length; i++) {
++            if (LANGUAGES[i].equals(language)) {
++                return i + 1;
++            }
++        }
++        return 0;
+     }
+ 
+     /**
+diff --git a/core/res/res/values-de/string_ext.xml b/core/res/res/values-de/string_ext.xml
+new file mode 100644
+index 0000000..2af1fcb
+--- /dev/null
++++ b/core/res/res/values-de/string_ext.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: German texts of the system messages added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="bluetooth_auto_off_attribution_label">Automatisches Deaktivieren von Bluetooth</string>
++    <string name="bg_dexopt_notif_ch_title">App-Optimierung</string>
++    <string name="bg_dexopt_notif_title">Apps werden optimiert (%1$d von %2$d)</string>
++    <string name="bg_dexopt_notif_text">Bis die App-Optimierung abgeschlossen ist, kann das Gerät langsamer sein</string>
++    <string name="bg_dexopt_completed_notif_ch_title">App-Optimierung abgeschlossen</string>
++    <string name="bg_dexopt_completed_notif_title">Apps müssen neu gestartet werden</string>
++    <string name="bg_dexopt_completed_notif_text">Die App-Optimierung ist abgeschlossen. Tippen, um die optimierten Apps neu zu starten.</string>
++    <string name="notif_channel_exploit_protection">Exploit-Schutz</string>
++    <string name="notif_text_tap_to_open_settings">Zum Öffnen der Einstellungen tippen</string>
++    <string name="notif_text_tap_to_see_details">Für Details tippen</string>
++    <string name="notif_action_more_info">Weitere Informationen</string>
++    <string name="notif_native_debug_title">%1$s hat versucht, das Debugging von nativem Code zu verwenden</string>
++    <string name="notif_ch_system_journal">Systemjournal</string>
++    <string name="process_crash_notif_title">Prozess %1$s ist abgestürzt</string>
++    <string name="fsck_error_notif_title">Dateisystemfehler erkannt</string>
++    <string name="notif_memtag_crash_title">Speicher-Tagging hat einen Fehler in %1$s erkannt</string>
++    <string name="notif_hmalloc_crash_title">hardened_malloc hat einen Fehler in %1$s erkannt</string>
++    <string name="notif_memory_dcl_title">%1$s hat versucht, Code aus dem Arbeitsspeicher zu laden (DCL)</string>
++    <string name="notif_storage_dcl_title">%1$s hat versucht, Code aus dem Speicher zu laden (DCL)</string>
++    <string name="usb_port_security_error_title">Schutz des USB-C-Anschlusses fehlgeschlagen</string>
++    <string name="clipboard_access_blocked">Zugriff auf die Zwischenablage für %1$s blockiert</string>
++</resources>
+diff --git a/core/res/res/values-hu/string_ext.xml b/core/res/res/values-hu/string_ext.xml
+new file mode 100644
+index 0000000..7313d09
+--- /dev/null
++++ b/core/res/res/values-hu/string_ext.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Hungarian texts of the system messages added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="bluetooth_auto_off_attribution_label">Bluetooth automatikus kikapcsolása</string>
++    <string name="bg_dexopt_notif_ch_title">Alkalmazások optimalizálása</string>
++    <string name="bg_dexopt_notif_title">Alkalmazások optimalizálása (%1$d / %2$d)</string>
++    <string name="bg_dexopt_notif_text">Amíg az alkalmazások optimalizálása be nem fejeződik, az eszköz lassabb lehet</string>
++    <string name="bg_dexopt_completed_notif_ch_title">Az alkalmazások optimalizálása befejeződött</string>
++    <string name="bg_dexopt_completed_notif_title">Újra kell indítani az alkalmazásokat</string>
++    <string name="bg_dexopt_completed_notif_text">Az alkalmazások optimalizálása befejeződött. Koppintson az optimalizált alkalmazások újraindításához.</string>
++    <string name="notif_channel_exploit_protection">Támadások elleni védelem</string>
++    <string name="notif_text_tap_to_open_settings">Koppintson a beállítások megnyitásához</string>
++    <string name="notif_text_tap_to_see_details">Koppintson a részletekért</string>
++    <string name="notif_action_more_info">További információ</string>
++    <string name="notif_native_debug_title">A(z) %1$s alkalmazás natív kód hibakeresését próbálta használni</string>
++    <string name="notif_ch_system_journal">Rendszernapló</string>
++    <string name="process_crash_notif_title">A(z) %1$s folyamat összeomlott</string>
++    <string name="fsck_error_notif_title">Fájlrendszerhiba észlelve</string>
++    <string name="notif_memtag_crash_title">A memóriacímkézés hibát észlelt itt: %1$s</string>
++    <string name="notif_hmalloc_crash_title">A hardened_malloc hibát észlelt itt: %1$s</string>
++    <string name="notif_memory_dcl_title">A(z) %1$s alkalmazás memóriából próbált kódot betölteni (DCL)</string>
++    <string name="notif_storage_dcl_title">A(z) %1$s alkalmazás tárhelyről próbált kódot betölteni (DCL)</string>
++    <string name="usb_port_security_error_title">Az USB-C port védelme meghiúsult</string>
++    <string name="clipboard_access_blocked">A(z) %1$s alkalmazás vágólap-hozzáférése le lett tiltva</string>
++</resources>
+diff --git a/core/res/res/values-pl/string_ext.xml b/core/res/res/values-pl/string_ext.xml
+new file mode 100644
+index 0000000..97bc6d2
+--- /dev/null
++++ b/core/res/res/values-pl/string_ext.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Polish texts of the system messages added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="bluetooth_auto_off_attribution_label">Automatyczne wyłączanie Bluetooth</string>
++    <string name="bg_dexopt_notif_ch_title">Optymalizacja aplikacji</string>
++    <string name="bg_dexopt_notif_title">Optymalizowanie aplikacji (%1$d z %2$d)</string>
++    <string name="bg_dexopt_notif_text">Do czasu zakończenia optymalizacji aplikacji urządzenie może działać wolniej</string>
++    <string name="bg_dexopt_completed_notif_ch_title">Optymalizacja aplikacji zakończona</string>
++    <string name="bg_dexopt_completed_notif_title">Trzeba ponownie uruchomić aplikacje</string>
++    <string name="bg_dexopt_completed_notif_text">Optymalizacja aplikacji została zakończona. Kliknij, aby ponownie uruchomić zoptymalizowane aplikacje.</string>
++    <string name="notif_channel_exploit_protection">Ochrona przed atakami</string>
++    <string name="notif_text_tap_to_open_settings">Kliknij, aby otworzyć ustawienia</string>
++    <string name="notif_text_tap_to_see_details">Kliknij, aby zobaczyć szczegóły</string>
++    <string name="notif_action_more_info">Więcej informacji</string>
++    <string name="notif_native_debug_title">Aplikacja %1$s próbowała użyć debugowania kodu natywnego</string>
++    <string name="notif_ch_system_journal">Dziennik systemowy</string>
++    <string name="process_crash_notif_title">Proces %1$s uległ awarii</string>
++    <string name="fsck_error_notif_title">Wykryto błąd systemu plików</string>
++    <string name="notif_memtag_crash_title">Tagowanie pamięci wykryło błąd w %1$s</string>
++    <string name="notif_hmalloc_crash_title">hardened_malloc wykrył błąd w %1$s</string>
++    <string name="notif_memory_dcl_title">Aplikacja %1$s próbowała wczytać kod z pamięci (DCL)</string>
++    <string name="notif_storage_dcl_title">Aplikacja %1$s próbowała wczytać kod z pamięci masowej (DCL)</string>
++    <string name="usb_port_security_error_title">Ochrona portu USB-C zawiodła</string>
++    <string name="clipboard_access_blocked">Aplikacji %1$s zablokowano dostęp do schowka</string>
++</resources>
+-- 
+2.43.0
+

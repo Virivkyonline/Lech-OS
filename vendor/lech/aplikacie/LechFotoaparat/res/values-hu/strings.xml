@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kamera</string>
+    <string name="mode_photo">FOTÓ</string>
+    <string name="mode_video">VIDEÓ</string>
+    <string name="shutter">Fénykép készítése</string>
+    <string name="record">Videó rögzítése</string>
+    <string name="stop">Rögzítés leállítása</string>
+    <string name="switch_camera">Kameraváltás</string>
+    <string name="flash">Vaku</string>
+    <string name="grid">Rács</string>
+    <string name="timer">Önkioldó</string>
+    <string name="last_photo">Legutóbbi fotó</string>
+    <string name="permission_needed">A Kamerának hozzáférésre van szüksége a kamerához és a mikrofonhoz (videókhoz).</string>
+    <string name="permission_grant">Hozzáférés engedélyezése</string>
+    <string name="saved">Mentve</string>
+    <string name="save_failed">Nem sikerült menteni a fotót.</string>
+    <string name="camera_error">A kamera nem érhető el.</string>
+    <string name="video_failed">Nem sikerült rögzíteni a videót.</string>
+    <string name="back">Vissza</string>
+    <string name="qr_code">QR-kód</string>
+    <string name="qr_link">QR-kód · link</string>
+    <string name="qr_wifi">QR-kód · Wi-Fi-hálózat</string>
+    <string name="qr_phone">QR-kód · telefonszám</string>
+    <string name="qr_mail">QR-kód · e-mail</string>
+    <string name="qr_text">QR-kód · szöveg</string>
+    <string name="qr_open">Megnyitás</string>
+    <string name="qr_connect">Csatlakozás</string>
+    <string name="qr_call">Hívás</string>
+    <string name="qr_write">Írás</string>
+    <string name="qr_copy">Másolás</string>
+    <string name="qr_copy_password">Jelszó másolása</string>
+    <string name="qr_close">Bezárás</string>
+    <string name="qr_no_app">Egyetlen alkalmazás sem tudja megnyitni.</string>
+    <string name="qr_wifi_manual">Ezt a hálózatot kézzel kell hozzáadni a Wi-Fi beállításaiban.</string>
+</resources>

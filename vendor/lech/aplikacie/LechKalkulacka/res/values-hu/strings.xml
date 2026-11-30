@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Számológép</string>
+    <string name="subtitle">Gyors • Tudományos • Átváltás</string>
+    <string name="tab_basic">Alap</string>
+    <string name="tab_scientific">Tudományos</string>
+    <string name="tab_convert">Átváltás</string>
+    <string name="more">További lehetőségek</string>
+    <string name="history">Előzmények</string>
+    <string name="history_empty">Még nincsenek számítások.</string>
+    <string name="history_hint">Koppintással az eredményt, hosszan nyomva a teljes műveletet használja.</string>
+    <string name="clear_history">Előzmények törlése</string>
+    <string name="close">Bezárás</string>
+    <string name="copy">Eredmény másolása</string>
+    <string name="err_div_zero">Nullával nem lehet osztani</string>
+    <string name="err_domain">Nincs értelmezve</string>
+    <string name="err_overflow">Túl nagy szám</string>
+    <string name="err_syntax">Hiányos művelet</string>
+    <string name="backspace">Karakter törlése</string>
+    <string name="clear">Összes törlése</string>
+    <string name="plus_minus">Előjel váltása</string>
+    <string name="swap">Egységek felcserélése</string>
+    <string name="deg_rad">Fok vagy radián</string>
+    <string name="choose_unit">Egység kiválasztása</string>
+    <string name="cat_length">Hossz</string>
+    <string name="cat_mass">Tömeg</string>
+    <string name="cat_area">Terület</string>
+    <string name="cat_volume">Térfogat</string>
+    <string name="cat_temperature">Hőmérséklet</string>
+    <string name="cat_speed">Sebesség</string>
+    <string name="cat_time">Idő</string>
+    <string name="cat_data">Adat</string>
+
+    <!-- Jednotky ako „názov|značka“, v poradí podľa Units.java. -->
+    <string-array name="units_length">
+        <item>Milliméter|mm</item>
+        <item>Centiméter|cm</item>
+        <item>Deciméter|dm</item>
+        <item>Méter|m</item>
+        <item>Kilométer|km</item>
+        <item>Hüvelyk|in</item>
+        <item>Láb|ft</item>
+        <item>Yard|yd</item>
+        <item>Mérföld|mi</item>
+        <item>Tengeri mérföld|nmi</item>
+    </string-array>
+    <string-array name="units_mass">
+        <item>Milligramm|mg</item>
+        <item>Gramm|g</item>
+        <item>Dekagramm|dag</item>
+        <item>Kilogramm|kg</item>
+        <item>Tonna|t</item>
+        <item>Uncia|oz</item>
+        <item>Font|lb</item>
+    </string-array>
+    <string-array name="units_area">
+        <item>Négyzetmilliméter|mm²</item>
+        <item>Négyzetcentiméter|cm²</item>
+        <item>Négyzetdeciméter|dm²</item>
+        <item>Négyzetméter|m²</item>
+        <item>Ár|a</item>
+        <item>Hektár|ha</item>
+        <item>Négyzetkilométer|km²</item>
+        <item>Négyzethüvelyk|in²</item>
+        <item>Négyzetláb|ft²</item>
+        <item>Négyzetyard|yd²</item>
+        <item>Acre|ac</item>
+        <item>Négyzetmérföld|mi²</item>
+    </string-array>
+    <string-array name="units_volume">
+        <item>Milliliter|ml</item>
+        <item>Centiliter|cl</item>
+        <item>Deciliter|dl</item>
+        <item>Liter|l</item>
+        <item>Hektoliter|hl</item>
+        <item>Köbcentiméter|cm³</item>
+        <item>Köbméter|m³</item>
+        <item>Folyadékuncia (US)|fl oz</item>
+        <item>Pint (US)|pt</item>
+        <item>Gallon (US)|gal US</item>
+        <item>Gallon (UK)|gal UK</item>
+    </string-array>
+    <string-array name="units_temperature">
+        <item>Celsius-fok|°C</item>
+        <item>Fahrenheit-fok|°F</item>
+        <item>Kelvin|K</item>
+    </string-array>
+    <string-array name="units_speed">
+        <item>Méter per másodperc|m/s</item>
+        <item>Kilométer per óra|km/h</item>
+        <item>Mérföld per óra|mph</item>
+        <item>Csomó|kn</item>
+        <item>Láb per másodperc|ft/s</item>
+    </string-array>
+    <string-array name="units_time">
+        <item>Ezredmásodperc|ms</item>
+        <item>Másodperc|s</item>
+        <item>Perc|min</item>
+        <item>Óra|h</item>
+        <item>Nap|d</item>
+        <item>Hét|hét</item>
+        <item>Év (365 nap)|év</item>
+    </string-array>
+    <string-array name="units_data">
+        <item>Bit|bit</item>
+        <item>Bájt|B</item>
+        <item>Kilobájt|kB</item>
+        <item>Megabájt|MB</item>
+        <item>Gigabájt|GB</item>
+        <item>Terabájt|TB</item>
+        <item>Kibibájt|KiB</item>
+        <item>Mebibájt|MiB</item>
+        <item>Gibibájt|GiB</item>
+        <item>Tebibájt|TiB</item>
+    </string-array>
+</resources>

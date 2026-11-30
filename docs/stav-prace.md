@@ -503,6 +503,15 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    doplniť až podľa potreby); model musí byť otvorený a dosť malý pre pamäť telefónu (Pixel 9 má 12 GB);
    služby AI Googlu v telefóne nepoužívame. Zadanie (čo má asistent vedieť, jazyky, veľkosť) ešte treba
    napísať – samostatná etapa po ostrej zostave, kľúčoch a serveri aktualizácií.
+   **30. 11.: jazyky (rozhodnutie vlastníka – najprv jazyky: poľský, maďarský, český, rakúsky, nemecký).** Pridaná
+   poľština (pl), maďarčina (hu) a nemčina (de; rakúska de-AT používa nemecké texty): 10 aplikácií LECH
+   (`values-pl`, `values-hu`, `values-de`, 730 textov na jazyk) a 7 záplat základu (Settings 0006, GmsCompat 0003,
+   SetupWizard2 0004, Dialer 0004, LatinIME 0004, frameworks/base 0018, frameworks/libs/systemui 0005 – spolu
+   ~560 textov na jazyk + názvy aplikácií). Zóna Google = „Strefa Google“ / „Google zóna“ / „Google-Zone“.
+   **Preklad je strojový, v telefóne neskúšaný; pred predajom ho má prečítať rodený hovoriaci.** Neoverené názvy
+   položiek cudzích aplikácií v texte (Android Auto „Pripojiť vozidlo“, názvy Google aplikácií a povolení).
+   Chýba: slovníky klávesnice pre nové jazyky (je len `main_sk.dict`), názvy v `ikony_prekrytia.py` a priečinkoch
+   plochy (Launcher3 0003). **Čaká na zostavu 0.6.21-dev**; potom skúška: Systém → Jazyky → každý jazyk.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.

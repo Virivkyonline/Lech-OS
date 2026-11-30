@@ -1,0 +1,1114 @@
+From 87f3c6794310c747c37c261318a0e0e169cdf722 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0000
+Subject: [PATCH] Polish, Hungarian and German texts of the settings added by
+ the base
+
+Translations of the Slovak texts of strings_ext.xml and of the exploit protection screens.
+---
+ .../strings_app_exploit_protection.xml        |  91 ++++++
+ res/values-de/strings_ext.xml                 | 260 ++++++++++++++++++
+ .../strings_app_exploit_protection.xml        |  91 ++++++
+ res/values-hu/strings_ext.xml                 | 260 ++++++++++++++++++
+ .../strings_app_exploit_protection.xml        |  91 ++++++
+ res/values-pl/strings_ext.xml                 | 260 ++++++++++++++++++
+ 6 files changed, 1053 insertions(+)
+ create mode 100644 res/values-de/strings_app_exploit_protection.xml
+ create mode 100644 res/values-de/strings_ext.xml
+ create mode 100644 res/values-hu/strings_app_exploit_protection.xml
+ create mode 100644 res/values-hu/strings_ext.xml
+ create mode 100644 res/values-pl/strings_app_exploit_protection.xml
+ create mode 100644 res/values-pl/strings_ext.xml
+
+diff --git a/res/values-de/strings_app_exploit_protection.xml b/res/values-de/strings_app_exploit_protection.xml
+new file mode 100644
+index 0000000..0acec83
+--- /dev/null
++++ b/res/values-de/strings_app_exploit_protection.xml
+@@ -0,0 +1,91 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- German texts of LECH OS for the per-app exploit protection settings of the base. -->
++<resources>
++    <string name="exploit_protection_category_title">Exploit-Schutz</string>
++
++    <string name="aep_allowed">Erlaubt</string>
++    <string name="aep_blocked">Blockiert</string>
++    <string name="aep_default">Standard (%1$s)</string>
++    <string name="aep_disabled">Deaktiviert</string>
++    <string name="aep_enabled">Aktiviert</string>
++    <string name="aep_restricted">Eingeschränkt</string>
++
++    <string name="aep_confirm_disable_title">Warnung</string>
++    <string name="aep_confirm_disable_warning_msg">Diese Einstellung schwächt den Exploit-Schutz der ausgewählten App.</string>
++    <string name="aep_confirm_disable_proceed_btn">Weiter</string>
++
++    <string name="aep_dvr_default_security_setting">Der Standardwert kann unter %1$s geändert werden</string>
++
++    <string name="aep_dvr_compat_config_hardening_opt_in">Die ausgewählte App funktioniert bekanntermaßen mit dieser Einstellung</string>
++    <string name="aep_dvr_compat_config_hardening_opt_out">Standardmäßig %1$s, da diese App dies bekanntermaßen benötigt.\nDieses Verhalten kann unter %2$s deaktiviert werden.</string>
++
++    <string name="aep_dvr_app_is_client_of_gmscore">Standardmäßig %1$s, da diese App von den Play-Diensten abhängt</string>
++
++    <string name="aep_default_main_switch_block_for_3p_apps">Für Drittanbieter-Apps standardmäßig blockieren</string>
++    <string name="aep_default_main_switch_restrict_for_3p_apps">Für Drittanbieter-Apps standardmäßig einschränken</string>
++    <string name="aep_default_main_switch_disable_for_3p_apps">Für Drittanbieter-Apps standardmäßig deaktivieren</string>
++    <string name="aep_default_summary_restricted">Standardmäßig eingeschränkt</string>
++    <string name="aep_default_summary_restricted_except_for_gmscore_clients">Standardmäßig eingeschränkt, außer für Apps, die von den Play-Diensten abhängen</string>
++    <string name="aep_default_summary_disabled">Standardmäßig deaktiviert</string>
++    <string name="aep_default_summary_blocked">Standardmäßig blockiert</string>
++    <string name="aep_default_summary_allowed_for_3p_apps">Für Drittanbieter-Apps standardmäßig erlaubt</string>
++    <string name="aep_default_summary_enabled_for_3p_apps">Für Drittanbieter-Apps standardmäßig aktiviert</string>
++
++    <string name="aep_ir_exploit_protection_compat_mode">%1$s ist aktiviert</string>
++
++    <string name="aep_compat_mode_title">Kompatibilitätsmodus des Exploit-Schutzes</string>
++    <string name="aep_compat_mode_summary">Deaktiviert für die App einige Exploit-Schutzfunktionen von LECH OS, falls sie nicht funktioniert</string>
++
++    <string name="aep_hmalloc">Gehärtete Speicherverwaltung</string>
++    <string name="aep_hmalloc_footer">Die gehärtete Speicherverwaltung (hardened_malloc) schützt wirksam vor der häufigsten Art von Sicherheitslücken (Speicherbeschädigung) und verkürzt die Zeit, in der sensible Daten im Arbeitsspeicher verbleiben.</string>
++    <string name="aep_hmalloc_ir_no_native_code">Diese App enthält keinen nativen Code</string>
++    <string name="aep_hmalloc_ir_32_bit_native_code">Dies ist eine 32-Bit-App, die gehärtete Speicherverwaltung gibt es nur für 64 Bit</string>
++    <string name="aep_hmalloc_ir_preinstalled_app">Bei vorinstallierten Apps kann die gehärtete Speicherverwaltung nicht deaktiviert werden</string>
++    <string name="aep_hmalloc_ir_debuggable_app">Dies ist eine debugfähige App, die gehärtete Speicherverwaltung kann nicht deaktiviert werden</string>
++
++    <string name="aep_ext_va_space">Erweiterter Adressraum</string>
++    <string name="aep_ext_va_space_footer">Erweitert den virtuellen Adressraum von 39 auf 48 Bit, was die zufällige Anordnung des Speichers deutlich verbessert.</string>
++    <string name="aep_ext_va_space_ir_32_bit_native_code">Funktioniert nicht mit 32-Bit-Apps</string>
++    <string name="aep_ext_va_space_ir_hardened_malloc">Von der gehärteten Speicherverwaltung benötigt</string>
++    <string name="aep_ext_va_space_ir_zygote_spawning">Zum Deaktivieren des sicheren Startens ohne gehärtete Speicherverwaltung erforderlich</string>
++
++    <string name="aep_native_debug_title">Debugging von nativem Code</string>
++    <string name="aep_native_debug_notif_toggle_title">Über blockierte Zugriffsversuche benachrichtigen</string>
++    <string name="aep_native_debug_footer">Das Debugging von nativem Code (ptrace) schwächt die Isolation der App geringfügig. Manche Apps (vor allem Banking-Apps) nutzen es, um Manipulationen zu erkennen.</string>
++    <string name="aep_native_debug_dvr_is_system_app">Für vorinstallierte Apps ist das Debugging von nativem Code immer blockiert</string>
++
++    <string name="aep_memtag">Speicher-Tagging</string>
++    <string name="aep_memtag_notif_toggle_time">Über erkannte Fehler benachrichtigen</string>
++    <string name="aep_memtag_footer">Speicher-Tagging schützt wirksam vor dem Ausnutzen von Speicherfehlern (z. B. Use-after-free, Pufferüberlauf).</string>
++    <string name="aep_memtag_dvr_is_system_app">Bei vorinstallierten Apps ist Speicher-Tagging immer aktiviert</string>
++    <string name="aep_memtag_dvr_no_native_code">Bei Apps ohne nativen Code ist Speicher-Tagging immer aktiviert</string>
++    <string name="aep_memtag_dvr_manifest_opt_in">Diese App hat Speicher-Tagging selbst aktiviert</string>
++
++    <string name="aep_default_memtag_main_switch_title">Standardmäßig aktivieren</string>
++    <string name="aep_default_memtag_main_switch_summary">Gilt nicht für Apps, die bekanntermaßen mit Speicher-Tagging funktionieren</string>
++    <string name="aep_default_memtag_footer">Speicher-Tagging schützt wirksam vor dem Ausnutzen von Speicherfehlern (z. B. Use-after-free, Pufferüberlauf).\n\nBei vorinstallierten Apps und Drittanbieter-Apps, die bekanntermaßen damit funktionieren (z. B. Apps ohne nativen Code), ist es unabhängig von dieser Einstellung immer aktiviert.</string>
++    <string name="aep_default_memtag_summary_on">Standardmäßig aktiviert</string>
++    <string name="aep_default_memtag_summary_off">Standardmäßig deaktiviert, außer für Apps, die bekanntermaßen mit Speicher-Tagging funktionieren</string>
++
++    <string name="dcl_notif_toggle_title">Über blockierte Versuche, Code zu laden, benachrichtigen</string>
++    <string name="aep_default_dcl_footer_ending">Gilt nicht für vorinstallierte Apps – bei ihnen ist das dynamische Laden von Code immer eingeschränkt.</string>
++
++    <string name="aep_memory_dcl">Dynamisches Laden von Code aus dem Arbeitsspeicher</string>
++    <string name="aep_memory_dcl_short">Code aus Arbeitsspeicher laden</string>
++    <string name="aep_memory_dcl_dvr_is_system_app">Für diese vorinstallierte App ist das Laden von Code aus dem Arbeitsspeicher immer eingeschränkt</string>
++    <string name="aep_memory_dcl_footer">Das dynamische Laden von Code aus dem Arbeitsspeicher nutzen meist Apps, die Code zur Laufzeit kompilieren (JIT), um Code außerhalb ihres Installationspakets auszuführen.\nDas macht die App anfälliger, da so geladener Code verändert oder untergeschoben werden kann.</string>
++
++    <string name="aep_storage_dcl">Dynamisches Laden von Code aus dem Speicher</string>
++    <string name="aep_storage_dcl_short">Code aus Speicher laden</string>
++    <string name="aep_storage_dcl_dvr_is_system_app">Für diese vorinstallierte App ist das Laden von Code aus dem Speicher immer eingeschränkt</string>
++    <string name="aep_storage_dcl_footer">Dynamisches Laden von Code aus dem Speicher bedeutet, dass die App fremden Code aus Dateien ausführen kann, die nicht zu ihrem Installationspaket gehören.\nDas macht die App anfälliger, da so geladener Code verändert oder untergeschoben werden kann.\n\nDie meisten Apps, die von den Play-Diensten abhängen, benötigen die Erlaubnis, Code aus dem Speicher zu laden.</string>
++
++    <string name="aep_webview_jit">Laufzeitkompilierung in WebView (JIT)</string>
++    <string name="aep_webview_jit_footer">WebView ist eine Systemkomponente, die in Apps Webinhalte anzeigt.\nDie Laufzeitkompilierung (JIT) macht WebView deutlich schneller, die App aber anfälliger.\n\nGilt nicht für vorinstallierte Apps – bei der überwiegenden Mehrheit ist JIT in WebView immer deaktiviert.</string>
++
++    <string name="aep_exec_spawning">Sicheres Starten der App</string>
++    <string name="aep_exec_spawning_footer">Die App wird auf sicherere Weise gestartet als im normalen Android; sie belegt mehr Arbeitsspeicher und startet etwas langsamer.</string>
++    <string name="aep_default_exec_spawning_main_switch_title">Standardmäßig aktivieren</string>
++    <string name="aep_default_exec_spawning_footer">Apps werden auf sicherere Weise gestartet als im normalen Android; das dauert etwas länger und die App-Prozesse belegen mehr Arbeitsspeicher.</string>
++    <string name="aep_default_exec_spawning_summary_on">Standardmäßig aktiviert</string>
++</resources>
+diff --git a/res/values-de/strings_ext.xml b/res/values-de/strings_ext.xml
+new file mode 100644
+index 0000000..8f9ee67
+--- /dev/null
++++ b/res/values-de/strings_ext.xml
+@@ -0,0 +1,260 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: German texts of the settings added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="hardware_sku">Hardware-Kennung (SKU)</string>
++    <string name="auto_off_never">Nie</string>
++    <string name="bool_setting_enable">Aktivieren</string>
++    <string name="bool_setting_enabled">Aktiviert</string>
++    <string name="bool_setting_disabled">Deaktiviert</string>
++    <string name="exploit_protection_settings">Exploit-Schutz</string>
++    <string name="app_exploit_protection_category">Exploit-Schutz der App</string>
++    <string name="scramble_pin_title">Ziffern bei PIN-Eingabe zufällig anordnen</string>
++    <string name="sandboxed_google_play">Google-Zone (isoliertes Google Play)</string>
++    <string name="sandboxed_google_play_work_profile">Google-Zone (Arbeitsprofil)</string>
++    <string name="private_space_hide_discoverability_warning">Das Ausblenden des privaten Bereichs verbirgt nicht, dass Sie einen haben. Andere Teile des Systems können sein Vorhandensein verraten.</string>
++    <string name="user_settings_send_censored_notifications_to_current">Benachrichtigungen an aktuellen Nutzer senden</string>
++    <string name="user_settings_send_censored_notifications_to_current_summary">Wenn Sie im Hintergrund aktiv sind, werden Benachrichtigungen von Ihrem Sperrbildschirm an den aktuellen Nutzer weitergeleitet. Angezeigt werden nur Nutzername, App-Name und Empfangszeit.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_title">Apps die Berechtigung „Sensoren“ standardmäßig erteilen</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_on">„Sensoren“ ist keine Standardberechtigung; ohne sie funktionieren Apps möglicherweise nicht richtig.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_off">Wenn eine App Sensoren verwenden möchte, erscheint eine Berechtigungsanfrage. Manche Apps müssen nach dem Erteilen der Berechtigung „Sensoren“ manuell neu gestartet werden.</string>
++    <string name="keyguard_camera_title">Kamera bei gesperrtem Telefon erlauben</string>
++    <string name="auto_reboot_title">Automatischer Neustart</string>
++    <string name="auto_reboot_footer">Das Gerät startet automatisch neu, wenn es innerhalb der gewählten Zeit nicht entsperrt wurde.</string>
++    <string name="screenshot_timestamp_exif_title">Screenshot-Zeit in EXIF speichern</string>
++    <string name="screenshot_timestamp_exif_summary">Fügt die Erstellungszeit zu den EXIF-Metadaten des Screenshots hinzu</string>
++    <string name="pref_gnss_supl_title">Secure User Plane Location (SUPL)</string>
++    <string name="pref_gnss_supl_footer">A-GNSS (unterstützte Satellitenortung) anhand von Mobilfunkmasten in der Umgebung.</string>
++    <string name="supl_enabled_grapheneos_proxy">GrapheneOS-Proxy</string>
++    <string name="supl_enabled_standard_server">Standardserver</string>
++    <string name="supl_disabled">Deaktiviert</string>
++    <string name="supl_disabled_summary">Die Standortbestimmung wird deutlich langsamer, vor allem wenn auch PSDS deaktiviert ist</string>
++    <string name="g_euicc_lpa_title">eSIM-Unterstützung</string>
++    <string name="g_euicc_lpa_enable_dialog_msg">Zum Aktivieren dieser Einstellung muss das Gerät neu gestartet werden.</string>
++    <string name="g_euicc_lpa_disable_dialog_title">Warnung</string>
++    <string name="g_euicc_lpa_disable_dialog_msg">Nach dem Deaktivieren der eSIM-Unterstützung funktioniert Folgendes nicht:\n• Hinzufügen neuer eSIMs\n• Aktivieren und Deaktivieren vorhandener eSIMs\n• Entfernen von eSIMs, auch vom Sperrbildschirm aus (z. B. wenn die eSIM durch eine vergessene PIN gesperrt ist)\n• Löschen von eSIMs beim Zurücksetzen auf Werkseinstellungen\n\nDas Gerät wird automatisch neu gestartet.</string>
++    <string name="g_euicc_lpa_restart_button">Neu starten</string>
++    <string name="g_euicc_lpa_proceed_button">Weiter</string>
++    <string name="sim_action_esim_support_disabled_title">eSIM kann nicht deaktiviert werden</string>
++    <string name="sim_action_esim_support_disabled_text">Die eSIM-Unterstützung ist deaktiviert. Aktivieren Sie die eSIM-Unterstützung, um die eSIM zu deaktivieren.</string>
++    <string name="remote_provisioning_title">Bereitstellung von Attestierungsschlüsseln</string>
++    <string name="remote_provisioning_enabled_grapheneos_proxy">GrapheneOS-Proxy</string>
++    <string name="remote_provisioning_enabled_google_server">Google-Server</string>
++    <string name="remote_provisioning_disabled">Deaktiviert</string>
++    <string name="Google_apps_special_accelerator_access_title">Sonderzugriff von Google-Apps auf Hardwarebeschleuniger</string>
++    <string name="Google_apps_special_accelerator_access_summary_granted">Zugriff erlaubt</string>
++    <string name="Google_apps_special_accelerator_access_summary_not_granted">Zugriff nicht erlaubt</string>
++    <string name="Google_apps_special_accelerator_access_main_switch">Google-Apps Sonderzugriff auf Hardwarebeschleuniger erlauben</string>
++    <string name="Google_apps_special_accelerator_access_footer">Manche Google-Apps erwarten einen besonderen, weiter reichenden Zugriff auf Hardwarebeschleuniger als gewöhnliche Apps. Zum Beispiel:\n• Pixel Camera\n• Google Fotos\n• Google Recorder\n\nDiese Einstellung gilt für alle Nutzer des Geräts.</string>
++    <string name="pref_gnss_psds_title">Vorhersage von Satellitenpositionen (PSDS)</string>
++    <string name="gnss_psds_footer">Bei aktiviertem PSDS werden regelmäßig PSDS-Datendateien heruntergeladen, die die Standortbestimmung beschleunigen und verbessern. An den Server wird keine Anfrage mit Daten über Sie gesendet. Die Dateien enthalten Bahnen und Status der Satelliten, Umgebungsdaten der Erde und Zeitkorrekturen.</string>
++    <string name="psds_enabled_grapheneos_server">GrapheneOS-Server</string>
++    <string name="psds_enabled_standard_server">Standardserver</string>
++    <string name="psds_disabled">Deaktiviert</string>
++    <string name="psds_disabled_summary">Die Standortbestimmung wird deutlich langsamer, vor allem wenn auch SUPL deaktiviert ist</string>
++    <string name="contact_scopes">Kontaktbereiche</string>
++    <string name="storage_scopes">Speicherbereiche</string>
++    <string name="conn_checks_grapheneos_server">GrapheneOS-Server</string>
++    <string name="conn_checks_google_server">Standardserver (Google)</string>
++    <string name="conn_checks_disabled">Deaktiviert</string>
++    <string name="conn_checks_title">Prüfungen der Internetverbindung</string>
++    <string name="conn_checks_footer">Eine Verbindungsprüfung ist eine spezielle leere Anfrage an einen Server, mit der festgestellt wird, ob das aktuelle Netzwerk Internetzugang hat. Die Prüfungen erfolgen über HTTP, HTTPS, DNS, DNS-over-TLS und DNS-over-HTTPS.</string>
++    <string name="wifi_auto_off_title">WLAN automatisch deaktivieren</string>
++    <string name="wifi_auto_off_footer">Ist das WLAN nicht verbunden, wird es nach der gewählten Zeit deaktiviert.</string>
++    <string name="bluetooth_auto_off_title">Bluetooth automatisch deaktivieren</string>
++    <string name="bluetooth_auto_off_footer">Ist kein Gerät verbunden, wird Bluetooth nach der gewählten Zeit deaktiviert.</string>
++    <string name="widevine_provisioning_title">Bereitstellung des Widevine-Zertifikats</string>
++    <string name="widevine_provisioning_enabled_grapheneos_proxy">GrapheneOS-Proxy</string>
++    <string name="widevine_provisioning_enabled_google_server">Google-Server</string>
++    <string name="widevine_provisioning_footer">Das abgerufene Zertifikat wird für den Zugriff auf DRM-geschützte Inhalte verwendet.</string>
++    <string name="user_app_install">Installation und Updates von Apps</string>
++    <string name="user_app_install_enabled">Erlaubt</string>
++    <string name="user_app_install_enabled_first_party_sources">Nur aus Systemquellen erlaubt</string>
++    <string name="user_app_install_disabled">Nicht erlaubt</string>
++    <string name="user_app_install_enabled_desc">Installation und Updates von Apps erlauben</string>
++    <string name="user_app_install_enabled_first_party_sources_desc">Installation und Updates von Apps nur aus Systemquellen erlauben</string>
++    <string name="user_app_install_disabled_desc">Installation und Updates von Apps nicht erlauben</string>
++    <string name="user_run_in_background">Ausführung im Hintergrund erlauben</string>
++    <string name="allow_automatic_per_app_epcm_title">Automatischer Kompatibilitätsmodus des Exploit-Schutzes</string>
++    <string name="allow_automatic_per_app_epcm_summary">Automatisches Deaktivieren von Schutzfunktionen für Apps erlauben, die dies bekanntermaßen benötigen</string>
++    <string name="app_exploit_protection_default_value_warning">Warnung: Nach dem Aktivieren dieser Einstellung funktionieren manche Apps möglicherweise nicht mehr.</string>
++    <string name="allow_access_to_obb_directory_title">Zugriff auf Ordner Android/obb erlauben</string>
++    <string name="allow_access_to_obb_directory_summary">Erforderlich für die Installation einiger großer Apps (vor allem Spiele), die OBB-Erweiterungsdateien verwenden</string>
++    <string name="battery_share_description">Andere Geräte durch Auflegen auf die Rückseite des Telefons laden</string>
++    <string name="battery_share">Akkufreigabe</string>
++    <string name="show_system_process_crash_notifs_title">Über Abstürze von Systemprozessen benachrichtigen</string>
++    <string name="show_system_process_crash_notifs_summary">Solche Abstürze können auf einen Angriffsversuch hindeuten</string>
++    <string name="view_logs">Protokolle anzeigen</string>
++    <string name="usbc_port_title">USB-C-Anschluss</string>
++    <string name="usbc_port_off_title">Aus</string>
++    <string name="usbc_port_off_summary">Deaktiviert den USB-C-Anschluss. Hat keinen Einfluss auf den eigenständigen Lademodus, der startet, wenn das Gerät ausgeschaltet und ein Ladegerät angeschlossen wird.</string>
++    <string name="usbc_port_charging_only_title">Nur Laden</string>
++    <string name="usbc_port_charging_only_summary">Deaktiviert alle Funktionen des USB-C-Anschlusses außer dem Laden.</string>
++    <string name="usbc_port_charging_only_when_locked_title">Nur Laden bei gesperrtem Gerät</string>
++    <string name="usbc_port_charging_only_when_locked_summary">Der Nur-Laden-Modus wird aktiviert, wenn das Gerät gesperrt ist, und nach dem Entsperren deaktiviert. Ist beim Sperren bereits etwas angeschlossen, wird der Modus erst nach dem Trennen aktiviert.</string>
++    <string name="usbc_port_charging_only_when_locked_afu_title">Nur Laden bei gesperrtem Gerät, außer vor dem ersten Entsperren</string>
++    <string name="usbc_port_charging_only_when_locked_afu_summary">Dieser Modus verhält sich wie der Modus „%1$s“, zusätzlich mit einer Ausnahme für Verbindungen vor dem ersten Entsperren.</string>
++    <string name="usbc_port_on_title">Ein</string>
++    <string name="usbc_port_on_summary">Ohne Einschränkungen.</string>
++    <string name="usbc_port_and_pogo_pins_title">USB-C-Anschluss und Pogo-Pins</string>
++    <string name="usbc_port_and_pogo_pins_off_title">USB-C-Anschluss aus, Pogo-Pins nur zum Laden</string>
++    <string name="usbc_port_and_pogo_pins_off_summary">Deaktiviert den USB-C-Anschluss und alle Funktionen der Pogo-Pins außer dem Laden. Hat keinen Einfluss auf den eigenständigen Lademodus, der startet, wenn das Gerät ausgeschaltet und ein Ladegerät angeschlossen wird.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_summary">Deaktiviert alle Funktionen des USB-C-Anschlusses und der Pogo-Pins außer dem Laden.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_when_locked_summary">Der Nur-Laden-Modus wird aktiviert, wenn das Gerät gesperrt ist, und nach dem Entsperren deaktiviert. Ist beim Sperren bereits etwas angeschlossen, wird der Modus erst nach dem Trennen aktiviert. Dasselbe gilt für die Pogo-Pins.</string>
++    <string name="duress_pwd_pref_title">Notfallpasswort</string>
++    <string name="duress_pwd_description">Das Notfallpasswort kann überall dort anstelle des Nutzerpassworts eingegeben werden, wo ein Passwort verlangt wird – auf dem Sperrbildschirm jedes Nutzers sowie bei der Abfrage des Passworts eines Nutzers oder Arbeitsprofils.\n\nNach Eingabe des Notfallpassworts wird der Speicherinhalt sofort und dauerhaft unzugänglich gemacht, alle eSIMs werden gelöscht und das Gerät schaltet sich aus. LECH OS bleibt installiert.\n\nDie Notfall-PIN funktioniert genauso wie das Notfallpasswort.</string>
++    <string name="duress_pwd_enter_pin">Notfall-PIN eingeben</string>
++    <string name="duress_pwd_confirm_pin">Notfall-PIN bestätigen</string>
++    <string name="duress_pwd_enter_password">Notfallpasswort eingeben</string>
++    <string name="duress_pwd_confirm_password">Notfallpasswort bestätigen</string>
++    <string name="duress_pwd_action_add">Notfall-PIN und -Passwort hinzufügen</string>
++    <string name="duress_pwd_add_button">Hinzufügen</string>
++    <string name="duress_pwd_toast_added">Notfall-PIN und -Passwort hinzugefügt</string>
++    <string name="duress_pwd_toast_updated">Notfall-PIN und -Passwort geändert</string>
++    <string name="duress_pwd_update_button">Ändern</string>
++    <string name="duress_pwd_cancel_button">Abbrechen</string>
++    <string name="duress_pwd_proceed_button">Weiter</string>
++    <string name="duress_pwd_delete_button">Entfernen</string>
++    <string name="duress_pwd_action_update">Notfall-PIN und -Passwort ändern</string>
++    <string name="duress_pwd_action_delete">Notfall-PIN und -Passwort entfernen</string>
++    <string name="duress_pwd_action_delete_confirmation">Notfall-PIN und -Passwort entfernen?</string>
++    <string name="duress_pwd_save_warning_title">WARNUNG</string>
++    <string name="duress_pwd_save_warning_text">Die Eingabe der Notfall-PIN oder des Notfallpassworts anstelle der PIN oder des Passworts des Nutzers <b>macht den Speicherinhalt sofort und dauerhaft unzugänglich</b> und löscht alle eSIMs.</string>
++    <string name="duress_pwd_save_error">Notfall-PIN und -Passwort wurden nicht gespeichert.\n\nDetails:\n%1$s</string>
++    <string name="duress_pwd_delete_error">Notfall-PIN und -Passwort wurden nicht entfernt.\n\nDetails:\n%1$s</string>
++    <string name="duress_pwd_error_dialog_dismiss">Schließen</string>
++    <string name="alt_touchscreen_mode_title">Alternativer Touchscreen-Modus</string>
++    <string name="alt_touchscreen_mode_summary">Dieser Modus ist weniger anfällig für Fehlberührungen. Aktivieren Sie ihn nur, wenn Sie Probleme mit dem Touchscreen haben.</string>
++    <string name="alt_touchscreen_mode_confirm_message">Bestätigen Sie, dass der Touchscreen funktioniert. Ohne Bestätigung wird der alternative Modus nach einigen Sekunden deaktiviert.</string>
++    <string name="alt_touchscreen_mode_confirm_button">Bestätigen</string>
++    <string name="app_play_integrity_api">Play Integrity API</string>
++    <string name="app_play_integrity_top_intro">Mit der Play Integrity API können Dienste über ihre App Eigenschaften des Geräts prüfen. Die meisten Dienste verlangen eine Stufe, die nur das unveränderte Herstellersystem auf einem Gerät mit Lizenz für Google Mobile Services erreicht. Nicht jede App, die diese Schnittstelle verwendet, lehnt daher ein anderes System ab. Wenn eine App LECH OS ablehnt, empfehlen wir, ihren Entwickler anzuschreiben. Apps können Hardware, System und sich selbst mit der standardmäßigen Hardware-Attestierung von Android prüfen.</string>
++    <string name="app_play_integrity_contact_app_developer">App-Entwickler kontaktieren</string>
++    <string name="app_play_integrity_show_usage_notifications">Benachrichtigungen bei Verwendung anzeigen</string>
++    <string name="app_play_integrity_block_usage_attempts">Verwendungsversuche blockieren</string>
++    <string name="app_play_integrity_block_usage_attempts_summary_on">Versuche, die Play Integrity API zu verwenden, schlagen mit dem Fehler „API is not available“ fehl</string>
++    <string name="app_play_integrity_api_blocked">Blockiert</string>
++    <string name="app_play_integrity_api_not_blocked">Nicht blockiert</string>
++    <string name="app_play_integrity_see_all_apps">Apps anzeigen, die die Play Integrity API verwendet haben</string>
++    <string name="network_location_title">Netzwerkstandort</string>
++    <string name="network_location_footer">Der Netzwerkstandort bestimmt den Gerätestandort anhand von Signalen in der Umgebung – WLAN-Netzwerken, Bluetooth-Geräten und Mobilfunkmasten. Das Gerät sucht nach diesen Signalen und sendet ihre Kennungen an einen Server, der Daten zur Standortschätzung zurückgibt. Derzeit werden WLAN-Netzwerke und Mobilfunkmasten verwendet.\n\nEr eignet sich vor allem dort, wo GNSS nicht verfügbar oder unzuverlässig ist, etwa in Gebäuden. Der Standort wird schneller bestimmt, als Satelliten erfasst werden können, oder wenn deren Signal schwach ist.</string>
++    <string name="network_location_enabled_grapheneos_apple_proxy">GrapheneOS-Proxy (Apple)</string>
++    <string name="network_location_enabled_apple">Apple-Server</string>
++    <string name="network_location_enabled_apple_china">Apple-Server für China (für Daten aus China erforderlich)</string>
++    <string name="network_location_disabled">Deaktiviert</string>
++    <string name="cross_profile_clipboard_access_title">Profilübergreifende Zwischenablage</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_title">Gemäß Standardeinstellungen</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_summary">Die Zwischenablage wird gemäß den Standardeinstellungen des Systems in beide Richtungen mit dem übergeordneten Nutzer und seinen weiteren Profilen geteilt.</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_title">Standard nur für Empfang</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_summary">Die Zwischenablage wird gemäß den Standardeinstellungen des Systems vom übergeordneten Nutzer und seinen weiteren Profilen empfangen.</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_title">Standard nur für Senden</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_summary">Die Zwischenablage wird gemäß den Standardeinstellungen des Systems an den übergeordneten Nutzer und seine weiteren Profile gesendet.</string>
++    <string name="cross_profile_clipboard_access_disallow_title">Nicht erlaubt</string>
++    <string name="cross_profile_clipboard_access_disallow_summary">Die Zwischenablage wird nicht mit dem übergeordneten Nutzer und seinen weiteren Profilen geteilt.</string>
++    <string name="cross_profile_clipboard_access_footer">Mit dieser Einstellung erlauben oder verbieten Sie das Teilen der Zwischenablage mit den anderen Profilen desselben übergeordneten Nutzers, einschließlich ihm selbst. Nach dem Verbot sind neue Inhalte der Zwischenablage zwischen Profilen nicht mehr verfügbar – zum Beispiel zwischen privatem Bereich und übergeordnetem Nutzer oder zwischen privatem Bereich und Arbeitsprofil. Inhalte, die vor der Wahl der strengeren Option geteilt wurden, bleiben verfügbar, bis sich die Zwischenablage ändert.</string>
++    <string name="ps_disallow_delayed_locking_title">Sitzung beim Sperren sofort beenden</string>
++    <string name="ps_disallow_delayed_locking_description">Verhindert das verzögerte Sperren des Speichers beim Anhalten oder Sperren des aktuellen privaten Profils. Das Sperren wirkt dann wie das Beenden der Sitzung eines weiteren Nutzers: Zum Entsperren des Speichers ist eine starke Authentifizierung nötig.</string>
++    <string name="geocoder_title">Umwandlung von Koordinaten in Adressen</string>
++    <string name="geocoder_footer">Geocodierung wandelt Adressen in geografische Koordinaten um, umgekehrte Geocodierung Koordinaten in Adressen in der Nähe. Apps können den hier gewählten Dienst nutzen, der diese Umwandlungen über das Netzwerk durchführt.</string>
++    <string name="geocoder_enabled_grapheneos_server">GrapheneOS-Server</string>
++    <string name="geocoder_enabled_openstreetmap_server">OpenStreetMap-Server</string>
++    <string name="geocoder_disabled">Deaktiviert</string>
++    <string name="carrier_settings_override_gos_title">Überschreiben der Anbietereinstellungen</string>
++    <string name="carrier_settings_override_intro_text">Überschreibt die Anbietereinstellungen auf dem Gerät für diese SIM-Karte. Wählen Sie zuerst aus, was überschrieben werden soll, und aktivieren Sie dann das Überschreiben.</string>
++    <string name="carrier_settings_override_footer">Diese lokalen Änderungen können verborgene IMS-Optionen Ihrer SIM-Karte freischalten, die Funktion hängt jedoch von Unterstützung und Konfiguration beim Anbieter ab. Der Dienst kann unzuverlässig sein. Verwendung auf eigenes Risiko.</string>
++    <string name="carrier_settings_override_intro_text_expand">Maximieren</string>
++    <string name="carrier_settings_override_intro_text_collapse">Minimieren</string>
++    <string name="carrier_settings_override_error_title">Fehler</string>
++    <string name="carrier_settings_override_error_unable_to_connect_to_config__s">Verbindung zum Abodienst fehlgeschlagen (%1$s)</string>
++    <string name="carrier_settings_override_no_override_selected_title">Überschreiben kann nicht aktiviert werden</string>
++    <string name="carrier_settings_override_no_override_selected_message">Es ist nichts zum Überschreiben ausgewählt. Alle Einstellungen haben Standardwerte.</string>
++    <string name="carrier_settings_override_main_switch_title">Überschreiben aktivieren</string>
++    <string name="carrier_settings_override_active_title">Überschreiben ist aktiv</string>
++    <string name="carrier_settings_override_unrecognized_category_title">Unbekannte Überschreibungen</string>
++    <string name="carrier_settings_override_unrecognized_warning_title">Warnung</string>
++    <string name="carrier_settings_override_unrecognized_warning_summary">Diese Überschreibungen der Anbietereinstellungen wurden nicht auf diesem Bildschirm festgelegt.</string>
++    <string name="carrier_settings_override_active_summary">Deaktivieren Sie das Überschreiben, um Änderungen vorzunehmen</string>
++    <string name="carrier_settings_override_apply_button">Überschreibungen der Anbietereinstellungen anwenden</string>
++    <string name="carrier_settings_override_clear_button">Alle Überschreibungen der Anbietereinstellungen aufheben</string>
++    <string name="carrier_settings_default_bool_true">Verfügbar</string>
++    <string name="carrier_settings_default_bool_false">Nicht verfügbar</string>
++    <string name="carrier_settings_default_unknown">Unbekannt</string>
++    <string name="carrier_settings_override_bool_true">Erzwungen verfügbar</string>
++    <string name="carrier_settings_override_bool_false">Erzwungen nicht verfügbar</string>
++    <string name="carrier_settings_override_default__s">Nicht überschrieben (Standard: %1$s)</string>
++    <string name="carrier_settings_override_volte_availability">Verfügbarkeit von VoLTE / Vo4G</string>
++    <string name="carrier_settings_override_volte_availability_description">Hängt von Konfiguration und Verfügbarkeit beim Anbieter ab.</string>
++    <string name="carrier_settings_override_vonr_enable">Verfügbarkeit von VoNR / Vo5G</string>
++    <string name="carrier_settings_override_vonr_enable_description">Hängt von Konfiguration und Verfügbarkeit beim Anbieter ab.</string>
++    <string name="carrier_settings_override_5g_title">5G-Optionen</string>
++    <string name="carrier_settings_override_5g_description">Überschreibt die 5G-NR-Verfügbarkeit beim Anbieter für die Modi NSA (Non-Standalone) und SA (Standalone)</string>
++    <string name="carrier_settings_override_5g_enabled_all_modes">NSA und SA erzwingen</string>
++    <string name="carrier_settings_override_5g_default_all_modes">NSA und SA</string>
++    <string name="carrier_settings_override_5g_enabled_nsa">NSA erzwingen</string>
++    <string name="carrier_settings_override_5g_default_nsa">NSA</string>
++    <string name="carrier_settings_override_5g_enabled_sa">SA erzwingen</string>
++    <string name="carrier_settings_override_5g_default_sa">SA</string>
++    <string name="carrier_settings_override_5g_disabled">Erzwungen deaktiviert</string>
++    <string name="carrier_settings_default_5g_disabled">Deaktiviert</string>
++    <string name="carrier_settings_override_wfc_availability">Verfügbarkeit von WLAN-Telefonie</string>
++    <string name="carrier_settings_override_wfc_availability_description">Hängt von Konfiguration und Verfügbarkeit beim Anbieter ab. VoLTE / Vo4G muss als verfügbar eingestellt sein.</string>
++    <string name="carrier_settings_override_wfc_availability_on_summary">Einschließlich WLAN-Telefonie im Roaming</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_not_editable">Verfügbar, Status nicht änderbar</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_roaming_not_editable">Verfügbar, Roaming nicht änderbar</string>
++    <string name="carrier_settings_override_cross_sim">Verfügbarkeit von Anrufen über die zweite SIM (Ersatzanrufe)</string>
++    <string name="carrier_settings_override_cross_sim_description">Nur mit zwei SIM-Karten. Ist diese SIM im Roaming oder ohne Signal und kein WLAN verfügbar, können Anrufe über die Datenverbindung der zweiten SIM laufen. WLAN-Telefonie muss als verfügbar eingestellt sein.</string>
++    <string name="exploit_protection_title">Exploit-Schutz</string>
++    <string name="exploit_protection_summary">Verbesserungen der Geräte- und App-Sicherheit</string>
++    <string name="cert_transparency_dl_title">Download der Certificate-Transparency-Listen</string>
++    <string name="cert_transparency_dl_grapheneos_server">GrapheneOS-Server</string>
++    <string name="cert_transparency_dl_standard_server">Standardserver (Google)</string>
++    <string name="cert_transparency_dl_off">Deaktiviert</string>
++    <string name="cert_transparency_dl_footer">Certificate Transparency (CT) ist ein Internetstandard, der die Sicherheit digitaler Zertifikate erhöht. Zertifizierungsstellen müssen jedes ausgestellte Zertifikat in ein öffentliches Protokoll eintragen, was die Ausstellung von Zertifikaten transparent macht. Dank des überprüfbaren Protokolls ist es deutlich schwieriger, ein Zertifikat zu fälschen oder irrtümlich auszustellen. Das schützt Apps vor Man-in-the-Middle-Angriffen und anderen Bedrohungen.</string>
++    <string name="app_clipboard_read_title">Zugriff auf Zwischenablage</string>
++    <string name="app_clipboard_read_summary">Wie Apps auf die Zwischenablage zugreifen und ob Meldungen zum Zugriff angezeigt werden</string>
++    <string name="app_clipboard_read_intro">Legen Sie fest, wann Apps den Inhalt der Zwischenablage lesen dürfen und ob eine Meldung erscheinen soll, wenn ein Zugriff erfolgt oder blockiert wird.</string>
++    <string name="app_clipboard_read_messages_category_title">Meldungen</string>
++    <string name="app_clipboard_read_app_access_category_title">App-Zugriff</string>
++    <string name="app_default_clipboard_read_title">Standardzugriff für Drittanbieter-Apps</string>
++    <string name="app_default_clipboard_read_description">Legen Sie den Standardzugriff von Drittanbieter-Apps auf die Zwischenablage fest. Gilt für alle Nutzer des Geräts.</string>
++    <string name="app_default_clipboard_read_allowed_summary">Drittanbieter-Apps können während der Verwendung Inhalte der Zwischenablage aus anderen Apps lesen.</string>
++    <string name="app_default_clipboard_read_blocked_summary">Drittanbieter-Apps können nur lesen, was sie selbst kopiert haben oder was Sie in sie einfügen.</string>
++    <string name="show_clip_access_denial_notification">Anzeigen, wenn Zugriff auf Zwischenablage blockiert wird</string>
++    <string name="show_clip_access_denial_notification_summary">Zeigt eine Meldung an, wenn eine App am Lesen der Zwischenablage gehindert wird</string>
++    <string name="app_clipboard_read_apps_title">App-Zugriff verwalten</string>
++    <string name="app_clipboard_read_apps_summary">Legen Sie fest, welche Apps von anderen Apps kopierte Elemente lesen dürfen, ohne dass Sie „Einfügen“ verwenden</string>
++    <string name="app_default_clipboard_read_footer">Apps können das aktuelle Element der Zwischenablage immer lesen, wenn sie es selbst kopiert haben.\n\nAus Kompatibilitätsgründen sehen Apps weiterhin die Metadaten der Zwischenablage – ob sie etwas enthält, von welchem Typ und wann es kopiert wurde.\n\nAktivierte Bedienungshilfen, die Bildschirminhalte sehen und damit arbeiten, können das Einfügen auslösen und auf den eingefügten Inhalt zugreifen.\n\nManche Apps und Systemfunktionen, darunter die Standardtastatur, können die Zwischenablage unabhängig von diesen Einstellungen immer lesen.</string>
++    <string name="app_clipboard_read_allowed">Erlauben</string>
++    <string name="app_clipboard_read_allowed_summary">Diese App kann während der Verwendung Inhalte der Zwischenablage aus anderen Apps lesen</string>
++    <string name="app_clipboard_read_blocked">Nur Einfügen</string>
++    <string name="app_clipboard_read_blocked_summary">Diese App kann nur lesen, was sie selbst kopiert hat oder was Sie in sie einfügen</string>
++    <string name="app_clipboard_read_dvr_default_setting">Gemäß der Systemeinstellung für den Zugriff auf die Zwischenablage</string>
++    <string name="app_clipboard_read_ir_is_system_app">Diese Einstellung gilt nicht für System-Apps</string>
++    <string name="app_clipboard_read_ir_is_default_ime">Die Standardtastatur hat immer Zugriff auf die Zwischenablage</string>
++    <string name="app_clipboard_read_footer">Warnung: Mit der Option „Nur Einfügen“ funktioniert diese App möglicherweise nicht mehr.\n\nDiese Einstellung legt fest, ob die App Elemente der Zwischenablage aus anderen Apps lesen darf, etwa Text, Bilder und Links.\n\nAus Kompatibilitätsgründen sieht die App weiterhin die Metadaten der Zwischenablage – ob sie etwas enthält, von welchem Typ und wann es kopiert wurde.\n\nAktivierte Bedienungshilfen, die Bildschirminhalte sehen und damit arbeiten, können in dieser App das Einfügen auslösen und auf den eingefügten Inhalt zugreifen.</string>
++    <string name="app_clipboard_read_shared_uid_warning">Die Einstellung für den Zugriff auf die Zwischenablage, die Einstellung für die Meldung bei blockiertem Zugriff und der temporäre Zugriff beim Einfügen gelten gemeinsam für diese Apps: %1$s</string>
++
++    <!-- LECH OS: texts of the base that had no Slovak translation (second factor PIN, network modes). -->
++    <string name="biometric_second_factor_pin_choose_header">Zweite PIN zum Fingerabdruck festlegen</string>
++    <string name="biometric_second_factor_confirm_header">Zweite PIN erneut eingeben</string>
++    <string name="biometric_second_factor_pin_description">Diese PIN verlangt das Telefon beim Entsperren vom Sperrbildschirm zusätzlich zum Fingerabdruck.</string>
++    <string name="biometric_second_factor_pin_change_failed">Zweite PIN konnte nicht geändert werden!</string>
++    <string name="biometric_second_factor_pin_settings_title">Zweite PIN zum Fingerabdruck</string>
++    <string name="biometric_second_factor_pin_settings_category_title">Einstellungen</string>
++    <string name="biometric_second_factor_pin_change_title">PIN ändern</string>
++    <string name="biometric_second_factor_pin_delete_title">PIN entfernen</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_title">Zweite PIN entfernen?</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_message">Beim Entsperren per Fingerabdruck empfehlen wir, immer eine zweite PIN festgelegt zu haben. Nach dem Entfernen ist das Telefon weniger sicher.</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_positive_button">Entfernen</string>
++    <string name="biometric_second_factor_pin_title">Zweite PIN zum Fingerabdruck</string>
++    <string name="biometric_second_factor_pin_setup_summary">Einrichtung erforderlich</string>
++    <string name="touch_sensitivity_title">Touch-Empfindlichkeit erhöhen</string>
++    <string name="touch_sensitivity_summary">Verbessert die Bedienung mit Schutzglas oder Schutzfolie</string>
++    <string name="bootloader_version">Bootloader-Version</string>
++    <string name="manage_storage_text">Speicher verwalten</string>
++    <string name="preferred_network_mode_lte_only_summary">Bevorzugter Netzwerkmodus: nur LTE</string>
++    <string name="network_lte_only">Nur LTE</string>
++    <string name="network_5g_only">Nur 5G</string>
++    <string name="network_5g_or_lte_only">Nur 5G oder LTE</string>
++    <string name="network_5g_or_4g_only">Nur 5G oder 4G</string>
++    <string name="network_4G_only">Nur 4G</string>
++</resources>
+diff --git a/res/values-hu/strings_app_exploit_protection.xml b/res/values-hu/strings_app_exploit_protection.xml
+new file mode 100644
+index 0000000..e279a71
+--- /dev/null
++++ b/res/values-hu/strings_app_exploit_protection.xml
+@@ -0,0 +1,91 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Hungarian texts of LECH OS for the per-app exploit protection settings of the base. -->
++<resources>
++    <string name="exploit_protection_category_title">Védelem a hibák kihasználása ellen</string>
++
++    <string name="aep_allowed">Engedélyezve</string>
++    <string name="aep_blocked">Letiltva</string>
++    <string name="aep_default">Alapértelmezett (%1$s)</string>
++    <string name="aep_disabled">Kikapcsolva</string>
++    <string name="aep_enabled">Bekapcsolva</string>
++    <string name="aep_restricted">Korlátozva</string>
++
++    <string name="aep_confirm_disable_title">Figyelmeztetés</string>
++    <string name="aep_confirm_disable_warning_msg">Ez a beállítás gyengíti a kiválasztott alkalmazás védelmét a hibák kihasználása ellen.</string>
++    <string name="aep_confirm_disable_proceed_btn">Folytatás</string>
++
++    <string name="aep_dvr_default_security_setting">Az alapértelmezett érték itt módosítható: %1$s</string>
++
++    <string name="aep_dvr_compat_config_hardening_opt_in">A kiválasztott alkalmazásról ismert, hogy működik ezzel a beállítással</string>
++    <string name="aep_dvr_compat_config_hardening_opt_out">Alapértelmezés szerint %1$s, mert ismert, hogy ennek az alkalmazásnak erre szüksége van.\nEz a viselkedés itt kapcsolható ki: %2$s.</string>
++
++    <string name="aep_dvr_app_is_client_of_gmscore">Alapértelmezés szerint %1$s, mert ez az alkalmazás a Play-szolgáltatásoktól függ</string>
++
++    <string name="aep_default_main_switch_block_for_3p_apps">Alapértelmezett letiltás harmadik féltől származó alkalmazásoknál</string>
++    <string name="aep_default_main_switch_restrict_for_3p_apps">Alapértelmezett korlátozás harmadik féltől származó alkalmazásoknál</string>
++    <string name="aep_default_main_switch_disable_for_3p_apps">Alapértelmezett kikapcsolás harmadik féltől származó alkalmazásoknál</string>
++    <string name="aep_default_summary_restricted">Alapértelmezés szerint korlátozva</string>
++    <string name="aep_default_summary_restricted_except_for_gmscore_clients">Alapértelmezés szerint korlátozva, kivéve a Play-szolgáltatásoktól függő alkalmazásokat</string>
++    <string name="aep_default_summary_disabled">Alapértelmezés szerint kikapcsolva</string>
++    <string name="aep_default_summary_blocked">Alapértelmezés szerint letiltva</string>
++    <string name="aep_default_summary_allowed_for_3p_apps">Alapértelmezés szerint engedélyezve harmadik féltől származó alkalmazásoknál</string>
++    <string name="aep_default_summary_enabled_for_3p_apps">Alapértelmezés szerint bekapcsolva harmadik féltől származó alkalmazásoknál</string>
++
++    <string name="aep_ir_exploit_protection_compat_mode">Be van kapcsolva: %1$s</string>
++
++    <string name="aep_compat_mode_title">Védelem kompatibilitási módja</string>
++    <string name="aep_compat_mode_summary">Ha az alkalmazás nem működik, kikapcsolja számára a LECH OS néhány, a hibák kihasználása elleni védelmét</string>
++
++    <string name="aep_hmalloc">Megerősített memóriakezelés</string>
++    <string name="aep_hmalloc_footer">A megerősített memóriakezelés (hardened_malloc) jelentős védelmet nyújt a sebezhetőségek leggyakoribb fajtája (memóriasérülés) ellen, és lerövidíti azt az időt, amíg az érzékeny adatok a memóriában maradnak.</string>
++    <string name="aep_hmalloc_ir_no_native_code">Ennek az alkalmazásnak nincs natív kódja</string>
++    <string name="aep_hmalloc_ir_32_bit_native_code">Ez 32 bites alkalmazás, a megerősített memóriakezelés csak 64 bites</string>
++    <string name="aep_hmalloc_ir_preinstalled_app">Előre telepített alkalmazásnál a megerősített memóriakezelés nem kapcsolható ki</string>
++    <string name="aep_hmalloc_ir_debuggable_app">Ez hibakereshető alkalmazás, a megerősített memóriakezelés nem kapcsolható ki</string>
++
++    <string name="aep_ext_va_space">Kibővített címtér</string>
++    <string name="aep_ext_va_space_footer">A virtuális címteret 39-ről 48 bitre bővíti, ami jelentősen javítja a memória véletlenszerű elrendezését.</string>
++    <string name="aep_ext_va_space_ir_32_bit_native_code">32 bites alkalmazásokkal nem működik</string>
++    <string name="aep_ext_va_space_ir_hardened_malloc">A megerősített memóriakezelés megköveteli</string>
++    <string name="aep_ext_va_space_ir_zygote_spawning">A biztonságos indítás megerősített memóriakezelés nélküli kikapcsolásához szükséges</string>
++
++    <string name="aep_native_debug_title">Natív kód hibakeresése</string>
++    <string name="aep_native_debug_notif_toggle_title">Értesítés a letiltott hozzáférési kísérletekről</string>
++    <string name="aep_native_debug_footer">A natív kód hibakeresése (ptrace) kissé gyengíti az alkalmazás elkülönítését. Egyes alkalmazások (főleg a bankiak) az illetéktelen beavatkozások észlelésére használják.</string>
++    <string name="aep_native_debug_dvr_is_system_app">Előre telepített alkalmazásoknál a natív kód hibakeresése mindig le van tiltva</string>
++
++    <string name="aep_memtag">Memóriacímkézés</string>
++    <string name="aep_memtag_notif_toggle_time">Értesítés az észlelt hibákról</string>
++    <string name="aep_memtag_footer">A memóriacímkézés erős védelmet nyújt a memóriakezelési hibák kihasználása ellen (pl. felszabadítás utáni használat, túlcsordulás).</string>
++    <string name="aep_memtag_dvr_is_system_app">Az előre telepített alkalmazásoknál a memóriacímkézés mindig be van kapcsolva</string>
++    <string name="aep_memtag_dvr_no_native_code">A natív kód nélküli alkalmazásoknál a memóriacímkézés mindig be van kapcsolva</string>
++    <string name="aep_memtag_dvr_manifest_opt_in">Ez az alkalmazás maga kapcsolta be a memóriacímkézést</string>
++
++    <string name="aep_default_memtag_main_switch_title">Alapértelmezett bekapcsolás</string>
++    <string name="aep_default_memtag_main_switch_summary">Nem érinti azokat az alkalmazásokat, amelyekről ismert, hogy működnek memóriacímkézéssel</string>
++    <string name="aep_default_memtag_footer">A memóriacímkézés erős védelmet nyújt a memóriakezelési hibák kihasználása ellen (pl. felszabadítás utáni használat, túlcsordulás).\n\nAz előre telepített alkalmazásoknál és azoknál a harmadik féltől származó alkalmazásoknál, amelyekről ismert, hogy működnek vele (pl. natív kód nélküli alkalmazások), ettől a beállítástól függetlenül mindig be van kapcsolva.</string>
++    <string name="aep_default_memtag_summary_on">Alapértelmezés szerint bekapcsolva</string>
++    <string name="aep_default_memtag_summary_off">Alapértelmezés szerint kikapcsolva, kivéve azokat az alkalmazásokat, amelyekről ismert, hogy működnek memóriacímkézéssel</string>
++
++    <string name="dcl_notif_toggle_title">Értesítés a letiltott kódbetöltési kísérletekről</string>
++    <string name="aep_default_dcl_footer_ending">Nem érinti az előre telepített alkalmazásokat – ezeknél a dinamikus kódbetöltés mindig korlátozva van.</string>
++
++    <string name="aep_memory_dcl">Dinamikus kódbetöltés memóriából</string>
++    <string name="aep_memory_dcl_short">Kódbetöltés memóriából</string>
++    <string name="aep_memory_dcl_dvr_is_system_app">Ennél az előre telepített alkalmazásnál a memóriából történő kódbetöltés mindig korlátozva van</string>
++    <string name="aep_memory_dcl_footer">Memóriából jellemzően azok az alkalmazások töltenek be dinamikusan kódot, amelyek futás közben fordítanak (JIT), hogy a telepítőcsomagjukon kívüli kódot futtassanak.\nEz sebezhetőbbé teszi az alkalmazást, mert az így betöltött kód módosítható vagy kicserélhető.</string>
++
++    <string name="aep_storage_dcl">Dinamikus kódbetöltés tárhelyről</string>
++    <string name="aep_storage_dcl_short">Kódbetöltés tárhelyről</string>
++    <string name="aep_storage_dcl_dvr_is_system_app">Ennél az előre telepített alkalmazásnál a tárhelyről történő kódbetöltés mindig korlátozva van</string>
++    <string name="aep_storage_dcl_footer">A tárhelyről történő dinamikus kódbetöltés azt jelenti, hogy az alkalmazás idegen kódot futtathat olyan fájlokból, amelyek nem részei a telepítőcsomagjának.\nEz sebezhetőbbé teszi az alkalmazást, mert az így betöltött kód módosítható vagy kicserélhető.\n\nA Play-szolgáltatásoktól függő alkalmazások többségénél engedélyezni kell a tárhelyről történő kódbetöltést.</string>
++
++    <string name="aep_webview_jit">Futásidejű fordítás a WebView-ban (JIT)</string>
++    <string name="aep_webview_jit_footer">A WebView a rendszer része, amely webes tartalmat jelenít meg az alkalmazásokban.\nA futásidejű kódfordítás (JIT) jelentősen gyorsítja a WebView-t, de sebezhetőbbé teszi az alkalmazást.\n\nNem érinti az előre telepített alkalmazásokat – ezek túlnyomó többségénél a WebView JIT mindig ki van kapcsolva.</string>
++
++    <string name="aep_exec_spawning">Alkalmazás biztonságos indítása</string>
++    <string name="aep_exec_spawning_footer">Az alkalmazás biztonságosabb módon indul, mint a szokásos Androidon; több memóriát foglal, és valamivel lassabban indul.</string>
++    <string name="aep_default_exec_spawning_main_switch_title">Alapértelmezett bekapcsolás</string>
++    <string name="aep_default_exec_spawning_footer">Az alkalmazások biztonságosabb módon indulnak, mint a szokásos Androidon; ez valamivel tovább tart, és az alkalmazások folyamatai több memóriát foglalnak.</string>
++    <string name="aep_default_exec_spawning_summary_on">Alapértelmezés szerint bekapcsolva</string>
++</resources>
+diff --git a/res/values-hu/strings_ext.xml b/res/values-hu/strings_ext.xml
+new file mode 100644
+index 0000000..edff01f
+--- /dev/null
++++ b/res/values-hu/strings_ext.xml
+@@ -0,0 +1,260 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Hungarian texts of the settings added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="hardware_sku">Hardverjelölés (SKU)</string>
++    <string name="auto_off_never">Soha</string>
++    <string name="bool_setting_enable">Bekapcsolás</string>
++    <string name="bool_setting_enabled">Bekapcsolva</string>
++    <string name="bool_setting_disabled">Kikapcsolva</string>
++    <string name="exploit_protection_settings">Támadások elleni védelem</string>
++    <string name="app_exploit_protection_category">Az alkalmazás védelme támadások ellen</string>
++    <string name="scramble_pin_title">Számjegyek véletlenszerű elrendezése PIN megadásakor</string>
++    <string name="sandboxed_google_play">Google zóna (Google Play elkülönítve)</string>
++    <string name="sandboxed_google_play_work_profile">Google zóna (munkaprofil)</string>
++    <string name="private_space_hide_discoverability_warning">A privát terület elrejtése nem titkolja el, hogy van ilyenje. A rendszer más részei elárulhatják a jelenlétét.</string>
++    <string name="user_settings_send_censored_notifications_to_current">Értesítések küldése az aktuális felhasználónak</string>
++    <string name="user_settings_send_censored_notifications_to_current_summary">Amikor Ön a háttérben aktív, a lezárási képernyőjének értesítései továbbítódnak az aktuális felhasználónak. Csak a felhasználó neve, az alkalmazás neve és a fogadás ideje jelenik meg.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_title">Érzékelők engedély megadása az alkalmazásoknak alapértelmezés szerint</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_on">Az Érzékelők nem szabványos engedély, nélküle az alkalmazások hibásan működhetnek.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_off">Amikor egy alkalmazás megpróbálja használni az érzékelőket, engedélykérés jelenik meg. Egyes alkalmazásokat az Érzékelők engedély megadása után kézzel újra kell indítani.</string>
++    <string name="keyguard_camera_title">Kamera engedélyezése lezárt telefonon</string>
++    <string name="auto_reboot_title">Automatikus újraindítás</string>
++    <string name="auto_reboot_footer">Az eszköz automatikusan újraindul, ha a kiválasztott idő alatt nem oldották fel.</string>
++    <string name="screenshot_timestamp_exif_title">Képernyőkép idejének mentése az EXIF-be</string>
++    <string name="screenshot_timestamp_exif_summary">A készítés idejét hozzáadja a képernyőkép EXIF-metaadataihoz</string>
++    <string name="pref_gnss_supl_title">Secure User Plane Location (SUPL)</string>
++    <string name="pref_gnss_supl_footer">A-GNSS (műholdas helymeghatározás segítése) a közeli mobilhálózati adótornyok alapján.</string>
++    <string name="supl_enabled_grapheneos_proxy">GrapheneOS közvetítő szerver</string>
++    <string name="supl_enabled_standard_server">Szabványos szerver</string>
++    <string name="supl_disabled">Kikapcsolva</string>
++    <string name="supl_disabled_summary">A helymeghatározás jelentősen lassabb lesz, különösen, ha a PSDS szolgáltatás is ki van kapcsolva</string>
++    <string name="g_euicc_lpa_title">eSIM-támogatás</string>
++    <string name="g_euicc_lpa_enable_dialog_msg">A beállítás bekapcsolásához újra kell indítani az eszközt.</string>
++    <string name="g_euicc_lpa_disable_dialog_title">Figyelmeztetés</string>
++    <string name="g_euicc_lpa_disable_dialog_msg">Az eSIM-támogatás kikapcsolása után nem fog működni:\n• új eSIM-ek hozzáadása\n• meglévő eSIM-ek be- és kikapcsolása\n• eSIM-ek eltávolítása, a lezárási képernyőről sem (pl. ha az eSIM-et elfelejtett PIN-kód zárolja)\n• az eSIM törlése a gyári beállítások visszaállításakor\n\nAz eszköz automatikusan újraindul.</string>
++    <string name="g_euicc_lpa_restart_button">Újraindítás</string>
++    <string name="g_euicc_lpa_proceed_button">Folytatás</string>
++    <string name="sim_action_esim_support_disabled_title">Az eSIM nem kapcsolható ki</string>
++    <string name="sim_action_esim_support_disabled_text">Az eSIM-támogatás ki van kapcsolva. Az eSIM kikapcsolásához kapcsolja be az eSIM-támogatást.</string>
++    <string name="remote_provisioning_title">Tanúsító kulcsok kiépítése</string>
++    <string name="remote_provisioning_enabled_grapheneos_proxy">GrapheneOS közvetítő szerver</string>
++    <string name="remote_provisioning_enabled_google_server">Google-szerver</string>
++    <string name="remote_provisioning_disabled">Kikapcsolva</string>
++    <string name="Google_apps_special_accelerator_access_title">Google-alkalmazások különleges hozzáférése a hardveres gyorsítókhoz</string>
++    <string name="Google_apps_special_accelerator_access_summary_granted">Hozzáférés engedélyezve</string>
++    <string name="Google_apps_special_accelerator_access_summary_not_granted">Hozzáférés nincs engedélyezve</string>
++    <string name="Google_apps_special_accelerator_access_main_switch">Különleges hozzáférés engedélyezése a Google-alkalmazásoknak a hardveres gyorsítókhoz</string>
++    <string name="Google_apps_special_accelerator_access_footer">Egyes Google-alkalmazások különleges, a szokásos alkalmazásokénál szélesebb hozzáférést várnak el a hardveres gyorsítókhoz. Például:\n• Pixel Camera\n• Google Fotók\n• Google Recorder\n\nEz a beállítás az eszköz minden felhasználójára érvényes.</string>
++    <string name="pref_gnss_psds_title">Műholdpozíció-előrejelzések (PSDS)</string>
++    <string name="gnss_psds_footer">Ha a PSDS be van kapcsolva, rendszeresen letöltődnek a PSDS-adatfájlok, amelyek gyorsítják és pontosítják a helymeghatározást. A szerver nem kap Önről adatokat tartalmazó kérést. A fájlok a műholdak pályáját és állapotát, a Föld környezeti adatait és időkorrekciókat tartalmaznak.</string>
++    <string name="psds_enabled_grapheneos_server">GrapheneOS-szerver</string>
++    <string name="psds_enabled_standard_server">Szabványos szerver</string>
++    <string name="psds_disabled">Kikapcsolva</string>
++    <string name="psds_disabled_summary">A helymeghatározás jelentősen lassabb lesz, különösen, ha a SUPL is ki van kapcsolva</string>
++    <string name="contact_scopes">Névjegyek hatóköre</string>
++    <string name="storage_scopes">Tárhely hatóköre</string>
++    <string name="conn_checks_grapheneos_server">GrapheneOS-szerver</string>
++    <string name="conn_checks_google_server">Szabványos szerver (Google)</string>
++    <string name="conn_checks_disabled">Kikapcsolva</string>
++    <string name="conn_checks_title">Internetkapcsolat-ellenőrzések</string>
++    <string name="conn_checks_footer">A kapcsolat-ellenőrzés egy különleges üres kérés a szerver felé, amely megállapítja, hogy az aktuális hálózatnak van-e internet-hozzáférése. Az ellenőrzések HTTP, HTTPS, DNS, DNS-over-TLS és DNS-over-HTTPS protokollon zajlanak.</string>
++    <string name="wifi_auto_off_title">Wi-Fi automatikus kikapcsolása</string>
++    <string name="wifi_auto_off_footer">Ha a Wi-Fi nincs csatlakoztatva, a kiválasztott idő után kikapcsol.</string>
++    <string name="bluetooth_auto_off_title">Bluetooth automatikus kikapcsolása</string>
++    <string name="bluetooth_auto_off_footer">Ha nincs csatlakoztatott eszköz, a Bluetooth a kiválasztott idő után kikapcsol.</string>
++    <string name="widevine_provisioning_title">Widevine-tanúsítvány kiépítése</string>
++    <string name="widevine_provisioning_enabled_grapheneos_proxy">GrapheneOS közvetítő szerver</string>
++    <string name="widevine_provisioning_enabled_google_server">Google-szerver</string>
++    <string name="widevine_provisioning_footer">A megszerzett tanúsítvány a DRM-mel védett tartalmak eléréséhez használatos.</string>
++    <string name="user_app_install">Alkalmazások telepítése és frissítése</string>
++    <string name="user_app_install_enabled">Engedélyezve</string>
++    <string name="user_app_install_enabled_first_party_sources">Csak a rendszer forrásaiból engedélyezve</string>
++    <string name="user_app_install_disabled">Tiltva</string>
++    <string name="user_app_install_enabled_desc">Alkalmazások telepítésének és frissítésének engedélyezése</string>
++    <string name="user_app_install_enabled_first_party_sources_desc">Alkalmazások telepítésének és frissítésének engedélyezése csak a rendszer forrásaiból</string>
++    <string name="user_app_install_disabled_desc">Alkalmazások telepítésének és frissítésének tiltása</string>
++    <string name="user_run_in_background">Futás engedélyezése a háttérben</string>
++    <string name="allow_automatic_per_app_epcm_title">A támadások elleni védelem automatikus kompatibilitási módja</string>
++    <string name="allow_automatic_per_app_epcm_summary">A védelmek automatikus kikapcsolásának engedélyezése azoknál az alkalmazásoknál, amelyekről ismert, hogy szükségük van rá</string>
++    <string name="app_exploit_protection_default_value_warning">Figyelmeztetés: a beállítás bekapcsolása után egyes alkalmazások működése leállhat.</string>
++    <string name="allow_access_to_obb_directory_title">Hozzáférés engedélyezése az Android/obb mappához</string>
++    <string name="allow_access_to_obb_directory_summary">Néhány nagy alkalmazás (főleg játékok) telepítéséhez szükséges, amelyek OBB bővítőfájlokat használnak</string>
++    <string name="battery_share_description">Töltsön más eszközöket a telefon hátlapjára helyezve</string>
++    <string name="battery_share">Akkumulátormegosztás</string>
++    <string name="show_system_process_crash_notifs_title">Értesítés a rendszerfolyamatok összeomlásáról</string>
++    <string name="show_system_process_crash_notifs_summary">Az ilyen összeomlások támadási kísérletre utalhatnak</string>
++    <string name="view_logs">Naplók megtekintése</string>
++    <string name="usbc_port_title">USB-C port</string>
++    <string name="usbc_port_off_title">Kikapcsolva</string>
++    <string name="usbc_port_off_summary">Kikapcsolja az USB-C portot. Nincs hatással az önálló töltési módra, amely az eszköz kikapcsolása és a töltő csatlakoztatása után indul el.</string>
++    <string name="usbc_port_charging_only_title">Csak töltés</string>
++    <string name="usbc_port_charging_only_summary">A töltés kivételével kikapcsolja az USB-C port összes funkcióját.</string>
++    <string name="usbc_port_charging_only_when_locked_title">Csak töltés lezárt eszközön</string>
++    <string name="usbc_port_charging_only_when_locked_summary">A csak töltési mód bekapcsol, amikor az eszköz le van zárva, és feloldás után kikapcsol. Ha lezáráskor már csatlakoztatva van valami, a mód csak a leválasztás után kapcsol be.</string>
++    <string name="usbc_port_charging_only_when_locked_afu_title">Csak töltés lezárt eszközön, kivéve az első feloldás előtti állapotot</string>
++    <string name="usbc_port_charging_only_when_locked_afu_summary">Ez a mód úgy viselkedik, mint a(z) „%1$s” mód, emellett kivételt tesz az első feloldás előtti csatlakoztatásokra.</string>
++    <string name="usbc_port_on_title">Bekapcsolva</string>
++    <string name="usbc_port_on_summary">Korlátozások nélkül.</string>
++    <string name="usbc_port_and_pogo_pins_title">USB-C port és pogo érintkezők</string>
++    <string name="usbc_port_and_pogo_pins_off_title">USB-C port kikapcsolva, pogo érintkezők csak töltésre</string>
++    <string name="usbc_port_and_pogo_pins_off_summary">A töltés kivételével kikapcsolja az USB-C portot és a pogo érintkezők összes funkcióját. Nincs hatással az önálló töltési módra, amely az eszköz kikapcsolása és a töltő csatlakoztatása után indul el.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_summary">A töltés kivételével kikapcsolja az USB-C port és a pogo érintkezők összes funkcióját.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_when_locked_summary">A csak töltési mód bekapcsol, amikor az eszköz le van zárva, és feloldás után kikapcsol. Ha lezáráskor már csatlakoztatva van valami, a mód csak a leválasztás után kapcsol be. Ugyanez érvényes a pogo érintkezőkre is.</string>
++    <string name="duress_pwd_pref_title">Vészjelszó</string>
++    <string name="duress_pwd_description">A vészjelszó a felhasználó jelszava helyett bárhol megadható, ahol jelszót kér a rendszer – bármelyik felhasználó lezárási képernyőjén, valamint a felhasználó vagy a munkaprofil jelszavának kérésekor is.\n\nA vészjelszó megadása után a tárhely tartalma azonnal és véglegesen elérhetetlenné válik, minden eSIM törlődik, és az eszköz kikapcsol. A LECH OS telepítve marad.\n\nA vész-PIN ugyanúgy működik, mint a vészjelszó.</string>
++    <string name="duress_pwd_enter_pin">Adja meg a vész-PIN-t</string>
++    <string name="duress_pwd_confirm_pin">Erősítse meg a vész-PIN-t</string>
++    <string name="duress_pwd_enter_password">Adja meg a vészjelszót</string>
++    <string name="duress_pwd_confirm_password">Erősítse meg a vészjelszót</string>
++    <string name="duress_pwd_action_add">Vész-PIN és vészjelszó hozzáadása</string>
++    <string name="duress_pwd_add_button">Hozzáadás</string>
++    <string name="duress_pwd_toast_added">A vész-PIN és a vészjelszó hozzáadva</string>
++    <string name="duress_pwd_toast_updated">A vész-PIN és a vészjelszó módosítva</string>
++    <string name="duress_pwd_update_button">Módosítás</string>
++    <string name="duress_pwd_cancel_button">Mégse</string>
++    <string name="duress_pwd_proceed_button">Folytatás</string>
++    <string name="duress_pwd_delete_button">Törlés</string>
++    <string name="duress_pwd_action_update">Vész-PIN és vészjelszó módosítása</string>
++    <string name="duress_pwd_action_delete">Vész-PIN és vészjelszó törlése</string>
++    <string name="duress_pwd_action_delete_confirmation">Törli a vész-PIN-t és a vészjelszót?</string>
++    <string name="duress_pwd_save_warning_title">FIGYELMEZTETÉS</string>
++    <string name="duress_pwd_save_warning_text">A vész-PIN vagy a vészjelszó megadása a felhasználó PIN-kódja vagy jelszava helyett <b>azonnal és véglegesen elérhetetlenné teszi a tárhely tartalmát</b>, és törli az összes eSIM-et.</string>
++    <string name="duress_pwd_save_error">A vész-PIN és a vészjelszó mentése nem sikerült.\n\nRészletek:\n%1$s</string>
++    <string name="duress_pwd_delete_error">A vész-PIN és a vészjelszó törlése nem sikerült.\n\nRészletek:\n%1$s</string>
++    <string name="duress_pwd_error_dialog_dismiss">Bezárás</string>
++    <string name="alt_touchscreen_mode_title">Alternatív érintőképernyő-mód</string>
++    <string name="alt_touchscreen_mode_summary">Ez a mód kevésbé hajlamos a téves érintésekre. Csak akkor kapcsolja be, ha problémái vannak az érintőképernyővel.</string>
++    <string name="alt_touchscreen_mode_confirm_message">Erősítse meg, hogy az érintőképernyő működik. Megerősítés nélkül az alternatív mód néhány másodperc múlva kikapcsol.</string>
++    <string name="alt_touchscreen_mode_confirm_button">Megerősítés</string>
++    <string name="app_play_integrity_api">Play Integrity API</string>
++    <string name="app_play_integrity_top_intro">A Play Integrity API lehetővé teszi, hogy a szolgáltatások az alkalmazásukon keresztül ellenőrizzék az eszköz tulajdonságait. A legtöbb szolgáltatás olyan szintet követel meg, amellyel csak a gyártó módosítatlan rendszere rendelkezik Google Mobile Services-licenccel ellátott eszközön. Ezért nem minden alkalmazás, amely ezt az interfészt használja, utasít el más rendszert. Ha egy alkalmazás elutasítja a LECH OS-t, javasoljuk, hogy írjon a fejlesztőjének. Az alkalmazások a hardvert, a rendszert és önmagukat az Android szabványos hardveres tanúsításával is ellenőrizhetik.</string>
++    <string name="app_play_integrity_contact_app_developer">Kapcsolatfelvétel az alkalmazás fejlesztőjével</string>
++    <string name="app_play_integrity_show_usage_notifications">Használati értesítések megjelenítése</string>
++    <string name="app_play_integrity_block_usage_attempts">Használati kísérletek letiltása</string>
++    <string name="app_play_integrity_block_usage_attempts_summary_on">A Play Integrity API használati kísérletei „API is not available” hibával meghiúsulnak</string>
++    <string name="app_play_integrity_api_blocked">Letiltva</string>
++    <string name="app_play_integrity_api_not_blocked">Nincs letiltva</string>
++    <string name="app_play_integrity_see_all_apps">A Play Integrity API-t használó alkalmazások megjelenítése</string>
++    <string name="network_location_title">Hálózati helymeghatározás</string>
++    <string name="network_location_footer">A hálózati helymeghatározás a közeli jelek – Wi-Fi-hálózatok, Bluetooth-eszközök és mobilhálózati adótornyok – alapján határozza meg az eszköz helyét. Az eszköz megkeresi ezeket a jeleket, és azonosítóikat elküldi egy szervernek, amely visszaküldi a hely becsléséhez szükséges adatokat. Jelenleg a Wi-Fi-hálózatok és a mobilhálózati adótornyok használatosak.\n\nFőleg ott hasznos, ahol a GNSS nem érhető el vagy megbízhatatlan, például épületekben. Gyorsabban határozza meg a helyet, mint ahogy a műholdakat sikerül befogni, vagy amikor gyenge a jelük.</string>
++    <string name="network_location_enabled_grapheneos_apple_proxy">GrapheneOS közvetítő szerver (Apple)</string>
++    <string name="network_location_enabled_apple">Apple-szerver</string>
++    <string name="network_location_enabled_apple_china">Apple-szerver Kínához (a kínai adatokhoz szükséges)</string>
++    <string name="network_location_disabled">Kikapcsolva</string>
++    <string name="cross_profile_clipboard_access_title">Profilok között megosztott vágólap</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_title">Alapértelmezett beállítások szerint</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_summary">A vágólap a rendszer alapértelmezett beállításai szerint, mindkét irányban meg van osztva a szülő felhasználóval és annak további profiljaival.</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_title">Alapértelmezett, csak fogadás</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_summary">A vágólap tartalma a rendszer alapértelmezett beállításai szerint fogadható a szülő felhasználótól és annak további profiljaitól.</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_title">Alapértelmezett, csak küldés</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_summary">A vágólap tartalma a rendszer alapértelmezett beállításai szerint elküldhető a szülő felhasználónak és annak további profiljainak.</string>
++    <string name="cross_profile_clipboard_access_disallow_title">Tiltva</string>
++    <string name="cross_profile_clipboard_access_disallow_summary">A vágólap nincs megosztva a szülő felhasználóval és annak további profiljaival.</string>
++    <string name="cross_profile_clipboard_access_footer">Ezzel a beállítással engedélyezheti vagy tilthatja a vágólap megosztását ugyanazon szülő felhasználó többi profiljával, magát a szülő felhasználót is beleértve. Tiltás után a vágólap új tartalma nem lesz elérhető a profilok között – például a privát terület és a szülő felhasználó vagy a privát terület és a munkaprofil között. A szigorúbb lehetőség kiválasztása előtt megosztott vágólaptartalom elérhető marad, amíg a vágólap meg nem változik.</string>
++    <string name="ps_disallow_delayed_locking_title">Munkamenet azonnali befejezése lezáráskor</string>
++    <string name="ps_disallow_delayed_locking_description">Letiltja a tárhely késleltetett zárolását az aktuális privát profil leállításakor vagy lezárásakor. A lezárás ezután úgy működik, mint egy további felhasználó munkamenetének befejezése: a tárhely feloldásához erős hitelesítés szükséges.</string>
++    <string name="geocoder_title">Koordináták átalakítása címekké</string>
++    <string name="geocoder_footer">A geokódolás a címeket földrajzi koordinátákká, a fordított geokódolás a koordinátákat közeli címekké alakítja. Az alkalmazások az itt kiválasztott szolgáltatást használhatják, amely ezeket az átalakításokat a hálózaton keresztül végzi.</string>
++    <string name="geocoder_enabled_grapheneos_server">GrapheneOS-szerver</string>
++    <string name="geocoder_enabled_openstreetmap_server">OpenStreetMap-szerver</string>
++    <string name="geocoder_disabled">Kikapcsolva</string>
++    <string name="carrier_settings_override_gos_title">Szolgáltatói beállítások felülbírálása</string>
++    <string name="carrier_settings_override_intro_text">Felülbírálja az eszközön a szolgáltatói beállításokat ennél a SIM-kártyánál. Először válassza ki, mit szeretne felülbírálni, majd kapcsolja be a felülbírálást.</string>
++    <string name="carrier_settings_override_footer">Ezek a helyi módosítások elérhetővé tehetik a SIM-kártyája rejtett IMS-lehetőségeit, de a működés a szolgáltató támogatásától és beállításaitól függ. A szolgáltatás megbízhatatlan lehet. Csak saját felelősségére használja.</string>
++    <string name="carrier_settings_override_intro_text_expand">Kibontás</string>
++    <string name="carrier_settings_override_intro_text_collapse">Összecsukás</string>
++    <string name="carrier_settings_override_error_title">Hiba</string>
++    <string name="carrier_settings_override_error_unable_to_connect_to_config__s">Nem sikerült csatlakozni az előfizetési szolgáltatáshoz (%1$s)</string>
++    <string name="carrier_settings_override_no_override_selected_title">A felülbírálás nem kapcsolható be</string>
++    <string name="carrier_settings_override_no_override_selected_message">Nincs kiválasztva felülbírálás. Minden beállítás alapértelmezett értéken áll.</string>
++    <string name="carrier_settings_override_main_switch_title">Felülbírálás bekapcsolása</string>
++    <string name="carrier_settings_override_active_title">A felülbírálás aktív</string>
++    <string name="carrier_settings_override_unrecognized_category_title">Ismeretlen felülbírálások</string>
++    <string name="carrier_settings_override_unrecognized_warning_title">Figyelmeztetés</string>
++    <string name="carrier_settings_override_unrecognized_warning_summary">Ezeket a szolgáltatóibeállítás-felülbírálásokat nem ezen a képernyőn állították be.</string>
++    <string name="carrier_settings_override_active_summary">Módosításhoz kapcsolja ki a felülbírálást</string>
++    <string name="carrier_settings_override_apply_button">Szolgáltatói beállítások felülbírálásának alkalmazása</string>
++    <string name="carrier_settings_override_clear_button">Szolgáltatói beállítások összes felülbírálásának törlése</string>
++    <string name="carrier_settings_default_bool_true">Elérhető</string>
++    <string name="carrier_settings_default_bool_false">Nem érhető el</string>
++    <string name="carrier_settings_default_unknown">Ismeretlen</string>
++    <string name="carrier_settings_override_bool_true">Kényszerítve elérhető</string>
++    <string name="carrier_settings_override_bool_false">Kényszerítve nem elérhető</string>
++    <string name="carrier_settings_override_default__s">Nincs felülbírálás (alapértelmezett: %1$s)</string>
++    <string name="carrier_settings_override_volte_availability">VoLTE / Vo4G elérhetősége</string>
++    <string name="carrier_settings_override_volte_availability_description">A szolgáltató beállításaitól és elérhetőségétől függ.</string>
++    <string name="carrier_settings_override_vonr_enable">VoNR / Vo5G elérhetősége</string>
++    <string name="carrier_settings_override_vonr_enable_description">A szolgáltató beállításaitól és elérhetőségétől függ.</string>
++    <string name="carrier_settings_override_5g_title">5G-lehetőségek</string>
++    <string name="carrier_settings_override_5g_description">Felülbírálja az 5G NR elérhetőségét a szolgáltatónál az NSA (non-standalone) és az SA (standalone) módhoz</string>
++    <string name="carrier_settings_override_5g_enabled_all_modes">NSA és SA kényszerítése</string>
++    <string name="carrier_settings_override_5g_default_all_modes">NSA és SA</string>
++    <string name="carrier_settings_override_5g_enabled_nsa">NSA kényszerítése</string>
++    <string name="carrier_settings_override_5g_default_nsa">NSA</string>
++    <string name="carrier_settings_override_5g_enabled_sa">SA kényszerítése</string>
++    <string name="carrier_settings_override_5g_default_sa">SA</string>
++    <string name="carrier_settings_override_5g_disabled">Kényszerítve kikapcsolva</string>
++    <string name="carrier_settings_default_5g_disabled">Kikapcsolva</string>
++    <string name="carrier_settings_override_wfc_availability">Wi-Fi-hívás elérhetősége</string>
++    <string name="carrier_settings_override_wfc_availability_description">A szolgáltató beállításaitól és elérhetőségétől függ. A VoLTE / Vo4G lehetőségnek elérhetőre kell lennie állítva.</string>
++    <string name="carrier_settings_override_wfc_availability_on_summary">A roaming közbeni Wi-Fi-hívást is beleértve</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_not_editable">Elérhető, az állapot nem módosítható</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_roaming_not_editable">Elérhető, a roaming nem módosítható</string>
++    <string name="carrier_settings_override_cross_sim">Hívás elérhetősége a másik SIM-en keresztül (tartalék hívás)</string>
++    <string name="carrier_settings_override_cross_sim_description">Csak két SIM-kártya esetén. Ha ez a SIM roamingban van vagy nincs jele, és a Wi-Fi nem érhető el, a hívások a másik SIM adatkapcsolatán keresztül mehetnek. A Wi-Fi-hívásnak elérhetőre kell lennie állítva.</string>
++    <string name="exploit_protection_title">Támadások elleni védelem</string>
++    <string name="exploit_protection_summary">Az eszköz és az alkalmazások biztonságának fejlesztései</string>
++    <string name="cert_transparency_dl_title">Certificate Transparency listák letöltése</string>
++    <string name="cert_transparency_dl_grapheneos_server">GrapheneOS-szerver</string>
++    <string name="cert_transparency_dl_standard_server">Szabványos szerver (Google)</string>
++    <string name="cert_transparency_dl_off">Kikapcsolva</string>
++    <string name="cert_transparency_dl_footer">A Certificate Transparency (CT) olyan internetes szabvány, amely növeli a digitális tanúsítványok biztonságát. A hitelesítésszolgáltatóknak minden kiadott tanúsítványt be kell jegyezniük egy nyilvános naplóba, ami átláthatóvá teszi a tanúsítványok kiadását. Az ellenőrizhető naplónak köszönhetően sokkal nehezebb tanúsítványt hamisítani vagy tévedésből kiadni. Ez védi az alkalmazásokat a közbeékelődéses (man-in-the-middle) támadásoktól és más fenyegetésektől.</string>
++    <string name="app_clipboard_read_title">Hozzáférés a vágólaphoz</string>
++    <string name="app_clipboard_read_summary">Hogyan férnek hozzá az alkalmazások a vágólaphoz, és megjelenik-e üzenet a hozzáférésről</string>
++    <string name="app_clipboard_read_intro">Válassza ki, mikor olvashatják az alkalmazások a vágólap tartalmát, és megjelenjen-e üzenet, amikor a hozzáférés megtörténik vagy le van tiltva.</string>
++    <string name="app_clipboard_read_messages_category_title">Üzenetek</string>
++    <string name="app_clipboard_read_app_access_category_title">Alkalmazások hozzáférése</string>
++    <string name="app_default_clipboard_read_title">Harmadik féltől származó alkalmazások alapértelmezett hozzáférése</string>
++    <string name="app_default_clipboard_read_description">Válassza ki a harmadik féltől származó alkalmazások alapértelmezett hozzáférését a vágólaphoz. Az eszköz minden felhasználójára érvényes.</string>
++    <string name="app_default_clipboard_read_allowed_summary">A harmadik féltől származó alkalmazások használat közben olvashatják a más alkalmazásokból származó vágólaptartalmat.</string>
++    <string name="app_default_clipboard_read_blocked_summary">A harmadik féltől származó alkalmazások csak azt olvashatják, amit maguk másoltak, vagy amit Ön beilleszt beléjük.</string>
++    <string name="show_clip_access_denial_notification">Megjelenítés, ha a vágólap-hozzáférés le van tiltva</string>
++    <string name="show_clip_access_denial_notification_summary">Üzenetet jelenít meg, amikor a rendszer megakadályozza, hogy egy alkalmazás olvassa a vágólap tartalmát</string>
++    <string name="app_clipboard_read_apps_title">Alkalmazások hozzáférésének kezelése</string>
++    <string name="app_clipboard_read_apps_summary">Válassza ki, mely alkalmazások olvashatják a más alkalmazások által másolt elemeket anélkül, hogy Ön a Beillesztés lehetőséget használná</string>
++    <string name="app_default_clipboard_read_footer">Az alkalmazások mindig olvashatják a vágólap aktuális elemét, ha maguk másolták.\n\nA kompatibilitás érdekében az alkalmazások továbbra is látják a vágólap metaadatait – hogy van-e benne valami, milyen típusú, és mikor másolták.\n\nA bekapcsolt kisegítő szolgáltatások, amelyek látják és kezelik a képernyő tartalmát, beillesztést indíthatnak, és hozzáférhetnek a beillesztett tartalomhoz.\n\nEgyes alkalmazások és rendszerfunkciók, köztük az alapértelmezett billentyűzet, ezektől a beállításoktól függetlenül mindig olvashatják a vágólapot.</string>
++    <string name="app_clipboard_read_allowed">Engedélyezés</string>
++    <string name="app_clipboard_read_allowed_summary">Ez az alkalmazás használat közben olvashatja a más alkalmazásokból származó vágólaptartalmat</string>
++    <string name="app_clipboard_read_blocked">Csak beillesztés</string>
++    <string name="app_clipboard_read_blocked_summary">Ez az alkalmazás csak azt olvashatja, amit maga másolt, vagy amit Ön beilleszt belé</string>
++    <string name="app_clipboard_read_dvr_default_setting">A rendszer vágólap-hozzáférési beállítása szerint</string>
++    <string name="app_clipboard_read_ir_is_system_app">Ez a beállítás nem érvényes a rendszeralkalmazásokra</string>
++    <string name="app_clipboard_read_ir_is_default_ime">Az alapértelmezett billentyűzet mindig hozzáfér a vágólaphoz</string>
++    <string name="app_clipboard_read_footer">Figyelmeztetés: a Csak beillesztés lehetőség választása esetén ez az alkalmazás működése leállhat.\n\nEz a beállítás határozza meg, hogy az alkalmazás olvashatja-e a más alkalmazásokból származó vágólapelemeket, például szöveget, képeket és linkeket.\n\nA kompatibilitás érdekében az alkalmazás továbbra is látja a vágólap metaadatait – hogy van-e benne valami, milyen típusú, és mikor másolták.\n\nA bekapcsolt kisegítő szolgáltatások, amelyek látják és kezelik a képernyő tartalmát, ebben az alkalmazásban beillesztést indíthatnak, és hozzáférhetnek a beillesztett tartalomhoz.</string>
++    <string name="app_clipboard_read_shared_uid_warning">A vágólap-hozzáférés beállítása, a letiltott hozzáférésről szóló üzenet beállítása és a beillesztéskori ideiglenes hozzáférés közös a következő alkalmazásoknál: %1$s</string>
++
++    <!-- LECH OS: texts of the base that had no Slovak translation (second factor PIN, network modes). -->
++    <string name="biometric_second_factor_pin_choose_header">Állítson be második PIN-t az ujjlenyomathoz</string>
++    <string name="biometric_second_factor_confirm_header">Adja meg újra a második PIN-t</string>
++    <string name="biometric_second_factor_pin_description">A telefon ezt a PIN-t az ujjlenyomat mellett külön kérni fogja a lezárási képernyő feloldásakor.</string>
++    <string name="biometric_second_factor_pin_change_failed">Nem sikerült módosítani a második PIN-t!</string>
++    <string name="biometric_second_factor_pin_settings_title">Második PIN az ujjlenyomathoz</string>
++    <string name="biometric_second_factor_pin_settings_category_title">Beállítások</string>
++    <string name="biometric_second_factor_pin_change_title">PIN módosítása</string>
++    <string name="biometric_second_factor_pin_delete_title">PIN törlése</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_title">Törli a második PIN-t?</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_message">Ujjlenyomatos feloldás esetén javasoljuk, hogy a második PIN mindig be legyen állítva. Törlése után a telefon kevésbé lesz védett.</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_positive_button">Törlés</string>
++    <string name="biometric_second_factor_pin_title">Második PIN az ujjlenyomathoz</string>
++    <string name="biometric_second_factor_pin_setup_summary">Be kell állítani</string>
++    <string name="touch_sensitivity_title">Érintési érzékenység növelése</string>
++    <string name="touch_sensitivity_summary">Javítja az érintést védőüveg vagy fólia használatakor</string>
++    <string name="bootloader_version">Bootloader verziója</string>
++    <string name="manage_storage_text">Tárhely kezelése</string>
++    <string name="preferred_network_mode_lte_only_summary">Előnyben részesített hálózati mód: csak LTE</string>
++    <string name="network_lte_only">Csak LTE</string>
++    <string name="network_5g_only">Csak 5G</string>
++    <string name="network_5g_or_lte_only">Csak 5G vagy LTE</string>
++    <string name="network_5g_or_4g_only">Csak 5G vagy 4G</string>
++    <string name="network_4G_only">Csak 4G</string>
++</resources>
+diff --git a/res/values-pl/strings_app_exploit_protection.xml b/res/values-pl/strings_app_exploit_protection.xml
+new file mode 100644
+index 0000000..485ccd2
+--- /dev/null
++++ b/res/values-pl/strings_app_exploit_protection.xml
+@@ -0,0 +1,91 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Polish texts of LECH OS for the per-app exploit protection settings of the base. -->
++<resources>
++    <string name="exploit_protection_category_title">Ochrona przed wykorzystaniem luk</string>
++
++    <string name="aep_allowed">Dozwolone</string>
++    <string name="aep_blocked">Zablokowane</string>
++    <string name="aep_default">Domyślne (%1$s)</string>
++    <string name="aep_disabled">Wyłączone</string>
++    <string name="aep_enabled">Włączone</string>
++    <string name="aep_restricted">Ograniczone</string>
++
++    <string name="aep_confirm_disable_title">Ostrzeżenie</string>
++    <string name="aep_confirm_disable_warning_msg">To ustawienie osłabi ochronę wybranej aplikacji przed wykorzystaniem luk.</string>
++    <string name="aep_confirm_disable_proceed_btn">Kontynuuj</string>
++
++    <string name="aep_dvr_default_security_setting">Wartość domyślną można zmienić w sekcji %1$s</string>
++
++    <string name="aep_dvr_compat_config_hardening_opt_in">Wiadomo, że wybrana aplikacja działa z tym ustawieniem</string>
++    <string name="aep_dvr_compat_config_hardening_opt_out">Domyślnie %1$s, ponieważ wiadomo, że ta aplikacja tego potrzebuje.\nTo zachowanie można wyłączyć w sekcji %2$s.</string>
++
++    <string name="aep_dvr_app_is_client_of_gmscore">Domyślnie %1$s, ponieważ ta aplikacja zależy od usług Play</string>
++
++    <string name="aep_default_main_switch_block_for_3p_apps">Domyślnie blokuj dla aplikacji innych firm</string>
++    <string name="aep_default_main_switch_restrict_for_3p_apps">Domyślnie ograniczaj dla aplikacji innych firm</string>
++    <string name="aep_default_main_switch_disable_for_3p_apps">Domyślnie wyłączaj dla aplikacji innych firm</string>
++    <string name="aep_default_summary_restricted">Domyślnie ograniczone</string>
++    <string name="aep_default_summary_restricted_except_for_gmscore_clients">Domyślnie ograniczone, z wyjątkiem aplikacji zależnych od usług Play</string>
++    <string name="aep_default_summary_disabled">Domyślnie wyłączone</string>
++    <string name="aep_default_summary_blocked">Domyślnie zablokowane</string>
++    <string name="aep_default_summary_allowed_for_3p_apps">Domyślnie dozwolone dla aplikacji innych firm</string>
++    <string name="aep_default_summary_enabled_for_3p_apps">Domyślnie włączone dla aplikacji innych firm</string>
++
++    <string name="aep_ir_exploit_protection_compat_mode">Włączono: %1$s</string>
++
++    <string name="aep_compat_mode_title">Tryb zgodności ochrony</string>
++    <string name="aep_compat_mode_summary">Jeśli aplikacja nie działa, wyłącza dla niej niektóre zabezpieczenia LECH OS przed wykorzystaniem luk</string>
++
++    <string name="aep_hmalloc">Wzmocnione zarządzanie pamięcią</string>
++    <string name="aep_hmalloc_footer">Wzmocnione zarządzanie pamięcią (hardened_malloc) znacząco chroni przed najczęstszym rodzajem luk (uszkodzenie pamięci) i skraca czas, przez jaki dane wrażliwe pozostają w pamięci.</string>
++    <string name="aep_hmalloc_ir_no_native_code">Ta aplikacja nie ma kodu natywnego</string>
++    <string name="aep_hmalloc_ir_32_bit_native_code">To aplikacja 32-bitowa, wzmocnione zarządzanie pamięcią jest tylko 64-bitowe</string>
++    <string name="aep_hmalloc_ir_preinstalled_app">W aplikacji preinstalowanej nie można wyłączyć wzmocnionego zarządzania pamięcią</string>
++    <string name="aep_hmalloc_ir_debuggable_app">To aplikacja debugowalna, nie można wyłączyć wzmocnionego zarządzania pamięcią</string>
++
++    <string name="aep_ext_va_space">Rozszerzona przestrzeń adresowa</string>
++    <string name="aep_ext_va_space_footer">Rozszerza wirtualną przestrzeń adresową z 39 do 48 bitów, co znacząco poprawia losowe rozmieszczenie pamięci.</string>
++    <string name="aep_ext_va_space_ir_32_bit_native_code">Nie działa z aplikacjami 32-bitowymi</string>
++    <string name="aep_ext_va_space_ir_hardened_malloc">Wymagana przez wzmocnione zarządzanie pamięcią</string>
++    <string name="aep_ext_va_space_ir_zygote_spawning">Potrzebna do wyłączenia bezpiecznego uruchamiania bez wzmocnionego zarządzania pamięcią</string>
++
++    <string name="aep_native_debug_title">Debugowanie kodu natywnego</string>
++    <string name="aep_native_debug_notif_toggle_title">Powiadamiaj o zablokowanych próbach dostępu</string>
++    <string name="aep_native_debug_footer">Debugowanie kodu natywnego (ptrace) nieco osłabia izolację aplikacji. Niektóre aplikacje (zwłaszcza bankowe) używają go do wykrywania nieuprawnionych ingerencji.</string>
++    <string name="aep_native_debug_dvr_is_system_app">W aplikacjach preinstalowanych debugowanie kodu natywnego jest zawsze zablokowane</string>
++
++    <string name="aep_memtag">Tagowanie pamięci</string>
++    <string name="aep_memtag_notif_toggle_time">Powiadamiaj o wykrytych błędach</string>
++    <string name="aep_memtag_footer">Tagowanie pamięci silnie chroni przed wykorzystaniem błędów w obsłudze pamięci (np. użycie po zwolnieniu, przepełnienie).</string>
++    <string name="aep_memtag_dvr_is_system_app">Aplikacje preinstalowane mają tagowanie pamięci zawsze włączone</string>
++    <string name="aep_memtag_dvr_no_native_code">Aplikacje bez kodu natywnego mają tagowanie pamięci zawsze włączone</string>
++    <string name="aep_memtag_dvr_manifest_opt_in">Ta aplikacja sama włączyła tagowanie pamięci</string>
++
++    <string name="aep_default_memtag_main_switch_title">Włączaj domyślnie</string>
++    <string name="aep_default_memtag_main_switch_summary">Nie dotyczy aplikacji, o których wiadomo, że działają z tagowaniem pamięci</string>
++    <string name="aep_default_memtag_footer">Tagowanie pamięci silnie chroni przed wykorzystaniem błędów w obsłudze pamięci (np. użycie po zwolnieniu, przepełnienie).\n\nAplikacje preinstalowane oraz aplikacje innych firm, o których wiadomo, że z nim działają (np. aplikacje bez kodu natywnego), mają je włączone zawsze, niezależnie od tego ustawienia.</string>
++    <string name="aep_default_memtag_summary_on">Domyślnie włączone</string>
++    <string name="aep_default_memtag_summary_off">Domyślnie wyłączone, z wyjątkiem aplikacji, o których wiadomo, że działają z tagowaniem pamięci</string>
++
++    <string name="dcl_notif_toggle_title">Powiadamiaj o zablokowanych próbach wczytania kodu</string>
++    <string name="aep_default_dcl_footer_ending">Nie dotyczy aplikacji preinstalowanych – mają one dynamiczne wczytywanie kodu zawsze ograniczone.</string>
++
++    <string name="aep_memory_dcl">Dynamiczne wczytywanie kodu z pamięci</string>
++    <string name="aep_memory_dcl_short">Wczytywanie kodu z pamięci</string>
++    <string name="aep_memory_dcl_dvr_is_system_app">W tej aplikacji preinstalowanej wczytywanie kodu z pamięci jest zawsze ograniczone</string>
++    <string name="aep_memory_dcl_footer">Dynamiczne wczytywanie kodu z pamięci stosują zwykle aplikacje, które kompilują kod w trakcie działania (JIT), aby uruchomić kod spoza swojego pakietu instalacyjnego.\nZwiększa to podatność aplikacji, ponieważ tak wczytany kod można zmodyfikować lub podstawić.</string>
++
++    <string name="aep_storage_dcl">Dynamiczne wczytywanie kodu z pamięci masowej</string>
++    <string name="aep_storage_dcl_short">Wczytywanie kodu z pamięci masowej</string>
++    <string name="aep_storage_dcl_dvr_is_system_app">W tej aplikacji preinstalowanej wczytywanie kodu z pamięci masowej jest zawsze ograniczone</string>
++    <string name="aep_storage_dcl_footer">Dynamiczne wczytywanie kodu z pamięci masowej oznacza, że aplikacja może uruchamiać obcy kod z plików, które nie są jej pakietem instalacyjnym.\nZwiększa to podatność aplikacji, ponieważ tak wczytany kod można zmodyfikować lub podstawić.\n\nWiększość aplikacji zależnych od usług Play wymaga zezwolenia na wczytywanie kodu z pamięci masowej.</string>
++
++    <string name="aep_webview_jit">Kompilacja w trakcie działania w WebView (JIT)</string>
++    <string name="aep_webview_jit_footer">WebView to składnik systemu, który wyświetla treści internetowe w aplikacjach.\nKompilacja kodu w trakcie działania (JIT) znacząco przyspiesza WebView, ale zwiększa podatność aplikacji.\n\nNie dotyczy aplikacji preinstalowanych – zdecydowana większość z nich ma JIT w WebView zawsze wyłączony.</string>
++
++    <string name="aep_exec_spawning">Bezpieczne uruchamianie aplikacji</string>
++    <string name="aep_exec_spawning_footer">Aplikacja uruchamia się w bezpieczniejszy sposób niż w zwykłym Androidzie; zajmuje więcej pamięci i uruchamia się nieco dłużej.</string>
++    <string name="aep_default_exec_spawning_main_switch_title">Włączaj domyślnie</string>
++    <string name="aep_default_exec_spawning_footer">Aplikacje uruchamiają się w bezpieczniejszy sposób niż w zwykłym Androidzie; trwa to nieco dłużej, a procesy aplikacji zajmują więcej pamięci.</string>
++    <string name="aep_default_exec_spawning_summary_on">Domyślnie włączone</string>
++</resources>
+diff --git a/res/values-pl/strings_ext.xml b/res/values-pl/strings_ext.xml
+new file mode 100644
+index 0000000..87c72e7
+--- /dev/null
++++ b/res/values-pl/strings_ext.xml
+@@ -0,0 +1,260 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: Polish texts of the settings added by the GrapheneOS base (it has them in English only). -->
++<resources>
++    <string name="hardware_sku">Oznaczenie sprzętu (SKU)</string>
++    <string name="auto_off_never">Nigdy</string>
++    <string name="bool_setting_enable">Włącz</string>
++    <string name="bool_setting_enabled">Włączone</string>
++    <string name="bool_setting_disabled">Wyłączone</string>
++    <string name="exploit_protection_settings">Ochrona przed atakami</string>
++    <string name="app_exploit_protection_category">Ochrona aplikacji przed atakami</string>
++    <string name="scramble_pin_title">Losowy układ cyfr przy wpisywaniu kodu PIN</string>
++    <string name="sandboxed_google_play">Strefa Google (Google Play w izolacji)</string>
++    <string name="sandboxed_google_play_work_profile">Strefa Google (profil służbowy)</string>
++    <string name="private_space_hide_discoverability_warning">Ukrycie przestrzeni prywatnej nie zatai faktu, że ją masz. Inne części systemu mogą zdradzić jej obecność.</string>
++    <string name="user_settings_send_censored_notifications_to_current">Wysyłaj powiadomienia do bieżącego użytkownika</string>
++    <string name="user_settings_send_censored_notifications_to_current_summary">Gdy Twoje konto jest aktywne w tle, powiadomienia z Twojego ekranu blokady są przekazywane bieżącemu użytkownikowi. Wyświetlana jest tylko nazwa użytkownika, nazwa aplikacji i czas odebrania.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_title">Domyślnie przyznawaj aplikacjom uprawnienie Czujniki</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_on">Czujniki to niestandardowe uprawnienie, bez niego aplikacje mogą działać nieprawidłowo.</string>
++    <string name="auto_grant_OTHER_SENSORS_permission_summary_off">Gdy aplikacja spróbuje użyć czujników, pojawi się prośba o uprawnienie. Niektóre aplikacje trzeba po przyznaniu uprawnienia Czujniki ręcznie uruchomić ponownie.</string>
++    <string name="keyguard_camera_title">Zezwalaj na aparat przy zablokowanym telefonie</string>
++    <string name="auto_reboot_title">Automatyczne ponowne uruchamianie</string>
++    <string name="auto_reboot_footer">Urządzenie uruchomi się ponownie automatycznie, jeśli nie zostało odblokowane przez wybrany czas.</string>
++    <string name="screenshot_timestamp_exif_title">Zapisuj czas zrzutu ekranu w EXIF</string>
++    <string name="screenshot_timestamp_exif_summary">Dodaje czas utworzenia do metadanych EXIF zrzutu ekranu</string>
++    <string name="pref_gnss_supl_title">Secure User Plane Location (SUPL)</string>
++    <string name="pref_gnss_supl_footer">A-GNSS (wspomagane ustalanie lokalizacji z satelitów) na podstawie pobliskich nadajników sieci komórkowej.</string>
++    <string name="supl_enabled_grapheneos_proxy">Serwer pośredniczący GrapheneOS</string>
++    <string name="supl_enabled_standard_server">Serwer standardowy</string>
++    <string name="supl_disabled">Wyłączone</string>
++    <string name="supl_disabled_summary">Ustalanie lokalizacji będzie znacznie wolniejsze, zwłaszcza gdy wyłączona jest także usługa PSDS</string>
++    <string name="g_euicc_lpa_title">Obsługa eSIM</string>
++    <string name="g_euicc_lpa_enable_dialog_msg">Aby włączyć to ustawienie, trzeba ponownie uruchomić urządzenie.</string>
++    <string name="g_euicc_lpa_disable_dialog_title">Ostrzeżenie</string>
++    <string name="g_euicc_lpa_disable_dialog_msg">Po wyłączeniu obsługi eSIM nie będzie działać:\n• dodawanie nowych eSIM\n• włączanie i wyłączanie istniejących eSIM\n• usuwanie eSIM, także z ekranu blokady (np. gdy eSIM jest zablokowana zapomnianym kodem PIN)\n• wymazywanie eSIM przy przywracaniu ustawień fabrycznych\n\nUrządzenie uruchomi się ponownie automatycznie.</string>
++    <string name="g_euicc_lpa_restart_button">Uruchom ponownie</string>
++    <string name="g_euicc_lpa_proceed_button">Kontynuuj</string>
++    <string name="sim_action_esim_support_disabled_title">Nie można wyłączyć eSIM</string>
++    <string name="sim_action_esim_support_disabled_text">Obsługa eSIM jest wyłączona. Aby wyłączyć eSIM, włącz obsługę eSIM.</string>
++    <string name="remote_provisioning_title">Dostarczanie kluczy atestacyjnych</string>
++    <string name="remote_provisioning_enabled_grapheneos_proxy">Serwer pośredniczący GrapheneOS</string>
++    <string name="remote_provisioning_enabled_google_server">Serwer Google</string>
++    <string name="remote_provisioning_disabled">Wyłączone</string>
++    <string name="Google_apps_special_accelerator_access_title">Specjalny dostęp aplikacji Google do akceleratorów sprzętowych</string>
++    <string name="Google_apps_special_accelerator_access_summary_granted">Dostęp przyznany</string>
++    <string name="Google_apps_special_accelerator_access_summary_not_granted">Dostęp nieprzyznany</string>
++    <string name="Google_apps_special_accelerator_access_main_switch">Zezwalaj aplikacjom Google na specjalny dostęp do akceleratorów sprzętowych</string>
++    <string name="Google_apps_special_accelerator_access_footer">Niektóre aplikacje Google oczekują specjalnego, szerszego dostępu do akceleratorów sprzętowych niż zwykłe aplikacje. Na przykład:\n• Pixel Camera\n• Zdjęcia Google\n• Google Recorder\n\nTo ustawienie dotyczy wszystkich użytkowników urządzenia.</string>
++    <string name="pref_gnss_psds_title">Prognozy położenia satelitów (PSDS)</string>
++    <string name="gnss_psds_footer">Gdy PSDS jest włączone, regularnie pobierane są pliki z danymi PSDS, które przyspieszają ustalanie lokalizacji i zwiększają jego dokładność. Do serwera nie jest wysyłane żadne żądanie z danymi o Tobie. Pliki zawierają orbity i stan satelitów, dane o środowisku Ziemi oraz korekty czasu.</string>
++    <string name="psds_enabled_grapheneos_server">Serwer GrapheneOS</string>
++    <string name="psds_enabled_standard_server">Serwer standardowy</string>
++    <string name="psds_disabled">Wyłączone</string>
++    <string name="psds_disabled_summary">Ustalanie lokalizacji będzie znacznie wolniejsze, zwłaszcza gdy wyłączone jest także SUPL</string>
++    <string name="contact_scopes">Zakres kontaktów</string>
++    <string name="storage_scopes">Zakres pamięci</string>
++    <string name="conn_checks_grapheneos_server">Serwer GrapheneOS</string>
++    <string name="conn_checks_google_server">Serwer standardowy (Google)</string>
++    <string name="conn_checks_disabled">Wyłączone</string>
++    <string name="conn_checks_title">Sprawdzanie połączenia z internetem</string>
++    <string name="conn_checks_footer">Sprawdzenie połączenia to specjalne puste żądanie do serwera, które pozwala ustalić, czy bieżąca sieć ma dostęp do internetu. Sprawdzanie odbywa się przez HTTP, HTTPS, DNS, DNS-over-TLS i DNS-over-HTTPS.</string>
++    <string name="wifi_auto_off_title">Automatycznie wyłączaj Wi-Fi</string>
++    <string name="wifi_auto_off_footer">Gdy Wi-Fi nie jest połączone, wyłączy się po wybranym czasie.</string>
++    <string name="bluetooth_auto_off_title">Automatycznie wyłączaj Bluetooth</string>
++    <string name="bluetooth_auto_off_footer">Gdy nie jest połączone żadne urządzenie, Bluetooth wyłączy się po wybranym czasie.</string>
++    <string name="widevine_provisioning_title">Dostarczanie certyfikatu Widevine</string>
++    <string name="widevine_provisioning_enabled_grapheneos_proxy">Serwer pośredniczący GrapheneOS</string>
++    <string name="widevine_provisioning_enabled_google_server">Serwer Google</string>
++    <string name="widevine_provisioning_footer">Uzyskany certyfikat służy do dostępu do treści chronionych przez DRM.</string>
++    <string name="user_app_install">Instalowanie i aktualizowanie aplikacji</string>
++    <string name="user_app_install_enabled">Dozwolone</string>
++    <string name="user_app_install_enabled_first_party_sources">Dozwolone tylko ze źródeł systemu</string>
++    <string name="user_app_install_disabled">Zabronione</string>
++    <string name="user_app_install_enabled_desc">Zezwalaj na instalowanie i aktualizowanie aplikacji</string>
++    <string name="user_app_install_enabled_first_party_sources_desc">Zezwalaj na instalowanie i aktualizowanie aplikacji tylko ze źródeł systemu</string>
++    <string name="user_app_install_disabled_desc">Zabroń instalowania i aktualizowania aplikacji</string>
++    <string name="user_run_in_background">Zezwalaj na działanie w tle</string>
++    <string name="allow_automatic_per_app_epcm_title">Automatyczny tryb zgodności ochrony przed atakami</string>
++    <string name="allow_automatic_per_app_epcm_summary">Zezwalaj na automatyczne wyłączanie zabezpieczeń w aplikacjach, o których wiadomo, że tego potrzebują</string>
++    <string name="app_exploit_protection_default_value_warning">Ostrzeżenie: po włączeniu tego ustawienia niektóre aplikacje mogą przestać działać.</string>
++    <string name="allow_access_to_obb_directory_title">Zezwalaj na dostęp do folderu Android/obb</string>
++    <string name="allow_access_to_obb_directory_summary">Potrzebne do instalacji niektórych dużych aplikacji (zwłaszcza gier), które używają plików rozszerzeń OBB</string>
++    <string name="battery_share_description">Ładuj inne urządzenia, kładąc je na tylnej części telefonu</string>
++    <string name="battery_share">Udostępnianie baterii</string>
++    <string name="show_system_process_crash_notifs_title">Powiadamiaj o awariach procesów systemowych</string>
++    <string name="show_system_process_crash_notifs_summary">Takie awarie mogą wskazywać na próbę ataku</string>
++    <string name="view_logs">Pokaż dzienniki</string>
++    <string name="usbc_port_title">Port USB-C</string>
++    <string name="usbc_port_off_title">Wyłączony</string>
++    <string name="usbc_port_off_summary">Wyłącza port USB-C. Nie wpływa na samodzielny tryb ładowania, który uruchamia się po wyłączeniu urządzenia i podłączeniu ładowarki.</string>
++    <string name="usbc_port_charging_only_title">Tylko ładowanie</string>
++    <string name="usbc_port_charging_only_summary">Wyłącza wszystkie funkcje portu USB-C oprócz ładowania.</string>
++    <string name="usbc_port_charging_only_when_locked_title">Tylko ładowanie przy zablokowanym urządzeniu</string>
++    <string name="usbc_port_charging_only_when_locked_summary">Tryb tylko ładowania włącza się, gdy urządzenie jest zablokowane, i wyłącza się po odblokowaniu. Jeśli w chwili zablokowania coś jest już podłączone, tryb włączy się dopiero po odłączeniu.</string>
++    <string name="usbc_port_charging_only_when_locked_afu_title">Tylko ładowanie przy zablokowanym urządzeniu, z wyjątkiem stanu przed pierwszym odblokowaniem</string>
++    <string name="usbc_port_charging_only_when_locked_afu_summary">Ten tryb działa jak tryb „%1$s”, dodatkowo z wyjątkiem dla połączeń przed pierwszym odblokowaniem.</string>
++    <string name="usbc_port_on_title">Włączony</string>
++    <string name="usbc_port_on_summary">Bez ograniczeń.</string>
++    <string name="usbc_port_and_pogo_pins_title">Port USB-C i styki pogo</string>
++    <string name="usbc_port_and_pogo_pins_off_title">Port USB-C wyłączony, styki pogo tylko do ładowania</string>
++    <string name="usbc_port_and_pogo_pins_off_summary">Wyłącza port USB-C i wszystkie funkcje styków pogo oprócz ładowania. Nie wpływa na samodzielny tryb ładowania, który uruchamia się po wyłączeniu urządzenia i podłączeniu ładowarki.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_summary">Wyłącza wszystkie funkcje portu USB-C i styków pogo oprócz ładowania.</string>
++    <string name="usbc_port_and_pogo_pins_charging_only_when_locked_summary">Tryb tylko ładowania włącza się, gdy urządzenie jest zablokowane, i wyłącza się po odblokowaniu. Jeśli w chwili zablokowania coś jest już podłączone, tryb włączy się dopiero po odłączeniu. To samo dotyczy styków pogo.</string>
++    <string name="duress_pwd_pref_title">Hasło alarmowe</string>
++    <string name="duress_pwd_description">Hasło alarmowe można wpisać zamiast hasła użytkownika wszędzie tam, gdzie wymagane jest hasło – na ekranie blokady dowolnego użytkownika oraz przy prośbie o hasło użytkownika lub profilu służbowego.\n\nPo wpisaniu hasła alarmowego zawartość pamięci zostanie natychmiast i trwale zablokowana, wszystkie eSIM zostaną wymazane, a urządzenie się wyłączy. LECH OS pozostanie zainstalowany.\n\nAlarmowy kod PIN działa tak samo jak hasło alarmowe.</string>
++    <string name="duress_pwd_enter_pin">Wpisz alarmowy kod PIN</string>
++    <string name="duress_pwd_confirm_pin">Potwierdź alarmowy kod PIN</string>
++    <string name="duress_pwd_enter_password">Wpisz hasło alarmowe</string>
++    <string name="duress_pwd_confirm_password">Potwierdź hasło alarmowe</string>
++    <string name="duress_pwd_action_add">Dodaj alarmowy kod PIN i hasło</string>
++    <string name="duress_pwd_add_button">Dodaj</string>
++    <string name="duress_pwd_toast_added">Dodano alarmowy kod PIN i hasło</string>
++    <string name="duress_pwd_toast_updated">Zmieniono alarmowy kod PIN i hasło</string>
++    <string name="duress_pwd_update_button">Zmień</string>
++    <string name="duress_pwd_cancel_button">Anuluj</string>
++    <string name="duress_pwd_proceed_button">Kontynuuj</string>
++    <string name="duress_pwd_delete_button">Usuń</string>
++    <string name="duress_pwd_action_update">Zmień alarmowy kod PIN i hasło</string>
++    <string name="duress_pwd_action_delete">Usuń alarmowy kod PIN i hasło</string>
++    <string name="duress_pwd_action_delete_confirmation">Usunąć alarmowy kod PIN i hasło?</string>
++    <string name="duress_pwd_save_warning_title">OSTRZEŻENIE</string>
++    <string name="duress_pwd_save_warning_text">Wpisanie alarmowego kodu PIN lub hasła zamiast kodu PIN lub hasła użytkownika <b>natychmiast i trwale zablokuje dostęp do zawartości pamięci</b> i wymaże wszystkie eSIM.</string>
++    <string name="duress_pwd_save_error">Nie zapisano alarmowego kodu PIN i hasła.\n\nSzczegóły:\n%1$s</string>
++    <string name="duress_pwd_delete_error">Nie usunięto alarmowego kodu PIN i hasła.\n\nSzczegóły:\n%1$s</string>
++    <string name="duress_pwd_error_dialog_dismiss">Zamknij</string>
++    <string name="alt_touchscreen_mode_title">Alternatywny tryb ekranu dotykowego</string>
++    <string name="alt_touchscreen_mode_summary">Ten tryb jest mniej podatny na fałszywe dotknięcia. Włącz go tylko wtedy, gdy masz problemy z ekranem dotykowym.</string>
++    <string name="alt_touchscreen_mode_confirm_message">Potwierdź, że ekran dotykowy działa. Bez potwierdzenia tryb alternatywny wyłączy się po kilku sekundach.</string>
++    <string name="alt_touchscreen_mode_confirm_button">Potwierdź</string>
++    <string name="app_play_integrity_api">Play Integrity API</string>
++    <string name="app_play_integrity_top_intro">Play Integrity API pozwala usługom weryfikować właściwości urządzenia za pośrednictwem ich aplikacji. Większość usług wymaga poziomu, który ma tylko niezmodyfikowany system producenta na urządzeniu z licencją Google Mobile Services. Dlatego nie każda aplikacja używająca tego interfejsu odrzuci inny system. Jeśli aplikacja odrzuca LECH OS, zalecamy napisać do jej twórcy. Aplikacje mogą zweryfikować sprzęt, system i siebie za pomocą standardowej atestacji sprzętowej Androida.</string>
++    <string name="app_play_integrity_contact_app_developer">Skontaktuj się z twórcą aplikacji</string>
++    <string name="app_play_integrity_show_usage_notifications">Pokazuj powiadomienia o użyciu</string>
++    <string name="app_play_integrity_block_usage_attempts">Blokuj próby użycia</string>
++    <string name="app_play_integrity_block_usage_attempts_summary_on">Próby użycia Play Integrity API zakończą się błędem „API is not available”</string>
++    <string name="app_play_integrity_api_blocked">Zablokowane</string>
++    <string name="app_play_integrity_api_not_blocked">Niezablokowane</string>
++    <string name="app_play_integrity_see_all_apps">Pokaż aplikacje, które użyły Play Integrity API</string>
++    <string name="network_location_title">Lokalizacja sieciowa</string>
++    <string name="network_location_footer">Lokalizacja sieciowa ustala położenie urządzenia na podstawie sygnałów w pobliżu – sieci Wi-Fi, urządzeń Bluetooth i nadajników sieci komórkowej. Urządzenie wyszukuje te sygnały i wysyła ich identyfikatory do serwera, który zwraca dane do oszacowania położenia. Obecnie używane są sieci Wi-Fi i nadajniki sieci komórkowej.\n\nPrzydaje się zwłaszcza tam, gdzie GNSS jest niedostępny lub zawodny, na przykład w budynkach. Ustala położenie szybciej, niż udaje się odebrać sygnał satelitów, albo gdy ich sygnał jest słaby.</string>
++    <string name="network_location_enabled_grapheneos_apple_proxy">Serwer pośredniczący GrapheneOS (Apple)</string>
++    <string name="network_location_enabled_apple">Serwer Apple</string>
++    <string name="network_location_enabled_apple_china">Serwer Apple dla Chin (potrzebny do danych z Chin)</string>
++    <string name="network_location_disabled">Wyłączone</string>
++    <string name="cross_profile_clipboard_access_title">Schowek udostępniany między profilami</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_title">Według ustawień domyślnych</string>
++    <string name="cross_profile_clipboard_access_allow_defaults_summary">Schowek jest udostępniany użytkownikowi nadrzędnemu i jego pozostałym profilom zgodnie z domyślnymi ustawieniami systemu, w obu kierunkach.</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_title">Domyślne tylko dla odbierania</string>
++    <string name="cross_profile_clipboard_access_allow_import_defaults_summary">Schowek jest odbierany od użytkownika nadrzędnego i jego pozostałych profili zgodnie z domyślnymi ustawieniami systemu.</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_title">Domyślne tylko dla wysyłania</string>
++    <string name="cross_profile_clipboard_access_allow_export_defaults_summary">Schowek jest wysyłany do użytkownika nadrzędnego i jego pozostałych profili zgodnie z domyślnymi ustawieniami systemu.</string>
++    <string name="cross_profile_clipboard_access_disallow_title">Zabronione</string>
++    <string name="cross_profile_clipboard_access_disallow_summary">Schowek nie jest udostępniany użytkownikowi nadrzędnemu ani jego pozostałym profilom.</string>
++    <string name="cross_profile_clipboard_access_footer">To ustawienie zezwala na udostępnianie schowka pozostałym profilom tego samego użytkownika nadrzędnego, w tym jemu samemu, lub go zabrania. Po zablokowaniu nowa zawartość schowka nie będzie dostępna między profilami – na przykład między przestrzenią prywatną a użytkownikiem nadrzędnym albo między przestrzenią prywatną a profilem służbowym. Zawartość schowka udostępniona przed wybraniem bardziej restrykcyjnej opcji pozostaje dostępna do czasu zmiany schowka.</string>
++    <string name="ps_disallow_delayed_locking_title">Przy zablokowaniu natychmiast zakończ sesję</string>
++    <string name="ps_disallow_delayed_locking_description">Wyłącza opóźnione blokowanie pamięci przy zatrzymaniu lub zablokowaniu bieżącego profilu prywatnego. Zablokowanie działa wtedy jak zakończenie sesji dodatkowego użytkownika: do odblokowania pamięci potrzebne jest silne uwierzytelnienie.</string>
++    <string name="geocoder_title">Zamiana współrzędnych na adresy</string>
++    <string name="geocoder_footer">Geokodowanie zamienia adresy na współrzędne geograficzne, a geokodowanie odwrotne – współrzędne na adresy w pobliżu. Aplikacje mogą używać wybranej tutaj usługi, która wykonuje te zamiany przez sieć.</string>
++    <string name="geocoder_enabled_grapheneos_server">Serwer GrapheneOS</string>
++    <string name="geocoder_enabled_openstreetmap_server">Serwer OpenStreetMap</string>
++    <string name="geocoder_disabled">Wyłączone</string>
++    <string name="carrier_settings_override_gos_title">Nadpisywanie ustawień operatora</string>
++    <string name="carrier_settings_override_intro_text">Nadpisuje ustawienia operatora na urządzeniu dla tej karty SIM. Najpierw wybierz, co chcesz nadpisać, a potem włącz nadpisywanie.</string>
++    <string name="carrier_settings_override_footer">Te lokalne zmiany mogą udostępnić ukryte opcje IMS Twojej karty SIM, ale działanie zależy od obsługi i konfiguracji u operatora. Usługa może być zawodna. Używasz na własne ryzyko.</string>
++    <string name="carrier_settings_override_intro_text_expand">Rozwiń</string>
++    <string name="carrier_settings_override_intro_text_collapse">Zwiń</string>
++    <string name="carrier_settings_override_error_title">Błąd</string>
++    <string name="carrier_settings_override_error_unable_to_connect_to_config__s">Nie udało się połączyć z usługą subskrypcji (%1$s)</string>
++    <string name="carrier_settings_override_no_override_selected_title">Nie można włączyć nadpisywania</string>
++    <string name="carrier_settings_override_no_override_selected_message">Nie wybrano żadnego nadpisania. Wszystkie ustawienia mają wartości domyślne.</string>
++    <string name="carrier_settings_override_main_switch_title">Włącz nadpisywanie</string>
++    <string name="carrier_settings_override_active_title">Nadpisywanie jest aktywne</string>
++    <string name="carrier_settings_override_unrecognized_category_title">Nieznane nadpisania</string>
++    <string name="carrier_settings_override_unrecognized_warning_title">Ostrzeżenie</string>
++    <string name="carrier_settings_override_unrecognized_warning_summary">Te nadpisania ustawień operatora nie zostały ustawione na tym ekranie.</string>
++    <string name="carrier_settings_override_active_summary">Aby wprowadzić zmiany, wyłącz nadpisywanie</string>
++    <string name="carrier_settings_override_apply_button">Zastosuj nadpisanie ustawień operatora</string>
++    <string name="carrier_settings_override_clear_button">Usuń wszystkie nadpisania ustawień operatora</string>
++    <string name="carrier_settings_default_bool_true">Dostępne</string>
++    <string name="carrier_settings_default_bool_false">Niedostępne</string>
++    <string name="carrier_settings_default_unknown">Nieznane</string>
++    <string name="carrier_settings_override_bool_true">Wymuszone: dostępne</string>
++    <string name="carrier_settings_override_bool_false">Wymuszone: niedostępne</string>
++    <string name="carrier_settings_override_default__s">Bez nadpisania (domyślnie: %1$s)</string>
++    <string name="carrier_settings_override_volte_availability">Dostępność VoLTE / Vo4G</string>
++    <string name="carrier_settings_override_volte_availability_description">Zależy od konfiguracji i dostępności u operatora.</string>
++    <string name="carrier_settings_override_vonr_enable">Dostępność VoNR / Vo5G</string>
++    <string name="carrier_settings_override_vonr_enable_description">Zależy od konfiguracji i dostępności u operatora.</string>
++    <string name="carrier_settings_override_5g_title">Opcje 5G</string>
++    <string name="carrier_settings_override_5g_description">Nadpisuje dostępność 5G NR u operatora dla trybów NSA (non-standalone) i SA (standalone)</string>
++    <string name="carrier_settings_override_5g_enabled_all_modes">Wymuś NSA i SA</string>
++    <string name="carrier_settings_override_5g_default_all_modes">NSA i SA</string>
++    <string name="carrier_settings_override_5g_enabled_nsa">Wymuś NSA</string>
++    <string name="carrier_settings_override_5g_default_nsa">NSA</string>
++    <string name="carrier_settings_override_5g_enabled_sa">Wymuś SA</string>
++    <string name="carrier_settings_override_5g_default_sa">SA</string>
++    <string name="carrier_settings_override_5g_disabled">Wymuszone: wyłączone</string>
++    <string name="carrier_settings_default_5g_disabled">Wyłączone</string>
++    <string name="carrier_settings_override_wfc_availability">Dostępność połączeń przez Wi-Fi</string>
++    <string name="carrier_settings_override_wfc_availability_description">Zależy od konfiguracji i dostępności u operatora. VoLTE / Vo4G musi być ustawione jako dostępne.</string>
++    <string name="carrier_settings_override_wfc_availability_on_summary">W tym połączenia przez Wi-Fi w roamingu</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_not_editable">Dostępne, stanu nie można zmienić</string>
++    <string name="carrier_settings_override_wfc_availability_enabled_roaming_not_editable">Dostępne, roamingu nie można zmienić</string>
++    <string name="carrier_settings_override_cross_sim">Dostępność połączeń przez drugą kartę SIM (połączenia zapasowe)</string>
++    <string name="carrier_settings_override_cross_sim_description">Tylko przy dwóch kartach SIM. Gdy ta karta SIM jest w roamingu lub bez zasięgu, a Wi-Fi jest niedostępne, połączenia mogą być realizowane przez transmisję danych drugiej karty SIM. Połączenia przez Wi-Fi muszą być ustawione jako dostępne.</string>
++    <string name="exploit_protection_title">Ochrona przed atakami</string>
++    <string name="exploit_protection_summary">Ulepszenia bezpieczeństwa urządzenia i aplikacji</string>
++    <string name="cert_transparency_dl_title">Pobieranie list Certificate Transparency</string>
++    <string name="cert_transparency_dl_grapheneos_server">Serwer GrapheneOS</string>
++    <string name="cert_transparency_dl_standard_server">Serwer standardowy (Google)</string>
++    <string name="cert_transparency_dl_off">Wyłączone</string>
++    <string name="cert_transparency_dl_footer">Certificate Transparency (CT) to standard internetowy, który zwiększa bezpieczeństwo certyfikatów cyfrowych. Urzędy certyfikacji muszą zapisać każdy wydany certyfikat w publicznym rejestrze, co zwiększa przejrzystość wydawania certyfikatów. Dzięki weryfikowalnemu rejestrowi znacznie trudniej sfałszować certyfikat lub wydać go przez pomyłkę. Chroni to aplikacje przed atakami typu man-in-the-middle i innymi zagrożeniami.</string>
++    <string name="app_clipboard_read_title">Dostęp do schowka</string>
++    <string name="app_clipboard_read_summary">Jak aplikacje uzyskują dostęp do schowka i czy wyświetlane są komunikaty o dostępie</string>
++    <string name="app_clipboard_read_intro">Wybierz, kiedy aplikacje mogą odczytywać zawartość schowka i czy ma się wyświetlać komunikat, gdy dostęp nastąpi lub zostanie zablokowany.</string>
++    <string name="app_clipboard_read_messages_category_title">Komunikaty</string>
++    <string name="app_clipboard_read_app_access_category_title">Dostęp aplikacji</string>
++    <string name="app_default_clipboard_read_title">Domyślny dostęp aplikacji innych firm</string>
++    <string name="app_default_clipboard_read_description">Wybierz domyślny dostęp aplikacji innych firm do schowka. Dotyczy wszystkich użytkowników urządzenia.</string>
++    <string name="app_default_clipboard_read_allowed_summary">Aplikacje innych firm mogą podczas używania odczytywać zawartość schowka z innych aplikacji.</string>
++    <string name="app_default_clipboard_read_blocked_summary">Aplikacje innych firm mogą odczytywać tylko to, co same skopiowały lub co do nich wkleisz.</string>
++    <string name="show_clip_access_denial_notification">Pokazuj, gdy dostęp do schowka zostanie zablokowany</string>
++    <string name="show_clip_access_denial_notification_summary">Wyświetla komunikat, gdy aplikacji uniemożliwiono odczyt zawartości schowka</string>
++    <string name="app_clipboard_read_apps_title">Zarządzaj dostępem aplikacji</string>
++    <string name="app_clipboard_read_apps_summary">Wybierz, które aplikacje mogą odczytywać elementy skopiowane przez inne aplikacje bez użycia przez Ciebie opcji Wklej</string>
++    <string name="app_default_clipboard_read_footer">Aplikacje mogą zawsze odczytać bieżący element schowka, jeśli same go skopiowały.\n\nZe względu na zgodność aplikacje nadal widzą metadane schowka – czy coś w nim jest, jakiego typu i kiedy zostało skopiowane.\n\nWłączone usługi ułatwień dostępu, które widzą zawartość ekranu i z nią pracują, mogą wywołać wklejenie i uzyskać dostęp do wklejonej zawartości.\n\nNiektóre aplikacje i funkcje systemu, w tym domyślna klawiatura, mogą odczytywać schowek zawsze, niezależnie od tych ustawień.</string>
++    <string name="app_clipboard_read_allowed">Zezwól</string>
++    <string name="app_clipboard_read_allowed_summary">Ta aplikacja może podczas używania odczytywać zawartość schowka z innych aplikacji</string>
++    <string name="app_clipboard_read_blocked">Tylko wklejanie</string>
++    <string name="app_clipboard_read_blocked_summary">Ta aplikacja może odczytywać tylko to, co sama skopiowała lub co do niej wkleisz</string>
++    <string name="app_clipboard_read_dvr_default_setting">Według systemowego ustawienia dostępu do schowka</string>
++    <string name="app_clipboard_read_ir_is_system_app">To ustawienie nie dotyczy aplikacji systemowych</string>
++    <string name="app_clipboard_read_ir_is_default_ime">Domyślna klawiatura zawsze ma dostęp do schowka</string>
++    <string name="app_clipboard_read_footer">Ostrzeżenie: po wybraniu opcji Tylko wklejanie ta aplikacja może przestać działać.\n\nTo ustawienie określa, czy aplikacja może odczytywać elementy schowka z innych aplikacji, na przykład tekst, obrazy i linki.\n\nZe względu na zgodność aplikacja nadal widzi metadane schowka – czy coś w nim jest, jakiego typu i kiedy zostało skopiowane.\n\nWłączone usługi ułatwień dostępu, które widzą zawartość ekranu i z nią pracują, mogą w tej aplikacji wywołać wklejenie i uzyskać dostęp do wklejonej zawartości.</string>
++    <string name="app_clipboard_read_shared_uid_warning">Ustawienie dostępu do schowka, ustawienie komunikatu o zablokowanym dostępie oraz tymczasowy dostęp przy wklejaniu są wspólne dla tych aplikacji: %1$s</string>
++
++    <!-- LECH OS: texts of the base that had no Slovak translation (second factor PIN, network modes). -->
++    <string name="biometric_second_factor_pin_choose_header">Ustaw drugi kod PIN do odcisku palca</string>
++    <string name="biometric_second_factor_confirm_header">Wpisz drugi kod PIN ponownie</string>
++    <string name="biometric_second_factor_pin_description">Telefon będzie wymagać tego kodu PIN przy odblokowywaniu z ekranu blokady dodatkowo oprócz odcisku palca.</string>
++    <string name="biometric_second_factor_pin_change_failed">Nie udało się zmienić drugiego kodu PIN!</string>
++    <string name="biometric_second_factor_pin_settings_title">Drugi kod PIN do odcisku palca</string>
++    <string name="biometric_second_factor_pin_settings_category_title">Ustawienia</string>
++    <string name="biometric_second_factor_pin_change_title">Zmień kod PIN</string>
++    <string name="biometric_second_factor_pin_delete_title">Usuń kod PIN</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_title">Usunąć drugi kod PIN?</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_message">Przy odblokowywaniu odciskiem palca zalecamy, aby drugi kod PIN był zawsze ustawiony. Po jego usunięciu telefon będzie słabiej zabezpieczony.</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_positive_button">Usuń</string>
++    <string name="biometric_second_factor_pin_title">Drugi kod PIN do odcisku palca</string>
++    <string name="biometric_second_factor_pin_setup_summary">Wymaga skonfigurowania</string>
++    <string name="touch_sensitivity_title">Zwiększ czułość dotyku</string>
++    <string name="touch_sensitivity_summary">Poprawia działanie dotyku przy użyciu szkła lub folii ochronnej</string>
++    <string name="bootloader_version">Wersja bootloadera</string>
++    <string name="manage_storage_text">Zarządzaj pamięcią</string>
++    <string name="preferred_network_mode_lte_only_summary">Preferowany tryb sieci: tylko LTE</string>
++    <string name="network_lte_only">Tylko LTE</string>
++    <string name="network_5g_only">Tylko 5G</string>
++    <string name="network_5g_or_lte_only">Tylko 5G lub LTE</string>
++    <string name="network_5g_or_4g_only">Tylko 5G lub 4G</string>
++    <string name="network_4G_only">Tylko 4G</string>
++</resources>
+-- 
+2.43.0
+
