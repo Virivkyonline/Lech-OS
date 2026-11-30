@@ -498,6 +498,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    zatiaľ nekupovať; na zostavovanie LECH OS netreba. Najprv určiť, čo má AI robiť a kde má bežať (v telefóne
    bez odosielania údajov – v súlade so značkou – alebo na serveri). Karta sa dá doplniť neskôr (zdroj 750 W
    a skrinka na ňu stačia).
+   **Rozhodnutie vlastníka 30. 11.: vlastná AI pobeží priamo v telefóne** (bez odosielania údajov von). Dôsledky:
+   server ju neprevádzkuje, karta do servera nie je nutná (len na pohodlnejšie skúšanie a prípravu modelov,
+   doplniť až podľa potreby); model musí byť otvorený a dosť malý pre pamäť telefónu (Pixel 9 má 12 GB);
+   služby AI Googlu v telefóne nepoužívame. Zadanie (čo má asistent vedieť, jazyky, veľkosť) ešte treba
+   napísať – samostatná etapa po ostrej zostave, kľúčoch a serveri aktualizácií.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
