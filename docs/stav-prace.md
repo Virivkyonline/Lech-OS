@@ -494,6 +494,10 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    procesora Arctic Freezer 36 – zostava je tým úplná. Navrhovaná úloha stroja: zostavovanie LECH OS na natívnom Ubuntu
    (namiesto WSL na notebooku), zálohy a archív na 8 TB disku; balíky aktualizácií zákazníkom z hostingu
    (IONOS/Cloudflare), nie z domáceho stroja; podpisové kľúče nie na stroji dostupnom z internetu.
+   30. 11.: vlastník uvažuje o „vlastnej AI“ a pýta sa na akcelerátor (grafickú kartu) do servera. Odporúčanie:
+   zatiaľ nekupovať; na zostavovanie LECH OS netreba. Najprv určiť, čo má AI robiť a kde má bežať (v telefóne
+   bez odosielania údajov – v súlade so značkou – alebo na serveri). Karta sa dá doplniť neskôr (zdroj 750 W
+   a skrinka na ňu stačia).
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
