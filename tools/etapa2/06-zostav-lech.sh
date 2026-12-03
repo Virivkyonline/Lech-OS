@@ -79,6 +79,13 @@ fi
 
 # LECH OS test signing keys (E2-07): created once outside the repository, copied into the AOSP tree.
 if [ ! -f "$KEYS/platform.x509.pem" ] || [ ! -f "$KEYS/avb.pem" ] || [ ! -f "$KEYS/avb_pkmd.bin" ]; then
+  # Guard: new keys would make the build unusable for the phone already locked with the existing LECH OS AVB key.
+  # Creating them must be asked for explicitly (LECH_NOVE_KLUCE=1).
+  if [ "${LECH_NOVE_KLUCE:-0}" != 1 ]; then
+    die "Chýbajú kľúče LECH OS v $KEYS (platform.x509.pem, avb.pem, avb_pkmd.bin). Skopírujte sem priečinok
+  kľúčov zo zostavovacieho počítača, ktorým bol podpísaný systém v telefóne. Nové kľúče sa vytvoria len
+  s LECH_NOVE_KLUCE=1 – zamknutý telefón by však zostavu s nimi neprijal."
+  fi
   new_avb=0; [ -f "$KEYS/avb.pem" ] || new_avb=1
   echo "Chýbajú kľúče LECH OS v $KEYS – vytváram ich (raz, približne pol minúty)…"
   LECH_KEYS=$KEYS AOSP_DIR=$AOSP_DIR "$SCRIPT_DIR/07-vytvor-kluce.sh" >/dev/null || die "Kľúče sa nepodarilo vytvoriť."
