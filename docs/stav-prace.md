@@ -518,6 +518,14 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (CPU_FAN, 34 °C v BIOS-e), ventilátory skrine v reťazi na SYS_FAN, zdroj Seasonic Focus GX-750 (káble 24-pin,
    1× CPU, 1× SATA). Predný zvuk nezapojený (netreba). Ďalej: profil pamäte EXPO, inštalácia Ubuntu 24.04
    (SSD1 systém + zdrojové kódy, SSD2 pracovný priestor/OTA, HDD zálohy), prenos projektu a kľúčov cez USB.
+   **3. 12. večer: inštalácia Ubuntu 24.04.5 na server** (USB kľúč cez Rufus; 26.04 zámerne nie – zostavy sú
+   odskúšané na 24.04). Inštalátor padal, kým bol zapnutý profil pamäte EXPO 1 (6000 MT/s) – po vypnutí EXPO
+   a štarte „safe graphics“ bez sieťového kábla prešiel až po súhrn; **EXPO ostáva vypnuté**, kým sa pamäte
+   neotestujú (memtest). Systém na Samsung `nvme0n1`, počítač `lech-server`, používateľ `stanislav`.
+   **Rozhodnutie vlastníka: server nebude len na LECH OS, majú na ňom bežať aj všetky jeho ostatné aplikácie**
+   (zoznam z iného zdroja: Docker + Compose, Portainer, Nginx Proxy Manager, PostgreSQL, Redis, Node.js,
+   VS Code Server, SSH, Tailscale, UFW + Fail2ban). Dôsledok: server bude dostupný z internetu → **podpisové
+   kľúče LECH OS na ňom nesmú ležať trvalo** (šifrovaný USB, pripojiť len pri podpisovaní) – treba dohodnúť.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
