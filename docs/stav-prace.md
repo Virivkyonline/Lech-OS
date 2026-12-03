@@ -545,7 +545,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **3. 12. 17:51: krok 3 hotový** (`tools/server/01-disky.sh`, disky podľa výrobného čísla, nie mena `nvmeX`):
    Samsung S7HPNJ0L202175M → `/mnt/praca` (1,8 TB, ext4, pracovný priestor zostáv), IronWolf WWZD4HC5 →
    `/mnt/zalohy` (7,3 TB, ext4, zálohy); v `/etc/fstab` podľa UUID s `nofail`, vlastník `stanislav`. Ďalej: krok 4
-   (balíky na zostavu – `01-priprava-notebooku.sh` je pre WSL, treba prejsť a upraviť pre server).
+   (balíky na zostavu: `tools/etapa2/01-priprava-notebooku.sh --bez-cuttlefish`, bez swapu).
+   **Rozloženie (rozhodnutie vlastníka 3. 12.):** odkazy `~/gos` → `/mnt/praca/gos` a `~/lech-work-gos` →
+   `/mnt/praca/lech-work-gos` (príkazy na zostavu rovnaké ako na notebooku); OTA balíky
+   `~/lech-work-gos/pixel-ota` → `/mnt/zalohy/pixel-ota` (IronWolf len zálohy a OTA). Či zostava funguje so
+   stromom cez odkaz, zatiaľ neoverené – ak nie, náhrada: bind mount v `/etc/fstab`.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
