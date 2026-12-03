@@ -537,6 +537,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    prvá zostava; 5. adb a pravidlá udev pre Pixel 9 (na serveri natívne `adb`, nie `adb.exe -P 5038` –
    skripty s tým treba zosúladiť); 6. memtest pamätí a až potom EXPO; 7. UPS cez USB (NUT/apcupsd);
    8. Docker a ostatné pre aplikácie vlastníka. Kľúče `~/lech-keys` zatiaľ ostávajú na notebooku.
+   **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
+   `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
+   (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
+   `sudo` cez `!` v Claude Code nefungujú (nevedia prijať heslo) – vlastník ich spúšťa v samostatnom termináli
+   (Ctrl+Alt+T). Ďalej: krok 3 (disky).
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
