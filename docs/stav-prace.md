@@ -541,7 +541,7 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
    `sudo` cez `!` v Claude Code nefungujú (nevedia prijať heslo) – vlastník ich spúšťa v samostatnom termináli
-   (Ctrl+Alt+T). Ďalej: krok 3 (disky).
+   (Ctrl+Alt+T). Ďalej: krok 3 (disky). **Oprava:** systém je na `nvme1n1` (nie `nvme0n1`, ako sa zapísalo pri inštalácii); prázdny je `nvme0n1` (Samsung 2 TB) a `sda` (IronWolf 8 TB) – overené `lsblk`.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
