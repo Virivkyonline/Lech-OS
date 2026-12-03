@@ -548,7 +548,7 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (balíky na zostavu: `tools/etapa2/01-priprava-notebooku.sh --bez-cuttlefish`, bez swapu).
    **Rozloženie (rozhodnutie vlastníka 3. 12.):** odkazy `~/gos` → `/mnt/praca/gos` a `~/lech-work-gos` →
    `/mnt/praca/lech-work-gos` (príkazy na zostavu rovnaké ako na notebooku); OTA balíky
-   `~/lech-work-gos/pixel-ota` → `/mnt/zalohy/pixel-ota` (IronWolf len zálohy a OTA). **3. 12.: balíky nainštalované** (gcc, adb, tshark, repo v `~/bin`…; Cuttlefish nie). Či zostava funguje so
+   `~/lech-work-gos/pixel-ota` → `/mnt/zalohy/pixel-ota` (IronWolf len zálohy a OTA). **3. 12.: balíky nainštalované** (gcc, adb, tshark, repo v `~/bin`…; Cuttlefish nie). **3. 12.: strom GrapheneOS 2026110800 stiahnutý** do `~/gos` (1056 projektov, 186 GB na `/mnt/praca`; git identita servera „Stanislav <lech@lech-server>“ – repo init bez nej padá). **Pred `gos.sh 12-priprav-pixel.sh` preniesť kľúče `~/lech-keys` z notebooku** – bez nich `06-zostav-lech.sh` potichu vytvorí NOVÉ kľúče a OTA by telefón so zamknutým bootloaderom neprijal. Či zostava funguje so
    stromom cez odkaz, zatiaľ neoverené – ak nie, náhrada: bind mount v `/etc/fstab`.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
