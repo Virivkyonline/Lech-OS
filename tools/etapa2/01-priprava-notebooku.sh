@@ -9,10 +9,12 @@
 # Usage: tools/etapa2/01-priprava-notebooku.sh [--swap GB] [--dns IP,IP]
 #   --swap GB   create an additional swap file of GB gigabytes (recommended with 32 GB RAM: --swap 32)
 #   --dns LIST  DNS servers for Cuttlefish guests (default: Quad9 9.9.9.9,149.112.112.112)
+#   --bez-cuttlefish  skip steps 2-4 (Cuttlefish virtual phone); for the build server, which builds only for Pixel
 
 set -euo pipefail
 
 SWAP_GB=0
+CUTTLEFISH=1
 DNS_SERVERS="9.9.9.9,149.112.112.112"
 CF_DEFAULTS=/etc/default/cuttlefish-host-resources
 SWAPFILE=/swapfile-lech
@@ -25,7 +27,8 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --swap) SWAP_GB=${2:?chýba počet GB}; shift 2 ;;
     --dns)  DNS_SERVERS=${2:?chýba zoznam DNS serverov}; shift 2 ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    --bez-cuttlefish) CUTTLEFISH=0; shift ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
     *) die "Neznámy parameter: $1 (pomoc: --help)" ;;
   esac
 done
@@ -50,6 +53,7 @@ done
 # shellcheck disable=SC2086
 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -q $available
 
+if [ "$CUTTLEFISH" -eq 1 ]; then
 step "2/6 Cuttlefish z oficiálneho apt repozitára (github.com/google/android-cuttlefish)"
 if [ ! -f /etc/apt/trusted.gpg.d/artifact-registry.asc ]; then
   sudo curl -fsSL https://us-apt.pkg.dev/doc/repo-signing-key.gpg -o /etc/apt/trusted.gpg.d/artifact-registry.asc
@@ -82,6 +86,10 @@ done
 printf 'vhost_vsock\nvhost_net\n' | sudo tee /etc/modules-load.d/lech-cuttlefish.conf >/dev/null
 sudo usermod -aG kvm,cvdnetwork,render "$USER"
 info "Používateľ $USER pridaný do skupín kvm, cvdnetwork, render (platí po reštarte)"
+
+else
+  step "2-4/6 Cuttlefish vynechaný (--bez-cuttlefish)"
+fi
 
 if grep -qi microsoft /proc/version 2>/dev/null; then
   # Ubuntu 24.04 on WSL runs systemd-timesyncd by default; it fights the Hyper-V time sync from Windows and the clock
