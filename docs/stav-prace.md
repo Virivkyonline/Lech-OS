@@ -542,6 +542,10 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
    `sudo` cez `!` v Claude Code nefungujú (nevedia prijať heslo) – vlastník ich spúšťa v samostatnom termináli
    (Ctrl+Alt+T). Ďalej: krok 3 (disky). **Oprava:** systém je na `nvme1n1` (nie `nvme0n1`, ako sa zapísalo pri inštalácii); prázdny je `nvme0n1` (Samsung 2 TB) a `sda` (IronWolf 8 TB) – overené `lsblk`.
+   **3. 12. 17:51: krok 3 hotový** (`tools/server/01-disky.sh`, disky podľa výrobného čísla, nie mena `nvmeX`):
+   Samsung S7HPNJ0L202175M → `/mnt/praca` (1,8 TB, ext4, pracovný priestor zostáv), IronWolf WWZD4HC5 →
+   `/mnt/zalohy` (7,3 TB, ext4, zálohy); v `/etc/fstab` podľa UUID s `nofail`, vlastník `stanislav`. Ďalej: krok 4
+   (balíky na zostavu – `01-priprava-notebooku.sh` je pre WSL, treba prejsť a upraviť pre server).
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
