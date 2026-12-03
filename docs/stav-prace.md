@@ -526,6 +526,17 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (zoznam z iného zdroja: Docker + Compose, Portainer, Nginx Proxy Manager, PostgreSQL, Redis, Node.js,
    VS Code Server, SSH, Tailscale, UFW + Fail2ban). Dôsledok: server bude dostupný z internetu → **podpisové
    kľúče LECH OS na ňom nesmú ležať trvalo** (šifrovaný USB, pripojiť len pri podpisovaní) – treba dohodnúť.
+   **3. 12. 17:30: Ubuntu 24.04.5 na serveri beží** (ponuku prechodu na 26.04 vždy odmietnuť), aktualizované,
+   `curl` a `git` nainštalované, **Claude Code 2.1.335 nainštalovaný a prihlásený** (spúšťa sa príkazom `claude`
+   v termináli; vlastník má tento rozhovor otvorený aj vo Firefoxe na serveri a príkazy kopíruje).
+   **Ďalšie kroky na serveri (v tomto poradí):** 1. `gh` + prihlásenie do GitHubu, klon projektu do `~/Lech-OS`
+   (vetva `claude/lech-os-vision-tudkiw`); 2. UFW (zapnúť, prichádzajúce zakázať); 3. disky: `nvme1n1` (druhý
+   Samsung) a 8 TB IronWolf sú prázdne a nepripojené – naformátovať a pripojiť (návrh: `nvme1n1` → pracovný
+   priestor zostáv, IronWolf → zálohy); 4. balíky na zostavu (`tools/etapa2/01-priprava-notebooku.sh` je písaný
+   pre WSL – pred spustením prejsť), strom `~/gos` (`15-grapheneos-strom.sh`), `gos.sh 12-priprav-pixel.sh`,
+   prvá zostava; 5. adb a pravidlá udev pre Pixel 9 (na serveri natívne `adb`, nie `adb.exe -P 5038` –
+   skripty s tým treba zosúladiť); 6. memtest pamätí a až potom EXPO; 7. UPS cez USB (NUT/apcupsd);
+   8. Docker a ostatné pre aplikácie vlastníka. Kľúče `~/lech-keys` zatiaľ ostávajú na notebooku.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
