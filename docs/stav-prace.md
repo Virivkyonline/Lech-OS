@@ -537,6 +537,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    prvá zostava; 5. adb a pravidlá udev pre Pixel 9 (na serveri natívne `adb`, nie `adb.exe -P 5038` –
    skripty s tým treba zosúladiť); 6. memtest pamätí a až potom EXPO; 7. UPS cez USB (NUT/apcupsd);
    8. Docker a ostatné pre aplikácie vlastníka. Kľúče `~/lech-keys` zatiaľ ostávajú na notebooku.
+   **3. 12. 18:41: záloha podpisových kľúčov urobená** – na notebooku `~/lech-keys` zabalené a zašifrované heslom
+   (gpg, AES256) do súboru `lech-keys.tar.gz.gpg` na USB kľúči; otvorenie heslom overené. Heslo má len vlastník
+   (na papieri, mimo USB). Na serveri rozbaliť: `gpg --pinentry-mode loopback -d <cesta k USB>/lech-keys.tar.gz.gpg
+   | tar xzf - -C ~` (v termináli vlastníka, nie cez Claude – heslo sa nesmie dostať do správ). Odporúčaná ešte
+   druhá kópia súboru na inom USB kľúči.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
