@@ -512,6 +512,12 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    položiek cudzích aplikácií v texte (Android Auto „Pripojiť vozidlo“, názvy Google aplikácií a povolení).
    Chýba: slovníky klávesnice pre nové jazyky (je len `main_sk.dict`), názvy v `ikony_prekrytia.py` a priečinkoch
    plochy (Launcher3 0003). **Čaká na zostavu 0.6.21-dev**; potom skúška: Systém → Jazyky → každý jazyk.
+   **3. 12.: zostavovací server poskladaný a naštartoval** (vlastník, krok za krokom podľa fotiek). BIOS F38
+   (AGESA 1.2.0.3g) pozná Ryzen 9 9900X, 64 GB (2× 32 GB Corsair v A2/B2, zatiaľ 4800 MT/s), 2× Samsung 990 PRO
+   (M2A_CPU, M2B_CPU – bez chladičov dosky, majú vlastné), IronWolf 8 TB (SATA), chladič Arctic Freezer 36
+   (CPU_FAN, 34 °C v BIOS-e), ventilátory skrine v reťazi na SYS_FAN, zdroj Seasonic Focus GX-750 (káble 24-pin,
+   1× CPU, 1× SATA). Predný zvuk nezapojený (netreba). Ďalej: profil pamäte EXPO, inštalácia Ubuntu 24.04
+   (SSD1 systém + zdrojové kódy, SSD2 pracovný priestor/OTA, HDD zálohy), prenos projektu a kľúčov cez USB.
    **Súkromie na novom základe NIE JE zmerané** (24 h testy „0 neznámych spojení“ platili len pre 0.5.x). Základ sa
    hlási serverom GrapheneOS (kontrola internetu, čas, PSDS, aktualizácie, App Store – podľa ich dokumentácie);
    záplaty LECH OS na vypnutie spojení (Connectivity, DnsResolver, NetworkStack…) sú v konflikte a neprenesené.
