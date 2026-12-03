@@ -542,6 +542,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (na papieri, mimo USB). Na serveri rozbaliť: `gpg --pinentry-mode loopback -d <cesta k USB>/lech-keys.tar.gz.gpg
    | tar xzf - -C ~` (v termináli vlastníka, nie cez Claude – heslo sa nesmie dostať do správ). Odporúčaná ešte
    druhá kópia súboru na inom USB kľúči.
+   **3. 12. 18:59 OPRAVA: záloha z 18:41 je NEPLATNÁ** – vznikla na inom počítači vlastníka (`DESKTOP-87QGCGN`,
+   používateľ `lech`), kde `~/lech-keys/test` neobsahuje `avb_pkmd.bin` (nie sú to kľúče telefónu). Správne
+   kľúče sú len na notebooku **LECHSPA** (používateľ `stano`): `sha256sum ~/lech-keys/test/avb_pkmd.bin` =
+   `95318521a21958c57a893d751b16ef2ca3cef02d3f6d8eff5cab121bc778f4fb` (zhodné s odtlačkom pri zamknutí 14. 11.).
+   Zálohu treba urobiť znova na LECHSPA a po rozbalení na serveri porovnať tento odtlačok.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
