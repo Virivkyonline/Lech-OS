@@ -550,6 +550,10 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **3. 12. 19:03: platná záloha kľúčov urobená na LECHSPA** – `lech-keys.tar.gz.gpg` (43 983 B, gpg AES256)
    na USB kľúči; overené otvorením heslom: `avb_pkmd.bin` v zálohe má odtlačok `95318521…f4fb`. Heslo má len
    vlastník. Na serveri po rozbalení skontrolovať `sha256sum ~/lech-keys/test/avb_pkmd.bin` = ten istý odtlačok.
+   **4. 12. ráno: memtest pamätí pri 4800 MT/s (EXPO vypnuté) PREŠIEL** – Memtest86+ 7.00, 6 celých prechodov,
+   9 h 07 min, **Errors: 0**, teplota procesora 57 °C (najviac 68 °C). Pamäte sú pri základnej rýchlosti
+   v poriadku. Secure Boot je od 3. 12. večera dočasne vypnutý (memtest nemá podpis). Ďalej: zapnúť EXPO 1
+   (6000 MT/s), druhý memtest; pri chybách nechať EXPO vypnuté. Po testoch Secure Boot znova zapnúť.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
