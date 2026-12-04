@@ -690,9 +690,12 @@ nej), QR vo Fotoaparáte a dlaždica QR (15. 11.), import/export kontaktov .vcf 
 zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesnica so slovenským slovníkom.
 
 **Otvorené – skúška v telefóne (vlastník, bez zostavy):**
-1. Jazyky pl/hu/de/cs (Systém → Jazyky) – strojový preklad, v telefóne nevidený.
-2. GPS vonku (poloha do ~1 min) – v zázname nie je výsledok.
-3. Wi-Fi sa občas odpojí (sieť Tina29) – nie je zapísané, či ešte platí.
+1. ~~Jazyky pl/hu/de/cs~~ – **hotové** (vlastník 4. 12.).
+2. ~~GPS vonku~~ – **hotové** (vlastník 4. 12.).
+3. Wi-Fi sa občas odpojí (sieť Tina29) – **od 4. 12. 13:09 sledovanie** `tools/server/wifi/sleduj.sh` (služba
+   `lech-wifi`, každých 30 s stav cez adb + dôvody odpojenia z logcatu) do `~/lech-work-gos/wifi-sledovanie/`
+   (`stav.log`, `udalosti.log`). Pri serveri Tina29 nie je (uložené siete: Tina29_5G, LECHSPA 0566) – telefón treba
+   pripojiť na miestnu Wi-Fi. Formát výpisu `cmd wifi status` pri pripojení neoverený – skontrolovať prvý záznam.
 
 **Otvorené – práca na zostave:**
 4. Plocha podľa návrhu: presklený dock so svietiacim okrajom, tlačidlo všetkých aplikácií v strede (Launcher3).
