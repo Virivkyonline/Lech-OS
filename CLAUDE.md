@@ -7,12 +7,13 @@ a bezpečnosť. Vízia a plán: `docs/01` až `docs/16`, rozhodnutia `docs/adr/`
 ## Používateľ
 
 - Stanislav (vlastník projektu, firma Lechstav s. r. o.) – **píše a čaká odpovede po slovensky**, nie je programátor.
-- Pracuje na notebooku **LECHSPA** (Windows 11 + Ubuntu 24.04 vo WSL na `D:\WSL\Ubuntu`, i9, 64 GB RAM).
-  Táto relácia je v cloude a k notebooku nemá prístup: všetko spúšťa on podľa presných príkazov a posiela snímky
-  obrazovky (F10 → Ctrl+V).
+- Od 3. 12. 2026 pracuje na **zostavovacom serveri `lech-server`** (Ubuntu 24.04 natívne, Ryzen 9 9900X, 64 GB;
+  Claude Code beží priamo na ňom v `~/Lech-OS`). Príkazy so `sudo` spúšťa vlastník v samostatnom termináli (Ctrl+Alt+T).
+  Tailscale: `lech-server` 100.98.70.24, notebook vlastníka `desktop-87qgcgn` 100.89.61.103. Notebook **LECHSPA**
+  (WSL) už nepoužíva – má ho dcéra.
 - Telefón: **Pixel 9 (tokay)**, LECH OS so **zamknutým bootloaderom** a kľúčom AVB LECH OS → nové zostavy len ako
   aktualizácia OTA (`tools/etapa2/11-pixel.sh aktualizovat`), nie fastboot. Kábel do portu USB-A (ľavý USB-C je
-  poškodený). adb: `/mnt/c/lech/platform-tools/adb.exe -P 5038`.
+  poškodený). Na serveri natívny `adb` (zadný USB port servera).
 
 ## Ako s ním pracovať
 
