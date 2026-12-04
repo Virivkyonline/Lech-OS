@@ -1,0 +1,5 @@
+# Project folders served by Remote Control server mode (claude-rc.service): one per line, relative to $HOME.
+# After a change: tools/server/claude/instaluj.sh && systemctl --user restart claude-rc
+# A new folder must be trusted once interactively: cd <folder> && claude rc  (answer y, y, 1; then Ctrl+C).
+Lech-OS
+Lech-Cad

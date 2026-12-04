@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Started by claude-rc.service: tmux session "rc" with one window per project of ~/.config/lech/rc-projekty.
+set -u
+list="$HOME/.config/lech/rc-projekty"
+first=1
+while read -r proj; do
+  case "$proj" in ''|'#'*) continue ;; esac
+  if [ $first = 1 ]; then
+    tmux new-session -d -s rc -x 200 -y 50 -n "$proj" "$HOME/bin/claude-rc-slucka" "$proj"; first=0
+  else
+    tmux new-window -t rc -n "$proj" "$HOME/bin/claude-rc-slucka" "$proj"
+  fi
+done < "$list"

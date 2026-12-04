@@ -652,6 +652,19 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
    batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
    slot _a, zamknutý (overené cez adb). Prihlásenie `gh` obnovené 13:00 (token v `~/.config/gh/hosts.yml`, nie v trezore – relácia na pozadí k trezoru po reštarte nemá prístup); push ide.
+   **4. 12. ~14:30: Remote Control – nové relácie z aplikácie Claude priamo na serveri.** Režim servera
+   `claude remote-control` (`claude rc`; docs: code.claude.com/docs/en/remote-control): proces v priečinku projektu
+   čaká na pripojenie a aplikácia v ňom spúšťa nové relácie (do 32 naraz). Služba `claude-rc.service` (user,
+   linger, po štarte sama): tmux relácia `rc`, okno na projekt zo `~/.config/lech/rc-projekty` (v repozitári
+   `tools/server/claude/rc-projekty`: Lech-OS, Lech-Cad), v každom slučka `claude-rc-slucka` (`--spawn same-dir`
+   = relácie pracujú priamo v priečinku, nie v kópiách git worktree; po výpadku siete server sám skončí po ~10 min,
+   slučka ho spustí znova). Stála relácia `claude-tmux.service` beží ďalej nezmenená. `Lech-Cad` naklonovaný do
+   `~/Lech-Cad` (súkromný repozitár virivkyonline/Lech-Cad, vetva claude/archicad-like-app-development-vrkpqz),
+   dôvera priečinku a režim same-dir potvrdené raz ručne. **Overené:** oba servery „Connected“ (tmux `rc`).
+   **Neoverené:** štart po reštarte servera, postup v aplikácii (dokumentácia ho presne nepopisuje).
+   V aplikácii: Code → zoznam relácií → nová relácia → prostredie (ikona počítača, zelená bodka) „Lech-OS“ alebo
+   „Lech-Cad“. Ďalší projekt: naklonovať do `~`, doplniť do `rc-projekty`, raz `cd ~/<projekt> && claude rc`
+   (y, y, 1, Ctrl+C), potom `tools/server/claude/instaluj.sh && systemctl --user restart claude-rc`.
    **4. 12.: 0.6.24-dev zverejnená na R2** (`tokay-stable` = `lech.0.6.24-dev 1796388304 tokay stable`, balík
    1652 MB; skúšobný balík 0.6.22 zmazaný). Obrazovka `android.settings.SYSTEM_UPDATE_SETTINGS` →
    `app.seamlessupdate.client.Settings` (overené v telefóne). **Čaká:** telefón na Wi-Fi → Vyhľadať aktualizácie →

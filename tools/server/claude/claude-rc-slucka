@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs in one window of tmux session "rc": Remote Control server mode for one project folder, so the Claude
+# app can start NEW sessions there (Code tab, environment = folder name). Server mode exits after ~10 min
+# without network (docs: code.claude.com/docs/en/remote-control) – the loop starts it again.
+dir="$HOME/$1"
+cd "$dir" || { echo "Chyba priecinok $dir"; sleep infinity; }
+while true; do
+  claude remote-control --spawn same-dir --remote-control-session-name-prefix "$1"
+  echo; echo "Remote Control ($1) skoncil. Novy start o 10 s…"
+  sleep 10
+done
