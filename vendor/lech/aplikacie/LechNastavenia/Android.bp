@@ -13,10 +13,9 @@ android_app {
     name: "LechNastavenia",
     // Apps of the GrapheneOS base the customer of LECH OS does not get (ADR-0012): Auditor (attestation against
     // the GrapheneOS service) and Info (news of the GrapheneOS project).
-    // "Updater": the system updater of the base (app.seamlessupdate.client) asks releases.grapheneos.org for
-    // GrapheneOS releases. LECH OS is signed with its own keys, so such an update could never install; LECH OS
-    // gets its updates from its own packages (tools/etapa2/11-pixel.sh aktualizovat, later its own server).
-    overrides: ["Auditor", "InfoApp", "Updater"],
+    // The system updater of the base (Updater, app.seamlessupdate.client) stays since 0.6.23-dev: patched to ask
+    // the update server of LECH OS (patches-gos/packages/apps/Updater 0001) instead of releases.grapheneos.org.
+    overrides: ["Auditor", "InfoApp"],
     product_specific: true,
     sdk_version: "current",
     srcs: ["src/**/*.java"],

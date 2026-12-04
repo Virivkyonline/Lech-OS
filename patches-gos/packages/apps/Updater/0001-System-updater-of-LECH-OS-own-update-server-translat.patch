@@ -1,0 +1,397 @@
+From 554e18f8ccd5d3713b2cbe7dc17b0f6eda925fe9 Mon Sep 17 00:00:00 2001
+From: LECH OS <dev@lech-os.invalid>
+Date: Fri, 4 Dec 2026 13:24:48 +0100
+Subject: [PATCH] System updater of LECH OS: own update server, translations
+
+The updater of the base asked releases.grapheneos.org; LECH OS removed it
+(0.6.9-dev) and updated only over the cable. It now asks the update server
+of LECH OS (https://aktualizacie.lechstav.sk/, static files on Cloudflare R2):
+<device>-stable with "<incremental> <build date> <device> stable" and
+<device>-ota_update-<incremental>.zip. Packages stay verified on the phone by
+their LECH OS signature, so the transport has no pin-set.
+
+Only the stable channel is published: the channel list and the security
+preview switch are hidden and the boot prompt for security preview releases
+is gone. Updates download over unmetered networks by default (1.6 GB per
+release). Texts in Slovak, Czech, Polish, Hungarian and German (machine
+translation, not reviewed by native speakers).
+---
+ res/values-cs/strings.xml                     | 49 +++++++++++++++++++
+ res/values-de/strings.xml                     | 49 +++++++++++++++++++
+ res/values-hu/strings.xml                     | 49 +++++++++++++++++++
+ res/values-pl/strings.xml                     | 49 +++++++++++++++++++
+ res/values-sk/strings.xml                     | 49 +++++++++++++++++++
+ res/values/config.xml                         |  4 +-
+ res/xml/network_security_config.xml           | 26 ++--------
+ res/xml/settings.xml                          |  2 +
+ .../seamlessupdate/client/BootReceiver.java   |  4 +-
+ 9 files changed, 253 insertions(+), 28 deletions(-)
+ create mode 100644 res/values-cs/strings.xml
+ create mode 100644 res/values-de/strings.xml
+ create mode 100644 res/values-hu/strings.xml
+ create mode 100644 res/values-pl/strings.xml
+ create mode 100644 res/values-sk/strings.xml
+
+diff --git a/res/values-cs/strings.xml b/res/values-cs/strings.xml
+new file mode 100644
+index 0000000..e650b65
+--- /dev/null
++++ b/res/values-cs/strings.xml
+@@ -0,0 +1,49 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: translation of the system updater (machine translation, not reviewed by a native speaker). -->
++<resources>
++    <string name="app_name">Aktualizace systému</string>
++    <string name="notification_channel_progress">Průběh aktualizace</string>
++    <string name="notification_channel_reboot">Výzva k restartu</string>
++    <string name="notification_channel_failure">Hlášení chyb</string>
++    <string name="notification_channel_updated">Systém je aktuální</string>
++    <string name="notification_check_title">Hledá se aktualizace systému</string>
++    <string name="notification_download_title">Stahuje se aktualizace systému</string>
++    <string name="notification_verify_title">Ověřuje se aktualizace systému</string>
++    <string name="notification_install_title">Instaluje se aktualizace systému</string>
++    <string name="notification_validate_title">Kontroluje se aktualizace systému</string>
++    <string name="notification_finalize_title">Dokončuje se aktualizace systému</string>
++    <string name="notification_reboot_title">Aktualizace je nainstalována</string>
++    <string name="notification_reboot_text">Restartujte telefon, aby se spustila nejnovější verze LECH OS.</string>
++    <string name="notification_reboot_action">Restartovat</string>
++    <string name="notification_updated_title">Telefon je aktuální</string>
++    <string name="notification_updated_text">Nejnovější verze (kanál %s) je už nainstalována.</string>
++    <string name="notification_failed_check_title">Aktualizaci se nepodařilo vyhledat</string>
++    <string name="notification_failed_check_text">Při hledání aktualizace došlo k chybě. Systém to brzy zkusí znovu.</string>
++    <string name="notification_failed_download_title">Aktualizaci se nepodařilo stáhnout</string>
++    <string name="notification_failed_download_text">Při stahování aktualizace došlo k chybě. Systém to brzy zkusí znovu, a pokud jde stále o nejnovější verzi, naváže tam, kde skončil.</string>
++    <string name="notification_failed_verify_title">Aktualizace neprošla ověřením</string>
++    <string name="notification_failed_verify_text">Stažená aktualizace neprošla ověřením. Systém to brzy zkusí znovu a stáhne ji znovu.</string>
++    <string name="notification_failed_install_title">Aktualizaci se nepodařilo nainstalovat</string>
++    <string name="notification_failed_install_text">Aktualizace prošla ověřením, ale instalace selhala. Systém to brzy zkusí znovu.</string>
++    <string name="settings_title">Aktualizace systému</string>
++    <string name="settings_header">Nastavení</string>
++    <string name="network_type_title">Povolené sítě</string>
++    <string name="network_type_any">Jakákoli</string>
++    <string name="network_type_not_roaming">Mimo roaming</string>
++    <string name="network_type_unmetered">Jen neomezené (Wi-Fi)</string>
++    <string name="battery_not_low_title">Baterie nad úrovní varování</string>
++    <string name="battery_not_low_summary_on">Stahovat a instalovat aktualizace, jen když je baterie nad úrovní varování</string>
++    <string name="battery_not_low_summary_off">Stahovat a instalovat aktualizace i při slabé baterii</string>
++    <string name="requires_charging_title">Jen při nabíjení</string>
++    <string name="requires_charging_summary_on">Stahovat a instalovat aktualizace, jen když se telefon nabíjí</string>
++    <string name="requires_charging_summary_off">Stahovat a instalovat aktualizace bez ohledu na nabíjení</string>
++    <string name="idle_reboot_title">Automatický restart</string>
++    <string name="idle_reboot_summary_on">Po instalaci aktualizace telefon restartovat sám, když se nepoužívá</string>
++    <string name="idle_reboot_summary_off">Po instalaci aktualizace telefon sám nerestartovat</string>
++    <string name="check_for_updates_title">Vyhledat aktualizace</string>
++    <string name="check_for_updates_summary">Klepnutím vyhledáte aktualizace</string>
++    <string name="notification_settings_title">Nastavení oznámení</string>
++    <string name="notification_settings_summary">Změnit nastavení kanálů oznámení</string>
++    <string name="alert_metered_network">Jste připojeni k síti s omezenými daty. Pokračování může využít mobilní data a znamenat poplatky navíc. Pokračovat?</string>
++    <string name="alert_roaming_network">Jste v roamingu. Pokračování může znamenat poplatky navíc za data. Pokračovat?</string>
++</resources>
+diff --git a/res/values-de/strings.xml b/res/values-de/strings.xml
+new file mode 100644
+index 0000000..4162396
+--- /dev/null
++++ b/res/values-de/strings.xml
+@@ -0,0 +1,49 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: translation of the system updater (machine translation, not reviewed by a native speaker). -->
++<resources>
++    <string name="app_name">Systemaktualisierung</string>
++    <string name="notification_channel_progress">Fortschritt der Aktualisierung</string>
++    <string name="notification_channel_reboot">Aufforderung zum Neustart</string>
++    <string name="notification_channel_failure">Fehlermeldungen</string>
++    <string name="notification_channel_updated">System ist aktuell</string>
++    <string name="notification_check_title">Suche nach Systemaktualisierung</string>
++    <string name="notification_download_title">Systemaktualisierung wird heruntergeladen</string>
++    <string name="notification_verify_title">Systemaktualisierung wird überprüft</string>
++    <string name="notification_install_title">Systemaktualisierung wird installiert</string>
++    <string name="notification_validate_title">Systemaktualisierung wird validiert</string>
++    <string name="notification_finalize_title">Systemaktualisierung wird abgeschlossen</string>
++    <string name="notification_reboot_title">Aktualisierung installiert</string>
++    <string name="notification_reboot_text">Starte das Telefon neu, um die neueste Version von LECH OS zu verwenden.</string>
++    <string name="notification_reboot_action">Neu starten</string>
++    <string name="notification_updated_title">Telefon ist aktuell</string>
++    <string name="notification_updated_text">Die neueste Version (Kanal %s) ist bereits installiert.</string>
++    <string name="notification_failed_check_title">Suche nach Aktualisierungen fehlgeschlagen</string>
++    <string name="notification_failed_check_text">Bei der Suche nach Aktualisierungen ist ein Fehler aufgetreten. Das System versucht es bald erneut.</string>
++    <string name="notification_failed_download_title">Herunterladen fehlgeschlagen</string>
++    <string name="notification_failed_download_text">Beim Herunterladen der Aktualisierung ist ein Fehler aufgetreten. Das System versucht es bald erneut und setzt den Download fort, wenn es noch die neueste Version ist.</string>
++    <string name="notification_failed_verify_title">Überprüfung fehlgeschlagen</string>
++    <string name="notification_failed_verify_text">Die heruntergeladene Aktualisierung hat die Überprüfung nicht bestanden. Das System versucht es bald erneut und lädt sie neu herunter.</string>
++    <string name="notification_failed_install_title">Installation fehlgeschlagen</string>
++    <string name="notification_failed_install_text">Die Aktualisierung wurde überprüft, aber die Installation ist fehlgeschlagen. Das System versucht es bald erneut.</string>
++    <string name="settings_title">Systemaktualisierung</string>
++    <string name="settings_header">Einstellungen</string>
++    <string name="network_type_title">Erlaubte Netzwerke</string>
++    <string name="network_type_any">Beliebig</string>
++    <string name="network_type_not_roaming">Kein Roaming</string>
++    <string name="network_type_unmetered">Nur unbegrenzt (WLAN)</string>
++    <string name="battery_not_low_title">Akku über Warnstufe</string>
++    <string name="battery_not_low_summary_on">Aktualisierungen nur herunterladen und installieren, wenn der Akku über der Warnstufe ist</string>
++    <string name="battery_not_low_summary_off">Aktualisierungen auch bei niedrigem Akkustand herunterladen und installieren</string>
++    <string name="requires_charging_title">Nur beim Laden</string>
++    <string name="requires_charging_summary_on">Aktualisierungen nur herunterladen und installieren, wenn das Telefon geladen wird</string>
++    <string name="requires_charging_summary_off">Aktualisierungen unabhängig vom Ladezustand herunterladen und installieren</string>
++    <string name="idle_reboot_title">Automatischer Neustart</string>
++    <string name="idle_reboot_summary_on">Nach der Installation einer Aktualisierung automatisch neu starten, wenn das Telefon nicht benutzt wird</string>
++    <string name="idle_reboot_summary_off">Nach der Installation einer Aktualisierung nicht automatisch neu starten</string>
++    <string name="check_for_updates_title">Nach Aktualisierungen suchen</string>
++    <string name="check_for_updates_summary">Tippen, um nach Aktualisierungen zu suchen</string>
++    <string name="notification_settings_title">Benachrichtigungseinstellungen</string>
++    <string name="notification_settings_summary">Einstellungen der Benachrichtigungskanäle ändern</string>
++    <string name="alert_metered_network">Du bist mit einem getakteten Netzwerk verbunden. Das kann mobile Daten verbrauchen und zusätzliche Kosten verursachen. Fortfahren?</string>
++    <string name="alert_roaming_network">Du bist im Roaming. Das kann zusätzliche Datenkosten verursachen. Fortfahren?</string>
++</resources>
+diff --git a/res/values-hu/strings.xml b/res/values-hu/strings.xml
+new file mode 100644
+index 0000000..153baf3
+--- /dev/null
++++ b/res/values-hu/strings.xml
+@@ -0,0 +1,49 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: translation of the system updater (machine translation, not reviewed by a native speaker). -->
++<resources>
++    <string name="app_name">Rendszerfrissítés</string>
++    <string name="notification_channel_progress">Frissítés állapota</string>
++    <string name="notification_channel_reboot">Újraindítási kérés</string>
++    <string name="notification_channel_failure">Hibajelentés</string>
++    <string name="notification_channel_updated">A rendszer naprakész</string>
++    <string name="notification_check_title">Rendszerfrissítés keresése</string>
++    <string name="notification_download_title">Rendszerfrissítés letöltése</string>
++    <string name="notification_verify_title">Rendszerfrissítés ellenőrzése</string>
++    <string name="notification_install_title">Rendszerfrissítés telepítése</string>
++    <string name="notification_validate_title">Rendszerfrissítés érvényesítése</string>
++    <string name="notification_finalize_title">Rendszerfrissítés befejezése</string>
++    <string name="notification_reboot_title">A frissítés telepítve</string>
++    <string name="notification_reboot_text">Indítsa újra a telefont a LECH OS legújabb verziójának futtatásához.</string>
++    <string name="notification_reboot_action">Újraindítás</string>
++    <string name="notification_updated_title">A telefon naprakész</string>
++    <string name="notification_updated_text">A legújabb verzió (%s csatorna) már telepítve van.</string>
++    <string name="notification_failed_check_title">Nem sikerült frissítést keresni</string>
++    <string name="notification_failed_check_text">Hiba történt a frissítés keresésekor. A rendszer hamarosan újra megpróbálja.</string>
++    <string name="notification_failed_download_title">Nem sikerült letölteni a frissítést</string>
++    <string name="notification_failed_download_text">Hiba történt a frissítés letöltésekor. A rendszer hamarosan újra megpróbálja, és ha még ez a legújabb verzió, folytatja a letöltést.</string>
++    <string name="notification_failed_verify_title">A frissítés nem ment át az ellenőrzésen</string>
++    <string name="notification_failed_verify_text">A letöltött frissítés nem ment át az ellenőrzésen. A rendszer hamarosan újra megpróbálja, és újra letölti.</string>
++    <string name="notification_failed_install_title">Nem sikerült telepíteni a frissítést</string>
++    <string name="notification_failed_install_text">A frissítés átment az ellenőrzésen, de a telepítés nem sikerült. A rendszer hamarosan újra megpróbálja.</string>
++    <string name="settings_title">Rendszerfrissítés</string>
++    <string name="settings_header">Beállítások</string>
++    <string name="network_type_title">Engedélyezett hálózatok</string>
++    <string name="network_type_any">Bármely</string>
++    <string name="network_type_not_roaming">Roaming nélkül</string>
++    <string name="network_type_unmetered">Csak korlátlan (Wi-Fi)</string>
++    <string name="battery_not_low_title">Akkumulátor a figyelmeztetési szint felett</string>
++    <string name="battery_not_low_summary_on">Frissítések letöltése és telepítése csak akkor, ha az akkumulátor a figyelmeztetési szint felett van</string>
++    <string name="battery_not_low_summary_off">Frissítések letöltése és telepítése alacsony akkumulátorszintnél is</string>
++    <string name="requires_charging_title">Csak töltés közben</string>
++    <string name="requires_charging_summary_on">Frissítések letöltése és telepítése csak akkor, ha a telefon töltődik</string>
++    <string name="requires_charging_summary_off">Frissítések letöltése és telepítése a töltéstől függetlenül</string>
++    <string name="idle_reboot_title">Automatikus újraindítás</string>
++    <string name="idle_reboot_summary_on">A frissítés telepítése után a telefon újraindul, amikor nincs használatban</string>
++    <string name="idle_reboot_summary_off">A frissítés telepítése után a telefon nem indul újra magától</string>
++    <string name="check_for_updates_title">Frissítések keresése</string>
++    <string name="check_for_updates_summary">Koppintson a frissítések kereséséhez</string>
++    <string name="notification_settings_title">Értesítési beállítások</string>
++    <string name="notification_settings_summary">Értesítési csatornák beállításainak módosítása</string>
++    <string name="alert_metered_network">Forgalomkorlátos hálózathoz csatlakozik. A folytatás mobiladatot használhat, és többletköltséggel járhat. Folytatja?</string>
++    <string name="alert_roaming_network">Roamingban van. A folytatás többletköltséggel járhat. Folytatja?</string>
++</resources>
+diff --git a/res/values-pl/strings.xml b/res/values-pl/strings.xml
+new file mode 100644
+index 0000000..6ea0efc
+--- /dev/null
++++ b/res/values-pl/strings.xml
+@@ -0,0 +1,49 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: translation of the system updater (machine translation, not reviewed by a native speaker). -->
++<resources>
++    <string name="app_name">Aktualizacja systemu</string>
++    <string name="notification_channel_progress">Postęp aktualizacji</string>
++    <string name="notification_channel_reboot">Prośba o ponowne uruchomienie</string>
++    <string name="notification_channel_failure">Zgłaszanie błędów</string>
++    <string name="notification_channel_updated">System jest aktualny</string>
++    <string name="notification_check_title">Wyszukiwanie aktualizacji systemu</string>
++    <string name="notification_download_title">Pobieranie aktualizacji systemu</string>
++    <string name="notification_verify_title">Weryfikowanie aktualizacji systemu</string>
++    <string name="notification_install_title">Instalowanie aktualizacji systemu</string>
++    <string name="notification_validate_title">Sprawdzanie aktualizacji systemu</string>
++    <string name="notification_finalize_title">Kończenie aktualizacji systemu</string>
++    <string name="notification_reboot_title">Aktualizacja zainstalowana</string>
++    <string name="notification_reboot_text">Uruchom ponownie telefon, aby włączyć najnowszą wersję LECH OS.</string>
++    <string name="notification_reboot_action">Uruchom ponownie</string>
++    <string name="notification_updated_title">Telefon jest aktualny</string>
++    <string name="notification_updated_text">Najnowsza wersja (kanał %s) jest już zainstalowana.</string>
++    <string name="notification_failed_check_title">Nie udało się wyszukać aktualizacji</string>
++    <string name="notification_failed_check_text">Podczas wyszukiwania aktualizacji wystąpił błąd. System wkrótce spróbuje ponownie.</string>
++    <string name="notification_failed_download_title">Nie udało się pobrać aktualizacji</string>
++    <string name="notification_failed_download_text">Podczas pobierania aktualizacji wystąpił błąd. System wkrótce spróbuje ponownie i, jeśli to wciąż najnowsza wersja, wznowi pobieranie.</string>
++    <string name="notification_failed_verify_title">Aktualizacja nie przeszła weryfikacji</string>
++    <string name="notification_failed_verify_text">Pobrana aktualizacja nie przeszła weryfikacji. System wkrótce spróbuje ponownie i pobierze ją od nowa.</string>
++    <string name="notification_failed_install_title">Nie udało się zainstalować aktualizacji</string>
++    <string name="notification_failed_install_text">Aktualizacja przeszła weryfikację, ale instalacja się nie powiodła. System wkrótce spróbuje ponownie.</string>
++    <string name="settings_title">Aktualizacja systemu</string>
++    <string name="settings_header">Ustawienia</string>
++    <string name="network_type_title">Dozwolone sieci</string>
++    <string name="network_type_any">Dowolna</string>
++    <string name="network_type_not_roaming">Bez roamingu</string>
++    <string name="network_type_unmetered">Tylko bez limitu (Wi-Fi)</string>
++    <string name="battery_not_low_title">Bateria powyżej poziomu ostrzeżenia</string>
++    <string name="battery_not_low_summary_on">Pobieraj i instaluj aktualizacje tylko, gdy bateria jest powyżej poziomu ostrzeżenia</string>
++    <string name="battery_not_low_summary_off">Pobieraj i instaluj aktualizacje także przy słabej baterii</string>
++    <string name="requires_charging_title">Tylko podczas ładowania</string>
++    <string name="requires_charging_summary_on">Pobieraj i instaluj aktualizacje tylko podczas ładowania telefonu</string>
++    <string name="requires_charging_summary_off">Pobieraj i instaluj aktualizacje niezależnie od ładowania</string>
++    <string name="idle_reboot_title">Automatyczne ponowne uruchomienie</string>
++    <string name="idle_reboot_summary_on">Po zainstalowaniu aktualizacji uruchom telefon ponownie, gdy nie jest używany</string>
++    <string name="idle_reboot_summary_off">Po zainstalowaniu aktualizacji nie uruchamiaj telefonu ponownie samoczynnie</string>
++    <string name="check_for_updates_title">Sprawdź aktualizacje</string>
++    <string name="check_for_updates_summary">Kliknij, aby sprawdzić aktualizacje</string>
++    <string name="notification_settings_title">Ustawienia powiadomień</string>
++    <string name="notification_settings_summary">Zmień ustawienia kanałów powiadomień</string>
++    <string name="alert_metered_network">Połączono z siecią z limitem danych. Kontynuowanie może zużyć dane komórkowe i wiązać się z dodatkowymi opłatami. Kontynuować?</string>
++    <string name="alert_roaming_network">Korzystasz z roamingu. Kontynuowanie może wiązać się z dodatkowymi opłatami za dane. Kontynuować?</string>
++</resources>
+diff --git a/res/values-sk/strings.xml b/res/values-sk/strings.xml
+new file mode 100644
+index 0000000..659e261
+--- /dev/null
++++ b/res/values-sk/strings.xml
+@@ -0,0 +1,49 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: translation of the system updater (machine translation, not reviewed by a native speaker). -->
++<resources>
++    <string name="app_name">Aktualizácia systému</string>
++    <string name="notification_channel_progress">Priebeh aktualizácie</string>
++    <string name="notification_channel_reboot">Výzva na reštart</string>
++    <string name="notification_channel_failure">Hlásenie chýb</string>
++    <string name="notification_channel_updated">Systém je aktuálny</string>
++    <string name="notification_check_title">Hľadá sa aktualizácia systému</string>
++    <string name="notification_download_title">Sťahuje sa aktualizácia systému</string>
++    <string name="notification_verify_title">Overuje sa aktualizácia systému</string>
++    <string name="notification_install_title">Inštaluje sa aktualizácia systému</string>
++    <string name="notification_validate_title">Kontroluje sa aktualizácia systému</string>
++    <string name="notification_finalize_title">Dokončuje sa aktualizácia systému</string>
++    <string name="notification_reboot_title">Aktualizácia je nainštalovaná</string>
++    <string name="notification_reboot_text">Reštartujte telefón, aby sa spustila najnovšia verzia LECH OS.</string>
++    <string name="notification_reboot_action">Reštartovať</string>
++    <string name="notification_updated_title">Telefón je aktuálny</string>
++    <string name="notification_updated_text">Najnovšia verzia (kanál %s) je už nainštalovaná.</string>
++    <string name="notification_failed_check_title">Aktualizáciu sa nepodarilo vyhľadať</string>
++    <string name="notification_failed_check_text">Pri hľadaní aktualizácie nastala chyba. Systém to čoskoro skúsi znova.</string>
++    <string name="notification_failed_download_title">Aktualizáciu sa nepodarilo stiahnuť</string>
++    <string name="notification_failed_download_text">Pri sťahovaní aktualizácie nastala chyba. Systém to čoskoro skúsi znova a ak je to stále najnovšia verzia, bude pokračovať tam, kde prestal.</string>
++    <string name="notification_failed_verify_title">Aktualizácia neprešla overením</string>
++    <string name="notification_failed_verify_text">Stiahnutá aktualizácia neprešla overením. Systém to čoskoro skúsi znova a stiahne ju nanovo.</string>
++    <string name="notification_failed_install_title">Aktualizáciu sa nepodarilo nainštalovať</string>
++    <string name="notification_failed_install_text">Aktualizácia prešla overením, ale inštalácia zlyhala. Systém to čoskoro skúsi znova.</string>
++    <string name="settings_title">Aktualizácia systému</string>
++    <string name="settings_header">Nastavenia</string>
++    <string name="network_type_title">Povolené siete</string>
++    <string name="network_type_any">Akákoľvek</string>
++    <string name="network_type_not_roaming">Mimo roamingu</string>
++    <string name="network_type_unmetered">Len neobmedzené (Wi-Fi)</string>
++    <string name="battery_not_low_title">Batéria nad úrovňou varovania</string>
++    <string name="battery_not_low_summary_on">Sťahovať a inštalovať aktualizácie, len keď je batéria nad úrovňou varovania</string>
++    <string name="battery_not_low_summary_off">Sťahovať a inštalovať aktualizácie aj pri slabej batérii</string>
++    <string name="requires_charging_title">Len pri nabíjaní</string>
++    <string name="requires_charging_summary_on">Sťahovať a inštalovať aktualizácie, len keď sa telefón nabíja</string>
++    <string name="requires_charging_summary_off">Sťahovať a inštalovať aktualizácie bez ohľadu na nabíjanie</string>
++    <string name="idle_reboot_title">Automatický reštart</string>
++    <string name="idle_reboot_summary_on">Po nainštalovaní aktualizácie telefón reštartovať sám, keď sa nepoužíva</string>
++    <string name="idle_reboot_summary_off">Po nainštalovaní aktualizácie telefón sám nereštartovať</string>
++    <string name="check_for_updates_title">Vyhľadať aktualizácie</string>
++    <string name="check_for_updates_summary">Ťuknutím vyhľadáte aktualizácie</string>
++    <string name="notification_settings_title">Nastavenia upozornení</string>
++    <string name="notification_settings_summary">Zmeniť nastavenia kanálov upozornení</string>
++    <string name="alert_metered_network">Ste pripojení k sieti s obmedzenými dátami. Pokračovanie môže použiť mobilné dáta a znamenať poplatky navyše. Pokračovať?</string>
++    <string name="alert_roaming_network">Ste v roamingu. Pokračovanie môže znamenať poplatky navyše za dáta. Pokračovať?</string>
++</resources>
+diff --git a/res/values/config.xml b/res/values/config.xml
+index b3804bb..4756882 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="url" translatable="false">https://releases.grapheneos.org/</string>
++    <string name="url" translatable="false">https://aktualizacie.lechstav.sk/</string>
+     <string name="channel_default" translatable="false">stable</string>
+-    <string name="network_type_default" translatable="false">1</string>
++    <string name="network_type_default" translatable="false">2</string>
+     <string name="battery_not_low_default" translatable="false">true</string>
+     <string name="requires_charging_default" translatable="false">false</string>
+     <string name="idle_reboot_default" translatable="false">false</string>
+diff --git a/res/xml/network_security_config.xml b/res/xml/network_security_config.xml
+index a2f5145..4c80f0b 100644
+--- a/res/xml/network_security_config.xml
++++ b/res/xml/network_security_config.xml
+@@ -1,27 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!-- LECH OS: updates come from aktualizacie.lechstav.sk (Cloudflare, certificate authority not fixed), so there is
++     no pin-set; HTTPS with the system certificate authorities. The update packages are verified by their LECH OS
++     signature on the phone (RecoverySystem and update_engine), not by the transport. -->
+ <network-security-config>
+     <base-config cleartextTrafficPermitted="false"/>
+-    <domain-config>
+-        <domain includeSubdomains="true">releases.grapheneos.org</domain>
+-        <!-- expiration is updated monthly to be approximately 4 months ahead -->
+-        <pin-set expiration="2027-03-01">
+-            <!-- ISRG Root X1 -->
+-            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
+-
+-            <!-- ISRG Root X2 -->
+-            <pin digest="SHA-256">diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=</pin>
+-
+-            <!-- ISRG Root YE -->
+-            <pin digest="SHA-256">sCkq5UWXjg+7mKu9lMhhYF5bGLsy7VI/UNW3tccdR7w=</pin>
+-
+-            <!-- ISRG Root YR -->
+-            <pin digest="SHA-256">fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=</pin>
+-
+-            <!-- ECDSA secp256r1 backup key -->
+-            <pin digest="SHA-256">drRsq5LgQXsqyraaN1122zCpsfaOpVr0hN5VG1VvQ3E=</pin>
+-
+-            <!-- ECDSA secp384r1 backup key -->
+-            <pin digest="SHA-256">r5ZtzhR6jqa5GuGWMqABMUjTyeiln5w4CAcEtjsMrgw=</pin>
+-        </pin-set>
+-    </domain-config>
+ </network-security-config>
+diff --git a/res/xml/settings.xml b/res/xml/settings.xml
+index 43517af..7ea9687 100644
+--- a/res/xml/settings.xml
++++ b/res/xml/settings.xml
+@@ -11,6 +11,7 @@
+             app:iconSpaceReserved="false">
+ 
+         <ListPreference app:key="channel"
++                app:isPreferenceVisible="false"
+                 app:title="@string/channel_title"
+                 app:iconSpaceReserved="false"
+                 app:useSimpleSummaryProvider="true"
+@@ -19,6 +20,7 @@
+                 app:defaultValue="@string/channel_default" />
+ 
+         <SwitchPreferenceCompat app:key="use_security_preview_channel"
++                app:isPreferenceVisible="false"
+                 app:persistent="false"
+                 app:title="@string/use_security_preview_channel_title"
+                 app:summaryOn="@string/use_security_preview_channel_summary_on"
+diff --git a/src/app/seamlessupdate/client/BootReceiver.java b/src/app/seamlessupdate/client/BootReceiver.java
+index 3be6d86..ed36db1 100644
+--- a/src/app/seamlessupdate/client/BootReceiver.java
++++ b/src/app/seamlessupdate/client/BootReceiver.java
+@@ -15,9 +15,7 @@ public class BootReceiver extends BroadcastReceiver {
+             preferences.edit().putBoolean(Settings.KEY_WAITING_FOR_REBOOT, false).apply();
+             PeriodicJob.schedule(context);
+ 
+-            if (!preferences.contains(Settings.KEY_USE_SECURITY_PREVIEW_CHANNEL)) {
+-                NotificationHandler.showSetSecurityPreviewNotification(context);
+-            }
++            // LECH OS publishes only the stable channel: no prompt for security preview releases.
+         } else {
+             context.getPackageManager().setApplicationEnabledSetting(context.getPackageName(),
+                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0);
+-- 
+2.43.0
+

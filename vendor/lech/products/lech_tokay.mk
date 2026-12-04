@@ -76,6 +76,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     PdfViewerGOS \
 
+# System updater of the base (app.seamlessupdate.client; in the base only with OFFICIAL_BUILD=true, media_system.mk):
+# asks the update server of LECH OS (https://aktualizacie.lechstav.sk/, patches-gos/packages/apps/Updater 0001,
+# tools/server/aktualizacie). Since 0.6.23-dev.
+PRODUCT_PACKAGES += \
+    Updater \
+
 # App store F-Droid (owner, 12. 11. 2026): downloaded and verified (publisher's certificate) before every build by
 # tools/etapa2/tretie_aplikacie.py into vendor/lech/tretie; absent when no verified copy exists.
 -include vendor/lech/tretie/tretie.mk
