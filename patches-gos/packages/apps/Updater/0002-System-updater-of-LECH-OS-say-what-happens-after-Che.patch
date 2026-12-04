@@ -1,0 +1,129 @@
+From 3e82cf1a4a6a0e3fc27621a061bf6e6de673007f Mon Sep 17 00:00:00 2001
+From: LECH OS <dev@lech-os.invalid>
+Date: Fri, 4 Dec 2026 14:18:51 +0100
+Subject: [PATCH] System updater of LECH OS: say what happens after Check for
+ updates
+
+Tapping Check for updates started the check in the background with progress
+only in low-importance notifications, so on the Pixel 9 (4. 12. 2026) it
+looked like nothing happened. A toast now says the check runs and progress is
+in the notifications, or that an installed update waits for a restart. The
+"already up to date" channel is low instead of minimum importance, so the
+result is visible in the notification shade (new channels only).
+---
+ res/values-cs/strings.xml                              | 2 ++
+ res/values-de/strings.xml                              | 2 ++
+ res/values-hu/strings.xml                              | 2 ++
+ res/values-pl/strings.xml                              | 2 ++
+ res/values-sk/strings.xml                              | 2 ++
+ res/values/strings.xml                                 | 2 ++
+ src/app/seamlessupdate/client/NotificationHandler.java | 2 +-
+ src/app/seamlessupdate/client/Settings.java            | 6 ++++++
+ 8 files changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/res/values-cs/strings.xml b/res/values-cs/strings.xml
+index e650b65..63f3896 100644
+--- a/res/values-cs/strings.xml
++++ b/res/values-cs/strings.xml
+@@ -46,4 +46,6 @@
+     <string name="notification_settings_summary">Změnit nastavení kanálů oznámení</string>
+     <string name="alert_metered_network">Jste připojeni k síti s omezenými daty. Pokračování může využít mobilní data a znamenat poplatky navíc. Pokračovat?</string>
+     <string name="alert_roaming_network">Jste v roamingu. Pokračování může znamenat poplatky navíc za data. Pokračovat?</string>
++    <string name="lech_check_started">Hledá se aktualizace. Průběh uvidíte v oznámeních.</string>
++    <string name="lech_waiting_for_reboot">Aktualizace je nainstalována. Dokončíte ji restartem telefonu.</string>
+ </resources>
+diff --git a/res/values-de/strings.xml b/res/values-de/strings.xml
+index 4162396..045594e 100644
+--- a/res/values-de/strings.xml
++++ b/res/values-de/strings.xml
+@@ -46,4 +46,6 @@
+     <string name="notification_settings_summary">Einstellungen der Benachrichtigungskanäle ändern</string>
+     <string name="alert_metered_network">Du bist mit einem getakteten Netzwerk verbunden. Das kann mobile Daten verbrauchen und zusätzliche Kosten verursachen. Fortfahren?</string>
+     <string name="alert_roaming_network">Du bist im Roaming. Das kann zusätzliche Datenkosten verursachen. Fortfahren?</string>
++    <string name="lech_check_started">Suche nach Aktualisierungen. Der Fortschritt wird in den Benachrichtigungen angezeigt.</string>
++    <string name="lech_waiting_for_reboot">Die Aktualisierung ist installiert. Starte das Telefon neu, um sie abzuschließen.</string>
+ </resources>
+diff --git a/res/values-hu/strings.xml b/res/values-hu/strings.xml
+index 153baf3..db37f72 100644
+--- a/res/values-hu/strings.xml
++++ b/res/values-hu/strings.xml
+@@ -46,4 +46,6 @@
+     <string name="notification_settings_summary">Értesítési csatornák beállításainak módosítása</string>
+     <string name="alert_metered_network">Forgalomkorlátos hálózathoz csatlakozik. A folytatás mobiladatot használhat, és többletköltséggel járhat. Folytatja?</string>
+     <string name="alert_roaming_network">Roamingban van. A folytatás többletköltséggel járhat. Folytatja?</string>
++    <string name="lech_check_started">Frissítés keresése. Az állapotot az értesítésekben látja.</string>
++    <string name="lech_waiting_for_reboot">A frissítés telepítve. A befejezéshez indítsa újra a telefont.</string>
+ </resources>
+diff --git a/res/values-pl/strings.xml b/res/values-pl/strings.xml
+index 6ea0efc..aad16ab 100644
+--- a/res/values-pl/strings.xml
++++ b/res/values-pl/strings.xml
+@@ -46,4 +46,6 @@
+     <string name="notification_settings_summary">Zmień ustawienia kanałów powiadomień</string>
+     <string name="alert_metered_network">Połączono z siecią z limitem danych. Kontynuowanie może zużyć dane komórkowe i wiązać się z dodatkowymi opłatami. Kontynuować?</string>
+     <string name="alert_roaming_network">Korzystasz z roamingu. Kontynuowanie może wiązać się z dodatkowymi opłatami za dane. Kontynuować?</string>
++    <string name="lech_check_started">Wyszukiwanie aktualizacji. Postęp jest widoczny w powiadomieniach.</string>
++    <string name="lech_waiting_for_reboot">Aktualizacja jest zainstalowana. Uruchom ponownie telefon, aby ją dokończyć.</string>
+ </resources>
+diff --git a/res/values-sk/strings.xml b/res/values-sk/strings.xml
+index 659e261..d053743 100644
+--- a/res/values-sk/strings.xml
++++ b/res/values-sk/strings.xml
+@@ -46,4 +46,6 @@
+     <string name="notification_settings_summary">Zmeniť nastavenia kanálov upozornení</string>
+     <string name="alert_metered_network">Ste pripojení k sieti s obmedzenými dátami. Pokračovanie môže použiť mobilné dáta a znamenať poplatky navyše. Pokračovať?</string>
+     <string name="alert_roaming_network">Ste v roamingu. Pokračovanie môže znamenať poplatky navyše za dáta. Pokračovať?</string>
++    <string name="lech_check_started">Hľadá sa aktualizácia. Priebeh uvidíte v upozorneniach.</string>
++    <string name="lech_waiting_for_reboot">Aktualizácia je nainštalovaná. Dokončíte ju reštartom telefónu.</string>
+ </resources>
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index f5a1534..2f1b896 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -63,4 +63,6 @@ The only difference between regular releases and security preview releases are t
+     <string name="save">Save</string>
+     <string name="alert_metered_network">You\'re connected to a metered network. Continuing may use mobile data and result in extra charges. Proceed?</string>
+     <string name="alert_roaming_network">You\'re on a roaming network. Continuing may incur additional data charges. Proceed?</string>
++    <string name="lech_check_started">Checking for updates. Progress is shown in notifications.</string>
++    <string name="lech_waiting_for_reboot">The update is installed. Restart the phone to finish.</string>
+ </resources>
+diff --git a/src/app/seamlessupdate/client/NotificationHandler.java b/src/app/seamlessupdate/client/NotificationHandler.java
+index 8f44d94..47d1d34 100644
+--- a/src/app/seamlessupdate/client/NotificationHandler.java
++++ b/src/app/seamlessupdate/client/NotificationHandler.java
+@@ -72,7 +72,7 @@ public class NotificationHandler {
+         channels.add(failure);
+ 
+         final NotificationChannel updated = new NotificationChannel(NOTIFICATION_CHANNEL_ID_UPDATED,
+-                context.getString(R.string.notification_channel_updated), IMPORTANCE_MIN);
++                context.getString(R.string.notification_channel_updated), IMPORTANCE_LOW);
+         updated.setShowBadge(false);
+         updated.setBlockable(true);
+         channels.add(updated);
+diff --git a/src/app/seamlessupdate/client/Settings.java b/src/app/seamlessupdate/client/Settings.java
+index 700d1cc..a6308ae 100644
+--- a/src/app/seamlessupdate/client/Settings.java
++++ b/src/app/seamlessupdate/client/Settings.java
+@@ -4,6 +4,7 @@ import android.net.Network;
+ import android.content.Context;
+ import android.content.Intent;
+ import android.content.SharedPreferences;
++import android.widget.Toast;
+ import android.net.ConnectivityManager;
+ import android.net.NetworkCapabilities;
+ import android.os.Bundle;
+@@ -151,6 +152,11 @@ public class Settings extends CollapsingToolbarBaseActivity {
+                     intent.putExtra(Service.INTENT_EXTRA_IS_USER_INITIATED, true);
+                     intent.putExtra(Service.INTENT_EXTRA_NETWORK, network);
+                     context.startForegroundService(intent);
++                    // LECH OS: the check runs in the background and shows progress only in notifications;
++                    // say so, otherwise the tap looks like it did nothing (Pixel 9, 4. 12. 2026).
++                    Toast.makeText(context, R.string.lech_check_started, Toast.LENGTH_LONG).show();
++                } else {
++                    Toast.makeText(context, R.string.lech_waiting_for_reboot, Toast.LENGTH_LONG).show();
+                 }
+                 return true;
+             });
+-- 
+2.43.0
+
