@@ -68,7 +68,7 @@
     <string name="ring">Klingeln</string>
     <string name="vibrate">Vibrieren</string>
     <string name="silent">Lautlos</string>
-    <string name="dnd_access">Erlauben Sie den Einstellungen auf dem nächsten Bildschirm, den Modus „Bitte nicht stören“ zu ändern.</string>
+    <string name="dnd_access">Erlaube den Einstellungen auf dem nächsten Bildschirm, den Modus „Bitte nicht stören“ zu ändern.</string>
     <string name="vol_ring">Klingelton und Benachrichtigungen</string>
     <string name="vol_media">Medien (Musik, Videos)</string>
     <string name="vol_alarm">Wecker</string>
@@ -80,7 +80,7 @@
     <string name="ringtone_sub">Klingelton, Benachrichtigungston</string>
     <string name="more_sound">Weitere Toneinstellungen</string>
     <string name="more_sound_sub">Raumklang, Bitte nicht stören, Aufnahme</string>
-    <string name="write_access">Erlauben Sie den Einstellungen auf dem nächsten Bildschirm, Systemeinstellungen zu ändern.</string>
+    <string name="write_access">Erlaube den Einstellungen auf dem nächsten Bildschirm, Systemeinstellungen zu ändern.</string>
     <string name="brightness">Helligkeit</string>
     <string name="auto_brightness">Automatische Helligkeit</string>
     <string name="auto_brightness_sub">Je nach Umgebungslicht</string>
@@ -122,16 +122,16 @@
     <string name="gplay_zone_title">Google-Zone</string>
     <string name="gplay_zone_text">Du kannst das offizielle Google Play als normale Apps ohne besondere Systemrechte installieren. Diese Apps sehen die Daten deiner anderen Apps nicht und erhalten nur die Berechtigungen, die du ihnen erteilst. Du kannst sie jederzeit entfernen.</string>
     <string name="gplay_zone_button">Google-Zone aktivieren</string>
-    <string name="gplay_zone_sees">Wählen Sie auf dem nächsten Bildschirm „Installieren“. Die Anmeldung in einem Google-Konto ist freiwillig; der Play Store benötigt sie zum Herunterladen von Apps. Bei aktivierter Zone sieht Google Ihre Internetadresse, grundlegende Gerätedaten und das, was Apps, die Google verwenden, übermitteln.</string>
+    <string name="gplay_zone_sees">Wähle auf dem nächsten Bildschirm „Installieren“. Die Anmeldung in einem Google-Konto ist freiwillig; der Play Store benötigt sie zum Herunterladen von Apps. Bei aktivierter Zone sieht Google deine Internetadresse, grundlegende Gerätedaten und das, was Apps, die Google verwenden, übermitteln.</string>
     <string name="gplay_state_on">Google-Zone: ein</string>
     <string name="gplay_state_off">Google-Zone: aus</string>
     <string name="gplay_other_title">Andere Quellen</string>
     <string name="gplay_other_text">Es gibt auch Drittanbieter-Apps, mit denen sich Apps aus Google Play ohne Google-Konto herunterladen lassen, zum Beispiel Aurora Store. LECH OS stellt sie weder bereit, noch empfiehlt oder unterstützt es sie. Ihre Verwendung ist Entscheidung und Verantwortung des Nutzers und kann gegen die Bedingungen von Google verstoßen.</string>
     <string name="gplay_auto_title">Android Auto und Einstellungen der Zone</string>
-    <string name="gplay_auto_text">Android Auto wird aus derselben Liste installiert wie Google Play. Es hat keine besonderen Rechte, solange Sie sie nicht erlauben:\n1. Öffnen Sie den Bildschirm „Apps“ und wählen Sie „Google-Zone (isoliertes Google Play)“, dann Android Auto.\n2. Aktivieren Sie „Kabelloses Android Auto erlauben“ (oder per Kabel).\n3. Starten Sie die erste Verbindung vom Telefon aus: Tippen Sie in den Einstellungen der App Android Auto auf „Auto verbinden“.</string>
+    <string name="gplay_auto_text">Android Auto wird aus derselben Liste installiert wie Google Play. Es hat keine besonderen Rechte, solange du sie nicht erlaubst:\n1. Öffne den Bildschirm „Apps“ und wähle „Google-Zone (isoliertes Google Play)“, dann Android Auto.\n2. Aktiviere „Kabelloses Android Auto erlauben“ (oder per Kabel).\n3. Starte die erste Verbindung vom Telefon aus: Tippe in den Einstellungen der App Android Auto auf „Auto verbinden“.</string>
     <string name="gplay_auto_button">Apps öffnen</string>
     <string name="gplay_auto_app_button">Android Auto-Einstellungen</string>
-    <string name="gplay_auto_missing">Android Auto ist nicht installiert. Installieren Sie es zuerst aus der Google-Zone.</string>
+    <string name="gplay_auto_missing">Android Auto ist nicht installiert. Installiere es zuerst aus der Google-Zone.</string>
     <string name="all_settings">Alle Systemeinstellungen</string>
     <string name="all_settings_sub">Für Entwickler: vollständige Liste mit Suche</string>
 </resources>

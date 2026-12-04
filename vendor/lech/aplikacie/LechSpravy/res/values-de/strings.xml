@@ -25,7 +25,7 @@
     <string name="empty_blocked">Keine blockierten Nummern</string>
     <string name="empty_search">Nichts gefunden</string>
     <string name="default_title">Nachrichten ist nicht die Standard-App</string>
-    <string name="default_text">Um SMS senden und empfangen zu können, legen Sie LECH Nachrichten als Standard-App für SMS fest.</string>
+    <string name="default_text">Um SMS senden und empfangen zu können, lege LECH Nachrichten als Standard-App für SMS fest.</string>
     <string name="default_set">Als Standard festlegen</string>
     <string name="permission_needed">Die App benötigt Zugriff auf Nachrichten und Kontakte.</string>
     <string name="permission_grant">Zugriff erlauben</string>
@@ -38,7 +38,7 @@
     <string name="block_number">Nummer blockieren</string>
     <string name="unblock_number">Blockierung aufheben</string>
     <string name="blocked_done">Nummer ist blockiert</string>
-    <string name="block_q">%1$s blockieren? Anrufe und Nachrichten von dieser Nummer erreichen Sie nicht mehr.</string>
+    <string name="block_q">%1$s blockieren? Anrufe und Nachrichten von dieser Nummer erreichen dich nicht mehr.</string>
     <string name="add_blocked">Nummer blockieren</string>
     <string name="delete">Löschen</string>
     <string name="cancel">Abbrechen</string>
@@ -56,7 +56,7 @@
     <string name="reply_hint">Antwort</string>
     <string name="mark_read">Gelesen</string>
     <string name="unknown">Unbekannter Absender</string>
-    <string name="not_default_send">Legen Sie die App zuerst als Standard-App für SMS fest.</string>
+    <string name="not_default_send">Lege die App zuerst als Standard-App für SMS fest.</string>
     <string name="no_recipient">Telefonnummer eingeben.</string>
     <string name="notification_settings">Benachrichtigungen</string>
     <string name="default_app">Standard-App für SMS</string>

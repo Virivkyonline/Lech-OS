@@ -48,5 +48,5 @@
     <string name="hour_diff_ahead">%1$s voraus</string>
     <string name="hour_diff_behind">%1$s zurück</string>
     <string name="same_time">Gleiche Zeit</string>
-    <string name="fullscreen_needed">Erlauben Sie der Uhr, den klingelnden Wecker im Vollbild anzuzeigen.</string>
+    <string name="fullscreen_needed">Erlaube der Uhr, den klingelnden Wecker im Vollbild anzuzeigen.</string>
 </resources>

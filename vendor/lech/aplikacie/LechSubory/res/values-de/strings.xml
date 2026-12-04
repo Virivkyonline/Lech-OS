@@ -46,7 +46,7 @@
     <string name="empty_search">Nichts gefunden</string>
     <string name="empty_category">Keine Dateien</string>
     <string name="access_title">Dateizugriff</string>
-    <string name="access_text">Damit die App alle Dateien verwalten kann, erlauben Sie ihr auf dem nächsten Bildschirm den Zugriff auf alle Dateien.</string>
+    <string name="access_text">Damit die App alle Dateien verwalten kann, erlaube ihr auf dem nächsten Bildschirm den Zugriff auf alle Dateien.</string>
     <string name="access_grant">Zugriff erlauben</string>
     <string name="cannot_open">Keine App zum Öffnen dieser Datei vorhanden.</string>
     <string name="sort_name">Nach Name sortieren</string>

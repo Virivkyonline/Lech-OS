@@ -78,7 +78,7 @@ index 0000000..26e7db3
 +    <string name="call_recording_error_message">Die Anrufaufzeichnung wurde wegen eines Fehlers beendet</string>
 +    <string name="call_recording_file_location">Die Anrufaufzeichnung wurde in <xliff:g id="filename">%1$s</xliff:g> gespeichert</string>
 +    <string name="call_recording_permission_required_title">Mikrofonberechtigung erforderlich</string>
-+    <string name="call_recording_permission_required_message">Die Anrufaufzeichnung benötigt Zugriff auf das Mikrofon. Erlauben Sie ihn in den Einstellungen und versuchen Sie es erneut.</string>
++    <string name="call_recording_permission_required_message">Die Anrufaufzeichnung benötigt Zugriff auf das Mikrofon. Erlaube ihn in den Einstellungen und versuche es erneut.</string>
 +    <string name="call_recording_permission_open_settings">Einstellungen öffnen</string>
 +    <string name="call_recording_unlock_to_record_message">Telefon entsperren, um Anrufe aufzuzeichnen</string>
 +    <string name="onscreenCallRecordText">Anruf aufzeichnen</string>
@@ -87,7 +87,7 @@ index 0000000..26e7db3
 +    <string name="call_recording_warning_settings_title">Hinweis zur Anrufaufzeichnung</string>
 +    <string name="recording_time_text">Aufzeichnung</string>
 +    <string name="recording_warning_title">Anrufaufzeichnung aktivieren?</string>
-+    <string name="recording_warning_text">Hinweis: Für die Einhaltung aller Gesetze, Vorschriften und Regeln, die für die Aufzeichnung von Anrufen sowie die Verwendung oder Weitergabe der Aufzeichnungen gelten, sind Sie in vollem Umfang selbst verantwortlich. Mit der weiteren Nutzung der Anrufaufzeichnung bestätigen Sie, dass Sie diesen Hinweis gelesen haben und dass LECH OS keine Verantwortung für etwaige Folgen der Nutzung der Anrufaufzeichnung trägt.</string>
++    <string name="recording_warning_text">Hinweis: Für die Einhaltung aller Gesetze, Vorschriften und Regeln, die für die Aufzeichnung von Anrufen sowie die Verwendung oder Weitergabe der Aufzeichnungen gelten, bist du in vollem Umfang selbst verantwortlich. Mit der weiteren Nutzung der Anrufaufzeichnung bestätigst du, dass du diesen Hinweis gelesen haben und dass LECH OS keine Verantwortung für etwaige Folgen der Nutzung der Anrufaufzeichnung trägt.</string>
 +</resources>
 diff --git a/java/com/android/incallui/res/values-hu/strings_ext.xml b/java/com/android/incallui/res/values-hu/strings_ext.xml
 new file mode 100644

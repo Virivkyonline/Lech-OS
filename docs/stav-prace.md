@@ -596,6 +596,13 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    `tailscale0`. Fail2ban pri tomto nastavení netreba (heslá vypnuté, zvonku port zatvorený). Záložný zdroj (UPS)
    je ešte v krabici. Vlastník má aj **IONOS** (teraz tam beží „všetko“) – čaká návrh rozdelenia server/IONOS.
    Jazyky pl/hu/de/cs vlastník overiť nevie (nepozná ich) – kontrolu prekladov robí Claude (4. 12.).
+   **4. 12.: kontrola prekladov hotová** (Claude, ~1 220 textov na jazyk, porovnanie so slovenčinou): kvalita dobrá,
+   zástupné znaky a XML v poriadku. Opravené: hlásenie budíka vo všetkých jazykoch (ukazuje deň a čas, nie „o koľko“
+   – aj angličtina), cs: zhoda rodu pri názvoch aplikácií (GmsCompat), „Prohlížeč PDF“, „Obchod s aplikacemi“;
+   pl: „adres IP“, zóna Google, Dialer, GmsCompat; hu: 3 gramatické chyby + výrazy; de: celé na „du“ (ako Android,
+   48 textov), gramatika. Záplaty overené `git apply` na základ. **Do 0.6.22-dev.** Stále platí: pred predajom
+   v krajine nech to prečíta rodený hovoriaci. Neopravené (nepoužívané texty): množné čísla `cycles/minutes/seconds`
+   v LechNastavenia; LechHodiny má napevno „h/min“ (`MainActivity.java:489`).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do

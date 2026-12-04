@@ -28,12 +28,12 @@
     <string name="empty_files_title">Keine PDF-Dateien</string>
     <string name="empty_files_text">Auf + tippen und ein PDF vom Gerät öffnen.</string>
     <string name="empty_recent_title">Keine zuletzt geöffneten PDFs</string>
-    <string name="empty_recent_text">Hier werden die PDF-Dateien angezeigt, die Sie öffnen.</string>
+    <string name="empty_recent_text">Hier werden die PDF-Dateien angezeigt, die du öffnest.</string>
     <string name="empty_favorites_title">Keine Favoriten</string>
     <string name="empty_favorites_text">Auf den Stern neben einer Datei tippen.</string>
     <string name="empty_search">Nichts gefunden</string>
     <string name="access_title">Dateizugriff</string>
-    <string name="access_text">Damit die App alle PDF-Dateien auf dem Gerät findet, erlauben Sie ihr auf dem nächsten Bildschirm den Zugriff auf alle Dateien.</string>
+    <string name="access_text">Damit die App alle PDF-Dateien auf dem Gerät findet, erlaube ihr auf dem nächsten Bildschirm den Zugriff auf alle Dateien.</string>
     <string name="access_grant">Zugriff erlauben</string>
     <string name="tools_open">PDF vom Gerät öffnen</string>
     <string name="tools_open_sub">Dateiauswahl des Systems</string>

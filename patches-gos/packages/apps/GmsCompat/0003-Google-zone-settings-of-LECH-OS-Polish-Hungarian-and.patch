@@ -42,7 +42,7 @@ index 0000000..b31b83e
 +    <string name="google_settings">Google-Einstellungen</string>
 +    <string name="component_system_settings">%s – App-Info</string>
 +    <string name="gms_network_location_opt_in">Google-Standortgenauigkeit</string>
-+    <string name="no_gms_network_location">Der Standortdienst von Google ist deaktiviert. Tippen Sie auf „%1$s“, um mehr zu erfahren.\nWenn Sie ihn deaktiviert lassen, sollten Sie die Option „%2$s“ aktivieren – Apps funktionieren dann besser.</string>
++    <string name="no_gms_network_location">Der Standortdienst von Google ist deaktiviert. Tippe auf „%1$s“, um mehr zu erfahren.\nWenn du ihn deaktiviert lässt, solltest du die Option „%2$s“ aktivieren – Apps funktionieren dann besser.</string>
 +    <string name="revoke_location_permission">Den Play-Diensten die Berechtigung „Standort“ entziehen.</string>
 +
 +    <string name="play_services_settings">Play-Dienste – App-Info</string>
@@ -62,7 +62,7 @@ index 0000000..b31b83e
 +    <string name="always_on_bluetooth_scanning_disabled">Die ständige Bluetooth-Suche ist deaktiviert.</string>
 +
 +    <string name="push_notifications">App-Benachrichtigungen (Push)</string>
-+    <string name="play_services_no_battery_exemption">Wenn das Telefon nicht verwendet wird, werden Benachrichtigungen zugunsten der Akkulaufzeit verzögert.\nUm sie schneller zu erhalten, stellen Sie in der App-Info der Play-Dienste „Akkunutzung“ auf „Uneingeschränkt“.</string>
++    <string name="play_services_no_battery_exemption">Wenn das Telefon nicht verwendet wird, werden Benachrichtigungen zugunsten der Akkulaufzeit verzögert.\nUm sie schneller zu erhalten, stelle in der App-Info der Play-Dienste „Akkunutzung“ auf „Uneingeschränkt“.</string>
 +
 +    <string name="pending_play_store_update_notif_title">Play Store muss %1$s aktualisieren</string>
 +    <string name="pending_play_store_update_notif_text">Wir empfehlen, dies zu erlauben. Zum Fortfahren tippen.</string>
@@ -104,7 +104,7 @@ index 0000000..b31b83e
 +    <string name="notif_GmsCore_missing_nearby_devices_perm_generic">%1$s erfordert, dass die Play-Dienste die Berechtigung „Geräte in der Nähe“ haben</string>
 +
 +    <string name="notif_android_auto_needs_baseline_perms_title">Android Auto muss eingerichtet werden</string>
-+    <string name="notif_android_auto_needs_baseline_perms_text">Öffnen Sie Einstellungen ➔ Apps ➔ Google-Zone ➔ Android Auto</string>
++    <string name="notif_android_auto_needs_baseline_perms_text">Öffne Einstellungen ➔ Apps ➔ Google-Zone ➔ Android Auto</string>
 +    <string name="notif_android_auto_car_connection_lost">Die Verbindung von Android Auto zum Auto wurde unerwartet getrennt</string>
 +
 +    <string name="notif_ch_manage_play_integrity_api">Verwendung der Play-Integritätsprüfung (Play Integrity)</string>
@@ -170,7 +170,7 @@ index 0000000..b31b83e
 +    <string name="gmscore_app_info_summary">Enthält die üblichen Berechtigungseinstellungen</string>
 +    <string name="rcs_activation_category">RCS-Aktivierung</string>
 +    <string name="gmscore_icc_auth_perms_title">SIM-Authentifizierung mit Gerätekennungen erlauben</string>
-+    <string name="gmscore_icc_auth_perms_confirm">Diese Berechtigung erlaubt den Google Play-Diensten:\n\n• Ihre SIM-Karte und Gerätekennungen zur Authentifizierung bei Ihrem Mobilfunkanbieter zu verwenden\n\nManche Anbieter verlangen diese Authentifizierung, um die Telefonnummer zu bestätigen und RCS in Google Messages zu aktivieren.\n</string>
++    <string name="gmscore_icc_auth_perms_confirm">Diese Berechtigung erlaubt den Google Play-Diensten:\n\n• deine SIM-Karte und Gerätekennungen zur Authentifizierung bei deinem Mobilfunkanbieter zu verwenden\n\nManche Anbieter verlangen diese Authentifizierung, um die Telefonnummer zu bestätigen und RCS in Google Messages zu aktivieren.\n</string>
 +
 +    <string name="rcs_potential_issues">Mögliche Probleme bei der RCS-Aktivierung</string>
 +    <string name="rcs_issue_header">Mindestanforderungen für die RCS-Aktivierung:</string>
@@ -188,8 +188,8 @@ index 0000000..b31b83e
 +    <string name="notif_rcs_not_owner_user_title">RCS funktioniert möglicherweise nicht</string>
 +    <string name="notif_rcs_not_owner_user_text">RCS funktioniert derzeit nur beim Hauptnutzer.</string>
 +    <string name="notif_rcs_needs_baseline_perms_text">Einigen Apps fehlen Berechtigungen für RCS, die Aktivierung wird möglicherweise nicht abgeschlossen. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
-+    <string name="notif_rcs_needs_baseline_perms_text_icc">Ihr Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
-+    <string name="notif_rcs_needs_baseline_perms_text_icc_and_other_perms">Ihr Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung, außerdem sind weitere Berechtigungen nötig. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc">Dein Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
++    <string name="notif_rcs_needs_baseline_perms_text_icc_and_other_perms">Dein Mobilfunkanbieter verlangt für die RCS-Einrichtung möglicherweise eine SIM-Authentifizierung, außerdem sind weitere Berechtigungen nötig. Tippen öffnet die Sonderberechtigungen der Play-Dienste.</string>
 +</resources>
 diff --git a/res/values-hu/strings.xml b/res/values-hu/strings.xml
 new file mode 100644
