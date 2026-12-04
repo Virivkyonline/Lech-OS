@@ -652,6 +652,8 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
    batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
    slot _a, zamknutý (overené cez adb). Prihlásenie `gh` obnovené 13:00 (token v `~/.config/gh/hosts.yml`, nie v trezore – relácia na pozadí k trezoru po reštarte nemá prístup); push ide.
+   **4. 12. 13:26: zostava 0.6.23-dev spustená** (`--ulohy 8`, služba `lech-zostava-0623`, na konci sama
+   `11-pixel.sh aktualizovat`): slovníky cs/pl/hu, „Contacts“ pl/hu/de, aktualizátor LECH OS (bod 8 nižšie).
    **4. 12.: Telefón: LECH OS 0.6.22-dev** (OTA zo servera, slot _a, yellow = zamknutý s kľúčom LECH OS, štart
    dokončený; overené cez adb). V nej opravené preklady pl/hu/de/cs. **Ďalšia zostava 0.6.23-dev.**
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
@@ -707,7 +709,15 @@ zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesn
    `ikony_prekrytia.py` sú len komentáre a Launcher3 0003 priečinky nemá – nie je čo prekladať.
 
 **Otvorené – väčšie celky:**
-8. Server aktualizácií (OTA cez internet namiesto kábla), ostrá zostava `user` s ostrými kľúčmi mimo servera.
+8. **Server aktualizácií – rozpracované 4. 12.:** Cloudflare R2 (vlastník súhlasil), úložisko `lech-os-aktualizacie`
+   s doménou `https://aktualizacie.lechstav.sk/` (lechstav.sk je v Cloudflare; lech-web.sk má DNS na Websupporte).
+   Telefón: aktualizátor základu (`Updater`) vrátený od **0.6.23-dev** (`patches-gos/packages/apps/Updater` 0001:
+   adresa servera, len kanál stable, predvolene len Wi-Fi, texty sk/cs/pl/hu/de; v základe len pri
+   `OFFICIAL_BUILD`, preto v `lech_tokay.mk`). Server = statické súbory: `tokay-stable` („<incremental> <dátum>
+   tokay stable“) a `tokay-ota_update-lech.<verzia>.zip`; zverejnenie `tools/server/aktualizacie/zverejni.sh
+   <verzia>`, nastavenie prístupu `nastav.sh` (rclone, kľúč len v `~/.config/rclone`). **Čaká na vlastníka:**
+   v Cloudflare vytvoriť úložisko R2, pripojiť doménu, vytvoriť API token; `sudo apt install rclone`. Skúška:
+   0.6.24-dev zverejniť na R2, telefón s 0.6.23-dev si ju má nájsť sám. Potom: ostrá zostava `user` s ostrými kľúčmi.
 9. Audit súkromia: meranie spojení (F-Droid, eSIM `com.google.android.euicc`), `tools/etapa2/13-meranie-mimo.sh`.
 10. Platenie mobilom (NFC) bez Google Peňaženky – kandidáti Curve Pay, aplikácia banky, Garmin Pay; neskúšané.
 11. Popri tom: bezpečnostné opravy z bulletinov, druhá kópia zálohy kľúčov na inom USB, ochranná známka.
