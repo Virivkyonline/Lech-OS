@@ -646,8 +646,12 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    Termius: host „LECH server“ = `100.98.70.24`, používateľ `stanislav`, kľúč `mobil-termius` (v Termiuse je aj
    iný server vlastníka „Lech GPS server“ – nepliesť). Otvorené z cloudovej relácie: jazyky pl/hu/de sú
    strojový preklad a v telefóne neskúšané (aj čeština); ostrá zostava `user` + ostré kľúče mimo servera;
-   server aktualizácií (OTA z hostingu); druhá kópia zálohy kľúčov na inom USB; UPS cez USB; na počítači
+   server aktualizácií (OTA z hostingu); druhá kópia zálohy kľúčov na inom USB; na počítači
    `DESKTOP-87QGCGN` sú v `~/lech-keys` cudzie kľúče (nezostavovať tam).
+   **4. 12. 12:55: UPS zapojená a sledovaná** – CyberPower CP900EPFCLCD na USB, NUT (`tools/server/ups/instaluj.sh`,
+   heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
+   batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
+   slot _a, zamknutý (overené cez adb). Prihlásenie `gh` na serveri neplatí – push čaká na `gh auth login`.
    **4. 12.: Telefón: LECH OS 0.6.22-dev** (OTA zo servera, slot _a, yellow = zamknutý s kľúčom LECH OS, štart
    dokončený; overené cez adb). V nej opravené preklady pl/hu/de/cs. **Ďalšia zostava 0.6.23-dev.**
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
