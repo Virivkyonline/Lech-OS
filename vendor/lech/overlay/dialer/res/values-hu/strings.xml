@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom bar of the Dialer (java/com/android/dialer/main/impl/bottomnav, no translations in the base). -->
+    <string name="tab_title_contacts">Névjegyek</string>
+</resources>

@@ -130,24 +130,31 @@ if [ "$GOS" -eq 1 ] && [ -d "$AOSP_DIR/packages/apps/SetupWizard2/res" ]; then
     "$AOSP_DIR/packages/apps/SetupWizard2/res/drawable-nodpi/grapheneos_icon.png" || die "Logo pre sprievodcu sa nepodarilo skopírovať."
 fi
 
-# Slovak dictionary of the Android keyboard (LatinIME has none; owner, 13. 11. 2026: word suggestions without any
-# setup). main_sk.dict of the AOSP dictionaries that HeliBoard's README points to; accepted only with the SHA-256
-# recorded on 13. 11. 2026 (magic 9bc13afe of the AOSP binary dictionary). LatinIME looks up raw/main_<language>.
-echo "Slovenský slovník klávesnice:"
-dict_url="https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dictionaries/main_sk.dict"
-dict_sha="a955a81ecf7cc1267484cdecc53e5f9092c080d36a16d7d335434bf59d976627"
-dict_cache="$WORKDIR/slovnik/main_sk.dict"
-dict_dest="$AOSP_DIR/packages/inputmethods/LatinIME/java/res/raw/main_sk.dict"
+# Keyboard dictionaries LatinIME lacks (it ships de, en, es, fr, it, pt_br, ru; owner, 13. 11. 2026: word
+# suggestions without any setup). main_<language>.dict of the AOSP dictionaries that HeliBoard's README points to;
+# each accepted only with the SHA-256 recorded here (sk 13. 11. 2026, cs/pl/hu 4. 12. 2026; all start with magic
+# 9bc13afe of the AOSP binary dictionary). LatinIME looks up raw/main_<language>.
+echo "Slovníky klávesnice:"
 mkdir -p "$WORKDIR/slovnik"
-if ! echo "$dict_sha  $dict_cache" | sha256sum -c --status 2>/dev/null; then
-  curl -fsSL -o "$dict_cache.part" "$dict_url" && mv "$dict_cache.part" "$dict_cache" || rm -f "$dict_cache.part"
-fi
-if echo "$dict_sha  $dict_cache" | sha256sum -c --status 2>/dev/null; then
-  cp "$dict_cache" "$dict_dest" && echo "  v zostave (main_sk.dict, odtlačok overený)"
-else
-  rm -f "$dict_dest"
-  echo "  NIE JE v zostave (súbor sa nepodarilo stiahnuť alebo má iný odtlačok – neoverený súbor sa nepoužije)"
-fi
+while read -r dict_lang dict_sha; do
+  dict_url="https://codeberg.org/Helium314/aosp-dictionaries/raw/branch/main/dictionaries/main_$dict_lang.dict"
+  dict_cache="$WORKDIR/slovnik/main_$dict_lang.dict"
+  dict_dest="$AOSP_DIR/packages/inputmethods/LatinIME/java/res/raw/main_$dict_lang.dict"
+  if ! echo "$dict_sha  $dict_cache" | sha256sum -c --status 2>/dev/null; then
+    curl -fsSL -o "$dict_cache.part" "$dict_url" && mv "$dict_cache.part" "$dict_cache" || rm -f "$dict_cache.part"
+  fi
+  if echo "$dict_sha  $dict_cache" | sha256sum -c --status 2>/dev/null; then
+    cp "$dict_cache" "$dict_dest" && echo "  v zostave (main_$dict_lang.dict, odtlačok overený)"
+  else
+    rm -f "$dict_dest"
+    echo "  main_$dict_lang.dict NIE JE v zostave (nepodarilo sa stiahnuť alebo má iný odtlačok – neoverený súbor sa nepoužije)"
+  fi
+done <<'DICTS'
+sk a955a81ecf7cc1267484cdecc53e5f9092c080d36a16d7d335434bf59d976627
+cs d2317360a5af36b9db484892cbb2975d53cd40c01b9e8a2a1f23251be80cfa86
+pl 5b2d08c14128bcfb9d62db3cd5df8f0af8f7c2e653d9913f72f9f87d64648864
+hu 9937ec9a8929536ba6dea19f92e984b8a4aaea82d385dcbe239f9586bca415d8
+DICTS
 
 # The vendor module records the adevtool revision it was generated with (only a warning in the build, --noVerify).
 # A different revision means the LECH patches of adevtool changed: generate the module again first.

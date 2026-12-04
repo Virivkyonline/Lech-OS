@@ -701,7 +701,10 @@ zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesn
 4. Plocha podľa návrhu: presklený dock so svietiacim okrajom, tlačidlo všetkých aplikácií v strede (Launcher3).
 5. Ikony LECH OS na hlavnej obrazovke systémových nastavení – čaká na fotku/návrh od vlastníka.
 6. Android Auto: Lech-Music sa v aute neukázala (15. 11.).
-7. Čeština: slovník klávesnice, názvy ikon a priečinkov plochy; Telefón (Dialer): nepreložené „Contacts“.
+7. ~~Jazyky – zvyšky~~ – **pripravené pre 0.6.23-dev (4. 12., nezostavené):** slovníky klávesnice cs/pl/hu
+   (`12-zostav-pixel.sh`, rovnaký zdroj ako sk, SHA-256 zapísané; de už má LatinIME), záložka „Contacts“ v Telefóne
+   (Dialer) aj pre pl/hu/de (`vendor/lech/overlay/dialer`, základ preklad nemá; sk/cs už boli). Názvy v
+   `ikony_prekrytia.py` sú len komentáre a Launcher3 0003 priečinky nemá – nie je čo prekladať.
 
 **Otvorené – väčšie celky:**
 8. Server aktualizácií (OTA cez internet namiesto kábla), ostrá zostava `user` s ostrými kľúčmi mimo servera.
