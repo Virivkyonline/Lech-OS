@@ -715,8 +715,12 @@ zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesn
    adresa servera, len kanál stable, predvolene len Wi-Fi, texty sk/cs/pl/hu/de; v základe len pri
    `OFFICIAL_BUILD`, preto v `lech_tokay.mk`). Server = statické súbory: `tokay-stable` („<incremental> <dátum>
    tokay stable“) a `tokay-ota_update-lech.<verzia>.zip`; zverejnenie `tools/server/aktualizacie/zverejni.sh
-   <verzia>`, nastavenie prístupu `nastav.sh` (rclone, kľúč len v `~/.config/rclone`). **Čaká na vlastníka:**
-   v Cloudflare vytvoriť úložisko R2, pripojiť doménu, vytvoriť API token; `sudo apt install rclone`. Skúška:
+   <verzia>`, nastavenie prístupu `nastav.sh` (rclone, kľúč len v `~/.config/rclone`). **4. 12. 13:45 hotové:**
+   úložisko R2 `lech-os-aktualizacie` (jurisdikcia EU, verejný prístup len cez vlastnú doménu), doména
+   `aktualizacie.lechstav.sk` aktívna, API token „lech-server“ (Object Read & Write, len toto úložisko), rclone
+   1.60 na serveri (endpoint musí mať `.eu.`; `--s3-no-head`, inak R2 vráti 501 na HEAD s versionId a rclone
+   nahrá súbor znova). Skúšobne zverejnená 0.6.22-dev: 1,6 GB za 55 s, `tokay-stable` bez cache
+   (`cf-cache-status: DYNAMIC`), čiastočné sťahovanie (HTTP 206) funguje. Skúška:
    0.6.24-dev zverejniť na R2, telefón s 0.6.23-dev si ju má nájsť sám. Potom: ostrá zostava `user` s ostrými kľúčmi.
 9. Audit súkromia: meranie spojení (F-Droid, eSIM `com.google.android.euicc`), `tools/etapa2/13-meranie-mimo.sh`.
 10. Platenie mobilom (NFC) bez Google Peňaženky – kandidáti Curve Pay, aplikácia banky, Garmin Pay; neskúšané.
