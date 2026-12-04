@@ -5,11 +5,11 @@
 # never in the repository.
 set -euo pipefail
 command -v rclone >/dev/null || { echo "Chýba rclone – v Ubuntu: sudo apt install rclone"; exit 1; }
-read -rp "S3 API endpoint (https://<účet>.eu.r2.cloudflarestorage.com): " endpoint
+read -rp "S3 API endpoint pre EU – musí obsahovať .eu. (https://<účet>.eu.r2.cloudflarestorage.com): " endpoint
 read -rp "Access Key ID: " key_id
 read -rsp "Secret Access Key (nezobrazuje sa): " secret; echo
 rclone config create lech-r2 s3 provider=Cloudflare access_key_id="$key_id" secret_access_key="$secret" \
-  endpoint="$endpoint" acl=private no_check_bucket=true >/dev/null
+  endpoint="$endpoint" no_check_bucket=true >/dev/null
 chmod 600 ~/.config/rclone/rclone.conf
 if rclone lsf lech-r2:lech-os-aktualizacie >/dev/null; then
   echo "OK: prístup k úložisku lech-os-aktualizacie funguje."

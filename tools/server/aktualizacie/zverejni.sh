@@ -25,9 +25,9 @@ incremental=$(get post-build-incremental); timestamp=$(get post-timestamp); devi
 nocache=(--header-upload "Cache-Control: no-cache, max-age=0")
 target="$DEVICE-ota_update-$incremental.zip"
 echo "Nahrávam $target ($(du -h "$zip" | cut -f1))…"
-rclone copyto --s3-chunk-size 64M --progress "$zip" "$REMOTE/$target"
+rclone copyto --s3-no-head --s3-chunk-size 64M --progress "$zip" "$REMOTE/$target"
 tmp=$(mktemp); echo "$incremental $timestamp $DEVICE $CHANNEL" > "$tmp"
-rclone copyto "${nocache[@]}" "$tmp" "$REMOTE/$DEVICE-$CHANNEL"; rm -f "$tmp"
+rclone copyto --s3-no-head "${nocache[@]}" "$tmp" "$REMOTE/$DEVICE-$CHANNEL"; rm -f "$tmp"
 
 # Check from outside, as a phone sees it.
 got=$(curl -fsS -H 'Cache-Control: no-cache' "$URL/$DEVICE-$CHANNEL" || true)
