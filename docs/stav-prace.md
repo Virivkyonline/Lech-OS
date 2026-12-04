@@ -575,6 +575,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **4. 12.: Tailscale** (vlastník má účet, prihlásenie cez GitHub): `sudo bash ~/Lech-OS/tools/server/04-tailscale.sh`
    (oficiálny repozitár, kľúč `2596…5868` overený, meno `lech-server`). **Rozhodnutie vlastníka: SSH zvonku zatiaľ
    nie** – bez Tailscale SSH, UFW bez výnimiek (prichádzajúce cez `tailscale0` zakázané).
+   **4. 12.: Tailscale pripojený** – `lech-server` = 100.98.70.24, v sieti zatiaľ jediné zariadenie. Overené `ss -tln`:
+   počúva len 127.0.0.1 (Portainer 9443, CUPS, DNS) a vlastné porty Tailscale – zvonku nič. Ďalej: vypnúť
+   expiráciu kľúča servera (admin konzola Tailscale), pridať notebook a telefón vlastníka do siete.
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
