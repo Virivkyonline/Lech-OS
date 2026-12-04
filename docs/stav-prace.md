@@ -561,8 +561,14 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (BIOS → Boot → Secure Boot → Enabled). Rozhodnutie vlastníka: prihlásenie SSH kľúčom riešiť až vtedy,
    keď bude server dostupný zvonku (teraz nie je).
    **4. 12. 08:22: potvrdené v BIOS-e – pamäte bežia na 6007 MT/s (EXPO 1, DDR5-6000 30-36-36-76, 1,40 V)**,
-   teda druhý memtest prebehol pri plnej rýchlosti. **Secure Boot znova zapnutý** (vlastník). Server je
-   pripravený na ďalšie kroky: kľúče z USB (kontrola odtlačku), príprava Pixelu, prvá zostava.
+   teda druhý memtest prebehol pri plnej rýchlosti. **Secure Boot znova zapnutý** (vlastník; `mokutil
+   --sb-state` = enabled, overené 4. 12.). Kroky 1–6 sú hotové (kľúče, príprava Pixelu a prvá zostava už 3. 12.,
+   pozri nižšie). UPS na USB nie je pripojená (`lsusb`) – krok 7 čaká, kým ju vlastník pripojí. **Ďalej: krok 8 –
+   Docker** (`sudo bash ~/Lech-OS/tools/server/03-docker.sh`: oficiálny repozitár Docker s overeným odtlačkom
+   kľúča `9DC8…CD88`, Compose; zverejnené porty kontajnerov len na 127.0.0.1, lebo Docker obchádza UFW).
+   Používateľ zatiaľ nie je v skupine `docker` (tá = práva root) – príkazy cez `sudo docker`.
+   **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
+   zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
