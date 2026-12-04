@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Runs inside tmux session "claude": Claude Code with Remote Control (name = host name).
+# If Claude exits (crash, /exit), it starts again after 5 s, so the phone app always finds the server.
+# Ctrl+C during the 5 s pause leaves a plain shell instead.
+cd "$HOME/Lech-OS" || exit 1
+while true; do
+  claude --remote-control "$(hostname)"
+  echo; echo "Claude skoncil. Novy start o 5 s (Ctrl+C = zostat v prikazovom riadku)…"
+  sleep 5 || exec bash
+done

@@ -1,0 +1,19 @@
+# systemd USER unit: Claude Code runs permanently in tmux session "claude" with Remote Control on,
+# starts at boot without anybody logging in on the screen (needs: loginctl enable-linger <user>).
+# Install: tools/server/claude/instaluj.sh
+[Unit]
+Description=Claude Code in tmux (session "claude") with Remote Control
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=%h/Lech-OS
+Environment=PATH=%h/.local/bin:%h/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=sk_SK.UTF-8
+# Wait (max ~2 min) until DNS works, so Remote Control can register at start.
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do getent hosts api.anthropic.com >/dev/null && exit 0; sleep 2; done; exit 0'
+ExecStart=/usr/bin/tmux new-session -d -s claude -x 200 -y 50 -c %h/Lech-OS %h/bin/claude-slucka
+ExecStop=/usr/bin/tmux kill-session -t claude
+
+[Install]
+WantedBy=default.target

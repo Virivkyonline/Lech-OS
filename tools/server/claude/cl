@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# cl: attach to the permanent Claude session "claude" (tmux) – on the server screen or over SSH (Termius).
+# If it is not running, start it through the systemd user service first.
+set -euo pipefail
+S=claude
+if [ -n "${TMUX:-}" ]; then echo "Uz si v tmux (relacia $(tmux display-message -p '#S'))."; exit 0; fi
+if ! tmux has-session -t "$S" 2>/dev/null; then
+  systemctl --user start claude-tmux.service
+  sleep 1
+fi
+exec tmux attach -t "$S"

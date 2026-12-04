@@ -613,13 +613,29 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    naraz prekladá veľa javy (zmenené záplaty frameworks/base, Settings…). Znova s `--ulohy 8` (pokračuje).
    **4. 12.: SSH funguje – Termius z telefónu sa pripojil** (`07-ssh.sh` opravený: na 24.04 chýbal `/run/sshd`
    pri `sshd -t`). **Spoločná relácia Claude pre monitor aj telefón – tmux:** `sudo apt install -y tmux`, konfigurácia
-   `~/.tmux.conf` a príkaz `~/bin/cl` (kópie v `tools/server/tmux/`). **Príkaz `cl`** – na monitore aj v Termiuse:
-   ak relácia `claude` beží, pripojí sa k nej, inak spustí Claude Code v `~/Lech-OS`. Odpojiť bez ukončenia:
-   Ctrl+b potom d (alebo zavrieť Termius). Veľkosť okna sa riadi zariadením, ktoré písalo naposledy. Prvý presun
-   tohto rozhovoru: v Claude `/exit`, potom `cl --pokracuj` (pokračuje posledný rozhovor spustený v `~`).
+   `~/.tmux.conf` (`tools/server/tmux/`) a príkaz `cl` (nahradený nižšie – server bez monitora).
    **4. 12. 10:49: zostava 0.6.22-dev hotová** (`--ulohy 8`, dokončenie 13 min po páde na pamäť; opravené
    preklady pl/hu/de/cs). OTA `lech-tokay-ota-0.6.22-dev.zip` (1646 MB), podpis AVB overený skriptom. Čaká na
    aktualizáciu telefónu (`gos.sh 11-pixel.sh aktualizovat`).
+   **4. 12.: rozhodnutie vlastníka – server bez monitora, ovládaný len z telefónu.**
+   - **Claude Code trvalo na pozadí:** používateľská služba systemd `claude-tmux.service` (`tools/server/claude/`)
+     spustí po štarte tmux reláciu `claude` a v nej `claude --remote-control lech-server` (skript `~/bin/claude-slucka`:
+     keď Claude skončí, o 5 s sa spustí znova). Štart bez prihlásenia na obrazovke = `loginctl enable-linger stanislav`.
+     Nastavenie: `sudo bash ~/Lech-OS/tools/server/08-bez-monitora.sh` (tmux, linger, zákaz spánku), potom
+     `~/Lech-OS/tools/server/claude/instaluj.sh` (bez sudo). Pri prvom štarte sa Claude v `~/Lech-OS` spýta na dôveru
+     k priečinku (a možno na zapnutie Remote Control) – raz potvrdiť cez `cl`.
+   - **Remote Control** (dokumentácia code.claude.com/docs/en/remote-control, overené 4. 12.): interaktívna relácia
+     s `--remote-control <meno>`; len prihlásenie cez claude.ai (nie API kľúč), len odchádzajúce HTTPS 443, žiadny port
+     sa neotvára. Relácia je online, kým beží proces; pri výpadku siete sa sama pripojí. Prepis sa ukladá na serveroch
+     Anthropic. V aplikácii Claude: **Code** → relácia **lech-server** (ikona počítača, zelená bodka). Režim
+     „Bypass permissions“ sa z aplikácie zvoliť nedá. Systemd služba v dokumentácii nie je – tmux áno.
+   - **Pripojenie z telefónu:** (a) aplikácia Claude → Code → lech-server; (b) Termius → `lech-server` → `cl`
+     (tá istá relácia v termináli; odpojiť Ctrl+b d). Ak relácia nebeží, `cl` ju spustí cez službu.
+   - **Nezaspáva:** `sleep/suspend/hibernate/hybrid-sleep/suspend-then-hibernate.target` zamaskované (aj prihlasovacia
+     obrazovka GDM by inak po 20 min uspala), logind ignoruje tlačidlá spánku.
+   - **BIOS (Gigabyte B650 GAMING X AX V2, F38) – po výpadku prúdu sa zapne sám:** Settings → Platform Power →
+     **AC BACK = Always On**; ErP = Disabled. Po štarte sa samo spustí: Tailscale, SSH (socket), Docker, Portainer,
+     code-server, Claude. Bez UPS hrozí pri výpadku počas zostavy poškodenie súborov – UPS zapojiť.
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
