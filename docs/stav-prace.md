@@ -591,6 +591,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    na rozhodnutie vlastníka.
    **4. 12.: code-server beží** (`CODE-SERVER-OK`, `code-server@stanislav`). Vlastník chce neskôr návod na
    prístup z notebooku (Tailscale; vtedy rozhodnúť aj o SSH).
+   **4. 12.: rozhodnutie vlastníka – SSH áno, z notebooku a z telefónu (Termius), cez Tailscale.**
+   `tools/server/07-ssh.sh`: len kľúče (bez hesiel, bez root), len používateľ `stanislav`, UFW povolí port 22 len na
+   `tailscale0`. Fail2ban pri tomto nastavení netreba (heslá vypnuté, zvonku port zatvorený). Záložný zdroj (UPS)
+   je ešte v krabici. Vlastník má aj **IONOS** (teraz tam beží „všetko“) – čaká návrh rozdelenia server/IONOS.
+   Jazyky pl/hu/de/cs vlastník overiť nevie (nepozná ich) – kontrolu prekladov robí Claude (4. 12.).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
