@@ -560,6 +560,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    ak by zostavy padali náhodnými chybami, prvé podozrenie je EXPO. **Secure Boot treba znova zapnúť**
    (BIOS → Boot → Secure Boot → Enabled). Rozhodnutie vlastníka: prihlásenie SSH kľúčom riešiť až vtedy,
    keď bude server dostupný zvonku (teraz nie je).
+   **4. 12. 08:22: potvrdené v BIOS-e – pamäte bežia na 6007 MT/s (EXPO 1, DDR5-6000 30-36-36-76, 1,40 V)**,
+   teda druhý memtest prebehol pri plnej rýchlosti. **Secure Boot znova zapnutý** (vlastník). Server je
+   pripravený na ďalšie kroky: kľúče z USB (kontrola odtlačku), príprava Pixelu, prvá zostava.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
