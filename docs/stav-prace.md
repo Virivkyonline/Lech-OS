@@ -572,6 +572,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    správcu treba vytvoriť do 5 min od štartu, inak `sudo docker restart portainer`).
    **4. 12.: Portainer beží** (účet správcu vytvorený; nové verzie pýtajú jednorazový „setup token“ –
    `sudo docker logs portainer 2>&1 | grep -o 'setup_token=[^ ]*'`).
+   **4. 12.: Tailscale** (vlastník má účet, prihlásenie cez GitHub): `sudo bash ~/Lech-OS/tools/server/04-tailscale.sh`
+   (oficiálny repozitár, kľúč `2596…5868` overený, meno `lech-server`). **Rozhodnutie vlastníka: SSH zvonku zatiaľ
+   nie** – bez Tailscale SSH, UFW bez výnimiek (prichádzajúce cez `tailscale0` zakázané).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
