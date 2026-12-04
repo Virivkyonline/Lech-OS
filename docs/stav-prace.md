@@ -652,6 +652,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
    batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
    slot _a, zamknutý (overené cez adb). Prihlásenie `gh` obnovené 13:00 (token v `~/.config/gh/hosts.yml`, nie v trezore – relácia na pozadí k trezoru po reštarte nemá prístup); push ide.
+   **4. 12.: Telefón: LECH OS 0.6.24-dev – PRVÁ AKTUALIZÁCIA CEZ INTERNET** (bod 8): vlastník v Nastaveniach →
+   Aktualizácia systému → Vyhľadať aktualizácie; aplikácia stiahla 1,6 GB z `aktualizacie.lechstav.sk` (13:51–13:52),
+   overila, nainštalovala (14:04, kód 0), po reštarte overené cez adb: `lech.0.6.24-dev`, slot _b → _a, yellow,
+   zamknutý, štart dokončený. Nález: obrazovka aktualizácií nič neukáže, priebeh len v upozorneniach – zlepšiť.
+   **Ďalšia zostava 0.6.25-dev** (zverejniť: `tools/server/aktualizacie/zverejni.sh <verzia>`).
    **4. 12. ~14:30: Remote Control – nové relácie z aplikácie Claude priamo na serveri.** Režim servera
    `claude remote-control` (`claude rc`; docs: code.claude.com/docs/en/remote-control): proces v priečinku projektu
    čaká na pripojenie a aplikácia v ňom spúšťa nové relácie (do 32 naraz). Služba `claude-rc.service` (user,
