@@ -665,6 +665,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    (5 GB, ~1 min), OTA podpísaná skúšobným „ostrým“ kľúčom (`otacert`, tagy release-keys), vbmeta podpísaná jeho
    kľúčom AVB (sha1 sa líši od skúšobného d12f5c50…), obrazy pre fastboot len oddiely LECH OS (bez firmvéru).
    Opravy: java z `prebuilts/jdk/jdk21`, kontrola AVB; `LECH_OSTRE_BEZ_ZOSTAVY=1` = len podpis poslednej zostavy.
+   **4. 12. 14:47: ostré kľúče vytvorené** (vlastník, `vytvor-ostre.sh`): USB „EPOPTAVKA“ (1,9 GB, nový) →
+   `lech-os-ostre-kluce/` (21 súborov, zašifrované), verejné časti `~/lech-keys/ostre-verejne`, odtlačok AVB
+   6ff918c0886f4510…; v RAM nič neostalo. **Chýba záloha na druhý USB.** Prvé ostré vydanie: **0.7.0**.
    Postup prechodu telefónu (vymaže dáta): 1. USB + `vytvor-ostre.sh`, záloha na druhý USB; 2. `17-ostre-vydanie.sh`;
    3. v telefóne Pre vývojárov → Odomknutie OEM zapnuté; 4. `gos.sh 11-pixel.sh odomknut`;
    5. `LECH_PIXEL_FULL_DIR=/mnt/zalohy/lech-ostre/<v> gos.sh 11-pixel.sh nahrat-uplne`;
