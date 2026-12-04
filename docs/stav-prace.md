@@ -580,7 +580,8 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    expiráciu kľúča servera (admin konzola Tailscale), pridať notebook a telefón vlastníka do siete.
    **4. 12.: expirácia kľúča `lech-server` vypnutá; v sieti notebook `desktop-87qgcgn` (100.89.61.103, Windows).**
    **Notebook LECHSPA už vlastník nepoužíva – má ho dcéra.** Sú na ňom pôvodné podpisové kľúče `~/lech-keys` (WSL)
-   a ToDesk so zapnutým prístupom → odporúčané: kľúče a prihlásenie `gh` na LECHSPA zmazať (kópie: server + USB).
+   a ToDesk so zapnutým prístupom → odporúčané: kľúče a prihlásenie `gh` na LECHSPA zmazať (kópie: server + USB). **Vlastník: neskôr** (4. 12.);
+   pred zmazaním druhá kópia `lech-keys.tar.gz.gpg` na iný USB kľúč.
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
