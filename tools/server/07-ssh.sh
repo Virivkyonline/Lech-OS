@@ -35,6 +35,8 @@ X11Forwarding no
 MaxAuthTries 3
 LoginGraceTime 30
 EOF
+# Ubuntu 24.04 starts sshd via ssh.socket, so /run/sshd may not exist yet; sshd -t needs it.
+install -d -m 0755 /run/sshd
 sshd -t
 
 ufw allow in on tailscale0 to any port 22 proto tcp comment 'SSH only via Tailscale'
