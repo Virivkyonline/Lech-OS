@@ -652,6 +652,10 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
    batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
    slot _a, zamknutý (overené cez adb). Prihlásenie `gh` obnovené 13:00 (token v `~/.config/gh/hosts.yml`, nie v trezore – relácia na pozadí k trezoru po reštarte nemá prístup); push ide.
+   **4. 12.: 0.6.24-dev zverejnená na R2** (`tokay-stable` = `lech.0.6.24-dev 1796388304 tokay stable`, balík
+   1652 MB; skúšobný balík 0.6.22 zmazaný). Obrazovka `android.settings.SYSTEM_UPDATE_SETTINGS` →
+   `app.seamlessupdate.client.Settings` (overené v telefóne). **Čaká:** telefón na Wi-Fi → Vyhľadať aktualizácie →
+   má prísť 0.6.24-dev cez internet. Telefón zatiaľ 0.6.23-dev.
    **4. 12. ~13:45: Telefón: LECH OS 0.6.23-dev** (OTA káblom, slot _a → _b, yellow, zostava + OTA 19 min).
    Overené cez adb: `app.seamlessupdate.client` v `/system/priv-app/Updater`, naplánovaná úloha; v APK adresa
    `https://aktualizacie.lechstav.sk/` a slovenské texty; slovníky sk/cs/pl/hu v zostave. **Ďalšia 0.6.24-dev**
