@@ -652,6 +652,19 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    heslo upsmon len lokálne v `/etc/nut`). Overené: stav OL, batéria 99 %, záťaž 23 %, výdrž ~14 min; pri slabej
    batérii (10 % / 5 min) sa server vypne. Neskúšané: skutočný výpadok prúdu. Telefón po reštarte servera: 0.6.22-dev,
    slot _a, zamknutý (overené cez adb). Prihlásenie `gh` obnovené 13:00 (token v `~/.config/gh/hosts.yml`, nie v trezore – relácia na pozadí k trezoru po reštarte nemá prístup); push ide.
+   **4. 12. popoludní: ostrá verzia (bod 8, rozhodnutie vlastníka: telefón prejde na ostrú hneď, kľúče len na
+   šifrovanom USB, heslo zadáva v Termiuse).** Pripravené: `tools/server/kluce/vytvor-ostre.sh <USB>` (kľúče
+   releasekey, platform, shared, media, networkstack, sdk_sandbox, bluetooth, gmscompat_lib, nfc + avb 4096 vytvorené
+   v RAM, každý súkromný zašifrovaný heslom PKCS#8/scrypt ako GrapheneOS, na USB `lech-os-ostre-kluce/`, na serveri
+   len verejné časti `~/lech-keys/ostre-verejne`); `tools/etapa2/17-ostre-vydanie.sh <verzia>` (heslo → kľúče do
+   /dev/shm, kontrola s verejnými, potom služba `lech-ostre-<verzia>`: zostava `user` + `target-files-package`,
+   `sign_target_files_apks` so zoznamom APEX/APK z GrapheneOS `generate-release.sh`, OTA a obrazy do
+   `/mnt/zalohy/lech-ostre/<verzia>/`, kľúče z RAM zmazané aj pri chybe). `zverejni.sh` berie ostrý balík a po
+   vytvorení ostrých kľúčov odmietne balík so skúšobným podpisom. Updater: toast po „Vyhľadať“ (Updater 0002).
+   Postup prechodu telefónu (vymaže dáta): 1. USB + `vytvor-ostre.sh`, záloha na druhý USB; 2. `17-ostre-vydanie.sh`;
+   3. v telefóne Pre vývojárov → Odomknutie OEM zapnuté; 4. `gos.sh 11-pixel.sh odomknut`;
+   5. `LECH_PIXEL_FULL_DIR=/mnt/zalohy/lech-ostre/<v> gos.sh 11-pixel.sh nahrat-uplne`;
+   6. `LECH_KEYS=~/lech-keys/ostre-verejne LECH_PIXEL_FULL_DIR=… gos.sh 11-pixel.sh zamknut`.
    **4. 12.: Telefón: LECH OS 0.6.24-dev – PRVÁ AKTUALIZÁCIA CEZ INTERNET** (bod 8): vlastník v Nastaveniach →
    Aktualizácia systému → Vyhľadať aktualizácie; aplikácia stiahla 1,6 GB z `aktualizacie.lechstav.sk` (13:51–13:52),
    overila, nainštalovala (14:04, kód 0), po reštarte overené cez adb: `lech.0.6.24-dev`, slot _b → _a, yellow,

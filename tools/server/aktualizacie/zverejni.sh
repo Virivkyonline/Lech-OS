@@ -9,8 +9,15 @@ set -euo pipefail
 VERSION=${1:?Použitie: zverejni.sh <verzia>, napr. 0.6.24-dev}
 DEVICE=tokay; CHANNEL=stable; REMOTE=lech-r2:lech-os-aktualizacie
 URL=https://aktualizacie.lechstav.sk
-zip="${LECH_WORK:-$HOME/lech-work-gos}/pixel-ota/lech-tokay-ota-$VERSION.zip"
+# Release package (tools/etapa2/17-ostre-vydanie.sh) when it exists, otherwise the development one.
+zip=/mnt/zalohy/lech-ostre/$VERSION/lech-tokay-ota-$VERSION.zip
+[ -f "$zip" ] || zip="${LECH_WORK:-$HOME/lech-work-gos}/pixel-ota/lech-tokay-ota-$VERSION.zip"
 [ -f "$zip" ] || { echo "Chýba balík $zip"; exit 1; }
+# Once the release keys exist, phones run the release build: only packages signed with the release key go out.
+pub=$HOME/lech-keys/ostre-verejne/releasekey.x509.pem
+if [ -f "$pub" ] && ! cmp -s <(unzip -p "$zip" META-INF/com/android/otacert) "$pub"; then
+  echo "Balík $zip nie je podpísaný ostrým kľúčom – nezverejňujem (telefóny s ostrou verziou by ho odmietli)."; exit 1
+fi
 command -v rclone >/dev/null && rclone listremotes | grep -qx 'lech-r2:' || { echo "Najprv nastav.sh"; exit 1; }
 
 meta=$(unzip -p "$zip" META-INF/com/android/metadata)

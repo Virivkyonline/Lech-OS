@@ -204,7 +204,7 @@ stamp="$WORKDIR/.zostava-pixel-zaciatok"; touch "$stamp"
 [ "${LECH_TEST_BROKEN_UPDATE:-}" = true ] || rm -f "$PRODUCT_OUT/$TEST_RC"
 if [ "$MAKE_OTA" -eq 1 ]; then
   echo "Aj balík aktualizácie OTA (m otapackage), verzia ${LECH_VERSION:-zo súboru version.mk}."
-  LECH_M_TARGETS="droid otapackage" "$SCRIPT_DIR/05-zostav-aosp.sh" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
+  LECH_M_TARGETS="droid otapackage ${LECH_EXTRA_M_TARGETS:-}" "$SCRIPT_DIR/05-zostav-aosp.sh" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 else
   "$SCRIPT_DIR/05-zostav-aosp.sh" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 fi
@@ -251,7 +251,7 @@ with zipfile.ZipFile(out + ".tmp", "w", zipfile.ZIP_STORED, allowZip64=True) as 
 os.replace(out + ".tmp", out)
 ' "$OUT_DIR_IMG/lech-tokay-img.zip" "$PRODUCT_OUT" "${present[@]}" || die "Balenie obrazov zlyhalo."
 {
-  echo "LECH OS $version - Pixel 9 ($PRODUCT-$RELEASE-userdebug, úplná zostava)"
+  echo "LECH OS $version - Pixel 9 ($PRODUCT-$RELEASE-${LECH_VARIANT:-userdebug}, úplná zostava)"
   echo "zostavené: $(date '+%d. %m. %Y %H:%M'), commit $(git -C "$REPO_DIR" rev-parse --short HEAD 2>/dev/null || echo '?')"
   echo "zostava: $(sed -n 's/^ro.system.build.fingerprint=//p' "$PRODUCT_OUT/system/build.prop" 2>/dev/null)"
   echo "vendor: $(sed -n 's/^ro.vendor.build.fingerprint=//p' "$PRODUCT_OUT/vendor/build.prop" 2>/dev/null)"
