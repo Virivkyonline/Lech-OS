@@ -679,37 +679,32 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    z 0.5.9-dev (pri zlyhaní štartu sa telefón vráti do starého slotu), inak čistá inštalácia.
 4. Vypnúť/presmerovať spojenia na servery GrapheneOS, sieťový audit, preskúšanie telefónu, zóna Google + Fio.
 
-## Ďalšie kroky (poradie, 13. 11. 2026)
+## Ďalšie kroky (prehľad 4. 12. 2026)
 
-Čo chýba oproti bežnému Androidu: [docs/17](17-chyba-oproti-androidu.md). Každá zostava: verzia vyššia než v telefóne,
-po aktualizácii hneď zapísať sem. Hotové 12.–13. 11.: Obchod aplikácií (F-Droid, názov, ikona), Mapy v systéme
-(názov, ikona), klávesnica so slovenským slovníkom a prepínačom Prediktívny text.
+Starý zoznam z 13. 11. bol neaktuálny (zóna Google, QR, kontakty .vcf boli medzitým hotové). Čo chýba oproti
+bežnému Androidu: [docs/17](17-chyba-oproti-androidu.md). Každá zostava: verzia vyššia než v telefóne, po
+aktualizácii hneď zapísať sem.
 
-1. **Banky (vlastník, bez zostavy):** z Obchodu aplikácií nainštalovať Aurora Store, z neho aplikáciu svojej banky,
-   zapísať, čo funguje (krok 1 z `docs/13`).
-   **Fio banka (`sk.fio.sb2`), 13. 11., 0.5.9-dev, z Aurora Store:** spustí sa, na obrazovke „Prístup k polohe“ po
-   udelení povolenia nejde ďalej – logcat: „requires the Google Play Store, but it is missing“, služba polohy Google
-   (`com.google.android.gms…location`) `SERVICE_INVALID`. **Bez služieb Google Play nefunguje** → potrebná zóna Google
-   (docs/18, vrstva kompatibility GrapheneOS) – zvyšuje jej prioritu.
-   **Tatra banka, 13. 11., 0.5.9-dev:** aplikácia Tatra banka aj **Čítačka** fungujú bez Googlu, vrátane
-   prihlásenia („ide ako má“; z Aurora Store). Platenie mobilom v aplikácii vlastník nepozná – neoverené.
-2. **Kontakty: import a export .vcf** – vlákno session_013B5DEdokH9dxeZDJMiVh7g nič nepushlo (13. 11.); dokončiť tu,
-   do zostavy 0.5.10-dev spolu s názvom „Klávesnica“.
-3. **GPS vonku** – overiť polohu do ~1 min (PSDS z kópie GrapheneOS, v 0.5.9-dev). **QR vo Fotoaparáte** – overiť.
-4. **Wi-Fi sa občas odpojí** (sieť Tina29): čaká sa na výpis po odpojení
-   (`adb … shell "dumpsys wifi | grep -iE 'disconnect|reason' | tail -25"`).
-5. **Plocha podľa návrhu:** presklený dock so svietiacim okrajom, tlačidlo všetkých aplikácií v strede (Launcher3).
-6. **Server LECH OS (E2-08b):** overenie internetu (prihlásenie do hotelovej Wi-Fi), vlastné PSDS, push (ntfy).
-   **Hardvér:** odpovede výrobcov – [docs/19](19-dopyt-na-vyrobcov-hardveru.md) (čaká sa na Connectech/UNIWA a Blackview).
-7. **Banky:** krok 1 z `docs/13` – vyskúšať bankové aplikácie (cez Aurora Store / F-Droid).
-   **Platenie mobilom (NFC)** bez Google Peňaženky – kandidáti na skúšku (13. 11., zdroje: fóra GrapheneOS a Privacy
-   Guides, neoverené na LECH OS): Curve Pay (EHP, bez Play Integrity; v 2026 hlásené aj výpadky), vlastné NFC platenie
-   v aplikácii banky, Garmin Pay. **Google v LECH OS:** návrh „zóna Google“ (oddelený profil, prehľad oprávnení,
-   obmedzené údaje namiesto skutočných) – zapísané v [docs/18](18-google-play-v-sandboxe.md) a ADR-0003 (upresnenie 13. 11.); neimplementované.
-8. Meranie spojení po pridaní F-Droid (`tools/etapa2/13-meranie-mimo.sh`, s kontrolným testom internetu).
-9. Popri tom: novembrové bezpečnostné opravy na prispôsobenie, neverejná CVE-2026-58868, červené „Your device is
-   corrupt“ pri chybnom slote, eSIM (OpenEUICC), E-mail a Počasie, Telefón (Dialer): nepreložené „Contacts“,
-   ochranná známka LECH OS (triedy 9, 42).
+**Hotové a overené vlastníkom (nie je čo robiť):** zóna Google (14. 11., Fio banka ide; Tatra banka ide aj bez
+nej), QR vo Fotoaparáte a dlaždica QR (15. 11.), import/export kontaktov .vcf (15. 11.), eSIM a skúška „nový
+zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesnica so slovenským slovníkom.
+
+**Otvorené – skúška v telefóne (vlastník, bez zostavy):**
+1. Jazyky pl/hu/de/cs (Systém → Jazyky) – strojový preklad, v telefóne nevidený.
+2. GPS vonku (poloha do ~1 min) – v zázname nie je výsledok.
+3. Wi-Fi sa občas odpojí (sieť Tina29) – nie je zapísané, či ešte platí.
+
+**Otvorené – práca na zostave:**
+4. Plocha podľa návrhu: presklený dock so svietiacim okrajom, tlačidlo všetkých aplikácií v strede (Launcher3).
+5. Ikony LECH OS na hlavnej obrazovke systémových nastavení – čaká na fotku/návrh od vlastníka.
+6. Android Auto: Lech-Music sa v aute neukázala (15. 11.).
+7. Čeština: slovník klávesnice, názvy ikon a priečinkov plochy; Telefón (Dialer): nepreložené „Contacts“.
+
+**Otvorené – väčšie celky:**
+8. Server aktualizácií (OTA cez internet namiesto kábla), ostrá zostava `user` s ostrými kľúčmi mimo servera.
+9. Audit súkromia: meranie spojení (F-Droid, eSIM `com.google.android.euicc`), `tools/etapa2/13-meranie-mimo.sh`.
+10. Platenie mobilom (NFC) bez Google Peňaženky – kandidáti Curve Pay, aplikácia banky, Garmin Pay; neskúšané.
+11. Popri tom: bezpečnostné opravy z bulletinov, druhá kópia zálohy kľúčov na inom USB, ochranná známka.
 
 ## Overenie cieľov obrazoviek (11. 11. 2026)
 
