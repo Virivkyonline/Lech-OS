@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# cl: open the shared Claude session "claude" in tmux (same on the server monitor and over SSH from the phone).
+# If it already runs, attach to it; otherwise start Claude Code in ~/Lech-OS.
+# cl --pokracuj   start it with "claude --continue" in ~ (resume the last conversation started in the home folder).
+set -euo pipefail
+S=claude
+if [ -n "${TMUX:-}" ]; then echo "Uz si v tmux (relacia $(tmux display-message -p '#S'))."; exit 0; fi
+if tmux has-session -t "$S" 2>/dev/null; then exec tmux attach -t "$S"; fi
+if [ "${1:-}" = "--pokracuj" ]; then
+  exec tmux new-session -s "$S" -c "$HOME" "claude --continue; exec bash"
+fi
+exec tmux new-session -s "$S" -c "$HOME/Lech-OS" "claude; exec bash"

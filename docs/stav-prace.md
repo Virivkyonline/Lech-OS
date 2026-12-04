@@ -611,6 +611,12 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **4. 12. 10:28: zostava 0.6.22-dev s `--ulohy 16` padla po 6 min – došla pamäť** (jadro: global OOM, zabitý
    `d8` pre `framework.jar`, Java ~3,5 GB; swap len 8 GB). Prvá zostava 3. 12. so 16 úlohami prešla – teraz sa
    naraz prekladá veľa javy (zmenené záplaty frameworks/base, Settings…). Znova s `--ulohy 8` (pokračuje).
+   **4. 12.: SSH funguje – Termius z telefónu sa pripojil** (`07-ssh.sh` opravený: na 24.04 chýbal `/run/sshd`
+   pri `sshd -t`). **Spoločná relácia Claude pre monitor aj telefón – tmux:** `sudo apt install -y tmux`, konfigurácia
+   `~/.tmux.conf` a príkaz `~/bin/cl` (kópie v `tools/server/tmux/`). **Príkaz `cl`** – na monitore aj v Termiuse:
+   ak relácia `claude` beží, pripojí sa k nej, inak spustí Claude Code v `~/Lech-OS`. Odpojiť bez ukončenia:
+   Ctrl+b potom d (alebo zavrieť Termius). Veľkosť okna sa riadi zariadením, ktoré písalo naposledy. Prvý presun
+   tohto rozhovoru: v Claude `/exit`, potom `cl --pokracuj` (pokračuje posledný rozhovor spustený v `~`).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
