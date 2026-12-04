@@ -639,6 +639,8 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    - **4. 12. 11:48: nastavené a overené** (vlastník cez Termius): `Linger=yes`, spánok zamaskovaný,
      `claude-tmux.service` enabled + active, tmux relácia `claude` beží, v nej Claude Code 2.1.336 s `/rc active`
      (Remote Control zapnutý). Neoverené: štart po reštarte bez prihlásenia, nastavenie AC BACK v BIOS-e.
+   **4. 12.: Telefón: LECH OS 0.6.22-dev** (OTA zo servera, slot _a, yellow = zamknutý s kľúčom LECH OS, štart
+   dokončený; overené cez adb). V nej opravené preklady pl/hu/de/cs. **Ďalšia zostava 0.6.23-dev.**
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
