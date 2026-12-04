@@ -698,9 +698,9 @@ zákazník“ (16. 11., „všetko je ok“), Obchod aplikácií, Mapy, klávesn
    pripojiť na miestnu Wi-Fi. Formát výpisu `cmd wifi status` pri pripojení neoverený – skontrolovať prvý záznam.
 
 **Otvorené – práca na zostave:**
-4. Plocha podľa návrhu: presklený dock so svietiacim okrajom, tlačidlo všetkých aplikácií v strede (Launcher3).
-5. Ikony LECH OS na hlavnej obrazovke systémových nastavení – čaká na fotku/návrh od vlastníka.
-6. Android Auto: Lech-Music sa v aute neukázala (15. 11.).
+4. ~~Plocha podľa návrhu~~ – **netreba** (vlastník 4. 12.: plocha je pekná, nič nemeniť).
+5. ~~Ikony LECH OS v nastaveniach~~ – **hotové** (vlastník 4. 12.).
+6. ~~Android Auto~~ – **ide** (vlastník 4. 12.).
 7. ~~Jazyky – zvyšky~~ – **pripravené pre 0.6.23-dev (4. 12., nezostavené):** slovníky klávesnice cs/pl/hu
    (`12-zostav-pixel.sh`, rovnaký zdroj ako sk, SHA-256 zapísané; de už má LatinIME), záložka „Contacts“ v Telefóne
    (Dialer) aj pre pl/hu/de (`vendor/lech/overlay/dialer`, základ preklad nemá; sk/cs už boli). Názvy v
