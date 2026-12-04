@@ -603,6 +603,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    48 textov), gramatika. Záplaty overené `git apply` na základ. **Do 0.6.22-dev.** Stále platí: pred predajom
    v krajine nech to prečíta rodený hovoriaci. Neopravené (nepoužívané texty): množné čísla `cycles/minutes/seconds`
    v LechNastavenia; LechHodiny má napevno „h/min“ (`MainActivity.java:489`).
+   **4. 12.: SSH – kľúč telefónu pridaný** do `~/.ssh/authorized_keys` (`mobil-termius`, ECDSA,
+   SHA256:B2Eihp5j/Vc2jw0P9BQ49P3/+jcp7n2lgFfQcAHlhCg). Nastavenie (`sudo bash ~/Lech-OS/tools/server/07-ssh.sh`):
+   len kľúč, heslo a root zakázané, UFW povolí 22/tcp len na `tailscale0`. **Termius: Hostname `100.98.70.24`
+   (alebo `lech-server`), Port `22`, Username `stanislav`, Key `mobil-termius`** – telefón musí mať zapnutý Tailscale.
+   Kľúč notebooku zatiaľ nepridaný.
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
