@@ -582,6 +582,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **Notebook LECHSPA už vlastník nepoužíva – má ho dcéra.** Sú na ňom pôvodné podpisové kľúče `~/lech-keys` (WSL)
    a ToDesk so zapnutým prístupom → odporúčané: kľúče a prihlásenie `gh` na LECHSPA zmazať (kópie: server + USB). **Vlastník: neskôr** (4. 12.);
    pred zmazaním druhá kópia `lech-keys.tar.gz.gpg` na iný USB kľúč.
+   Automatické bezpečnostné aktualizácie Ubuntu sú zapnuté (`unattended-upgrades` aktívne; balíky z repozitárov
+   Docker, Tailscale a NodeSource tým nie sú pokryté – aktualizovať `sudo apt upgrade`). Ďalej: **Node.js 26 LTS**
+   (`sudo bash ~/Lech-OS/tools/server/05-nodejs.sh`, NodeSource, kľúč `6F71…E0B4` overený).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
