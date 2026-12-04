@@ -19,7 +19,7 @@
     <string name="delete">Löschen</string>
     <string name="cancel">Abbrechen</string>
     <string name="no_alarms">Keine Wecker. Mit der Taste + hinzufügen.</string>
-    <string name="alarm_in">Wecker klingelt in %1$s</string>
+    <string name="alarm_in">Wecker gestellt für %1$s</string>
     <string name="hours_minutes">%1$d h %2$d min</string>
     <string name="minutes">%1$d min</string>
     <string name="dismiss">Ausschalten</string>
@@ -44,7 +44,7 @@
     <string name="channel_timer">Timer</string>
     <string name="channel_running">Laufender Timer und Stoppuhr</string>
     <string name="timer_running">Timer: %1$s</string>
-    <string name="exact_needed">Erlauben Sie der Uhr auf dem nächsten Bildschirm Wecker und Erinnerungen.</string>
+    <string name="exact_needed">Erlaube der Uhr auf dem nächsten Bildschirm „Wecker und Erinnerungen“.</string>
     <string name="hour_diff_ahead">%1$s voraus</string>
     <string name="hour_diff_behind">%1$s zurück</string>
     <string name="same_time">Gleiche Zeit</string>

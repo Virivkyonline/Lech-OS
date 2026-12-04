@@ -331,7 +331,7 @@ index 0000000..9dc5659
 +    <string name="app_clipboard_read_title">Přístup ke schránce</string>
 +    <string name="app_clipboard_read_summary">Jak aplikace přistupují ke schránce a zda se o přístupu zobrazují zprávy</string>
 +    <string name="app_clipboard_read_intro">Zvolte, kdy mohou aplikace číst obsah schránky a zda se má zobrazit zpráva, když přístup proběhne nebo je zablokován.</string>
-+    <string name="app_clipboard_read_messages_category_title">Zprávy</string>
++    <string name="app_clipboard_read_messages_category_title">Upozornění</string>
 +    <string name="app_clipboard_read_app_access_category_title">Přístup aplikací</string>
 +    <string name="app_default_clipboard_read_title">Výchozí přístup aplikací třetích stran</string>
 +    <string name="app_default_clipboard_read_description">Zvolte výchozí přístup aplikací třetích stran ke schránce. Platí pro všechny uživatele zařízení.</string>

@@ -118,7 +118,7 @@
     <string name="emergency_sub">Pomoc v tísni, zdravotní údaje, výstrahy</string>
     <string name="gplay_title">Aplikace z Google Play</string>
     <string name="gplay_sub">Bankovní a další aplikace, zóna Google</string>
-    <string name="gplay_intro">LECH OS neobsahuje služby Google a nic do Googlu neposílá. Některé aplikace (například bankovní) nejsou v Obchodě aplikací nebo ke své činnosti potřebují služby Google.</string>
+    <string name="gplay_intro">LECH OS neobsahuje služby Google a nic do Googlu neposílá. Některé aplikace (například bankovní) nejsou v Obchodě s aplikacemi nebo ke své činnosti potřebují služby Google.</string>
     <string name="gplay_zone_title">Zóna Google</string>
     <string name="gplay_zone_text">Můžete si nainstalovat oficiální Google Play jako obyčejné aplikace bez zvláštních práv v systému. Nevidí data vašich ostatních aplikací a dostanou jen ta oprávnění, která jim dáte. Kdykoli je můžete odstranit.</string>
     <string name="gplay_zone_button">Zapnout zónu Google</string>

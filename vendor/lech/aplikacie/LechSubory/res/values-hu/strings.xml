@@ -32,7 +32,7 @@
     <string name="share">Megosztás</string>
     <string name="details">Részletek</string>
     <string name="select_all">Összes kijelölése</string>
-    <string name="cancel_selection">Kijelölés törlése</string>
+    <string name="cancel_selection">Kijelölés megszüntetése</string>
     <string name="selected" formatted="false">Kijelölve: %d</string>
     <string name="select_first">Fájlt hosszan nyomva jelölhet ki.</string>
     <string name="delete_q">Törli a kijelölt elemeket? Ez nem vonható vissza.</string>

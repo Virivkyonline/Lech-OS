@@ -54,7 +54,7 @@
     <string name="notification_channel">Wiadomości</string>
     <string name="reply">Odpowiedz</string>
     <string name="reply_hint">Odpowiedź</string>
-    <string name="mark_read">Przeczytane</string>
+    <string name="mark_read">Oznacz jako przeczytane</string>
     <string name="unknown">Nieznany nadawca</string>
     <string name="not_default_send">Najpierw ustaw aplikację jako domyślną do SMS-ów.</string>
     <string name="no_recipient">Wpisz numer telefonu.</string>

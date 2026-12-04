@@ -84,7 +84,7 @@
     <string name="brightness">Helligkeit</string>
     <string name="auto_brightness">Automatische Helligkeit</string>
     <string name="auto_brightness_sub">Je nach Umgebungslicht</string>
-    <string name="dark_mode">Dunkler Modus</string>
+    <string name="dark_mode">Dunkles Design</string>
     <string name="screen_timeout">Display ausschalten nach</string>
     <string name="seconds">%1$d Sekunden</string>
     <string name="minutes">%1$d Minuten</string>
@@ -108,7 +108,7 @@
     <string name="usage_sub">Welche Apps den Akku belasten</string>
     <string name="more_battery">Weitere Akkueinstellungen</string>
     <string name="more_battery_sub">Adaptiver Akku, Ladeoptimierung</string>
-    <string name="battery_full">Aufgeladen</string>
+    <string name="battery_full">Vollständig geladen</string>
     <string name="location">Standort</string>
     <string name="passwords">Passwörter und Passkeys</string>
     <string name="passwords_sub">Vorschläge für Anmeldung und automatisches Ausfüllen</string>
@@ -120,7 +120,7 @@
     <string name="gplay_sub">Banking- und andere Apps, Google-Zone</string>
     <string name="gplay_intro">LECH OS enthält keine Google-Dienste und sendet nichts an Google. Manche Apps (zum Beispiel Banking-Apps) sind nicht im App-Shop verfügbar oder benötigen Google-Dienste.</string>
     <string name="gplay_zone_title">Google-Zone</string>
-    <string name="gplay_zone_text">Sie können das offizielle Google Play als gewöhnliche Apps ohne besondere Systemrechte installieren. Sie sehen die Daten Ihrer anderen Apps nicht und erhalten nur die Berechtigungen, die Sie ihnen erteilen. Sie können sie jederzeit entfernen.</string>
+    <string name="gplay_zone_text">Du kannst das offizielle Google Play als normale Apps ohne besondere Systemrechte installieren. Diese Apps sehen die Daten deiner anderen Apps nicht und erhalten nur die Berechtigungen, die du ihnen erteilst. Du kannst sie jederzeit entfernen.</string>
     <string name="gplay_zone_button">Google-Zone aktivieren</string>
     <string name="gplay_zone_sees">Wählen Sie auf dem nächsten Bildschirm „Installieren“. Die Anmeldung in einem Google-Konto ist freiwillig; der Play Store benötigt sie zum Herunterladen von Apps. Bei aktivierter Zone sieht Google Ihre Internetadresse, grundlegende Gerätedaten und das, was Apps, die Google verwenden, übermitteln.</string>
     <string name="gplay_state_on">Google-Zone: ein</string>

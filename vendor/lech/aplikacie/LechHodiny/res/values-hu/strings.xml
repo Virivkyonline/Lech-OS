@@ -19,7 +19,7 @@
     <string name="delete">Törlés</string>
     <string name="cancel">Mégse</string>
     <string name="no_alarms">Nincsenek ébresztők. A + gombbal adhat hozzá.</string>
-    <string name="alarm_in">Az ébresztő %1$s múlva szól</string>
+    <string name="alarm_in">Az ébresztő ekkor szól: %1$s</string>
     <string name="hours_minutes">%1$d ó %2$d p</string>
     <string name="minutes">%1$d p</string>
     <string name="dismiss">Kikapcsolás</string>

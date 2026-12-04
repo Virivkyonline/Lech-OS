@@ -72,8 +72,8 @@
     <string name="discard">Odrzuć</string>
     <string name="contact_missing">Kontakt już nie istnieje.</string>
     <string name="type_mobile">Komórka</string>
-    <string name="type_home">Dom</string>
-    <string name="type_work">Praca</string>
+    <string name="type_home">Domowy</string>
+    <string name="type_work">Służbowy</string>
     <string name="type_other">Inny</string>
     <string name="no_name">(bez nazwy)</string>
     <string name="add_to_contacts">Dodaj do kontaktów</string>

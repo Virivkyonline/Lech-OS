@@ -6,7 +6,7 @@
     <string name="chip_all">Összes üzenet</string>
     <string name="chip_sms">SMS</string>
     <string name="chip_mms">MMS</string>
-    <string name="chip_blocked">Letiltottak</string>
+    <string name="chip_blocked">Letiltott</string>
     <string name="nav_messages">Üzenetek</string>
     <string name="nav_contacts">Névjegyek</string>
     <string name="nav_settings">Beállítások</string>
@@ -54,7 +54,7 @@
     <string name="notification_channel">Üzenetek</string>
     <string name="reply">Válasz</string>
     <string name="reply_hint">Válasz</string>
-    <string name="mark_read">Olvasott</string>
+    <string name="mark_read">Olvasottnak jelölés</string>
     <string name="unknown">Ismeretlen feladó</string>
     <string name="not_default_send">Először állítsa be az alkalmazást alapértelmezett SMS-alkalmazásként.</string>
     <string name="no_recipient">Adja meg a telefonszámot.</string>

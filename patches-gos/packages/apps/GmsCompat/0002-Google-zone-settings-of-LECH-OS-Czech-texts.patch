@@ -77,10 +77,10 @@ index 0000000..7b2efcc
 +
 +    <string name="notif_gmscore_missing_nearby_devices_perm_generic">Služby Play potřebují oprávnění „Zařízení v okolí“</string>
 +
-+    <string name="notif_missing_nofications_perm">%1$s chtěla zobrazit oznámení</string>
++    <string name="notif_missing_nofications_perm">Aplikace %1$s chtěla zobrazit oznámení</string>
 +
 +    <string name="notif_ch_app_crash">Selhání aplikace</string>
-+    <string name="notif_gms_crash_title">%1$s selhala</string>
++    <string name="notif_gms_crash_title">Aplikace %1$s selhala</string>
 +    <string name="notif_gms_crash_text">Klepnutím zobrazíte podrobnosti</string>
 +    <string name="notif_gms_crash_report">Nahlásit vývojářům</string>
 +
@@ -102,7 +102,7 @@ index 0000000..7b2efcc
 +
 +    <string name="notif_ch_manage_play_integrity_api">Používání kontroly pravosti Play (Play Integrity)</string>
 +    <string name="notif_app_used_play_integrity_api_title">Používání kontroly pravosti Play</string>
-+    <string name="notif_app_used_play_integrity_api">%1$s použila kontrolu pravosti Play (Play Integrity)</string>
++    <string name="notif_app_used_play_integrity_api">Aplikace %1$s použila kontrolu pravosti Play (Play Integrity)</string>
 +    <string name="notif_app_play_integrity_api_blocked">Aplikaci %1$s bylo zablokováno použití kontroly pravosti Play</string>
 +    <string name="notif_app_used_play_integrity_api_action_more_info">Další informace</string>
 +

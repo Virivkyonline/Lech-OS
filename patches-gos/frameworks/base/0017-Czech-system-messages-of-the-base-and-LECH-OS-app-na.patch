@@ -32,7 +32,7 @@ index daf1cb9..8c4243f 100644
 -        {"app.grapheneos.apps", "Zóna Google", "Google zone"},
 +        {"com.android.settings", "Nastavenia systému", "System settings", "Nastavení systému"},
 +        {"com.android.documentsui", "Výber súborov", "File picker", "Výběr souborů"},
-+        {"app.grapheneos.pdfviewer", "Zobrazovač PDF", "PDF renderer", "Zobrazovač PDF"},
++        {"app.grapheneos.pdfviewer", "Zobrazovač PDF", "PDF renderer", "Prohlížeč PDF"},
 +        {"com.android.launcher3", "Plocha", "Home screen", "Plocha"},
 +        {"org.fdroid.fdroid", "Obchod aplikácií", "App store", "Obchod s aplikacemi"},
 +        {"app.organicmaps", "Mapy", "Maps", "Mapy"},

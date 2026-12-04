@@ -62,7 +62,7 @@ index 0000000..e6422e3
 +  <string name="auto_call_recording_will_start_message">Rozmowa zostanie nagrana automatycznie</string>
 +  <string name="auto_call_recording_mic_permission_message">Wymagany jest dostęp do mikrofonu</string>
 +  <string name="auto_call_recording_contacts_permission_message">Wymagany jest dostęp do kontaktów</string>
-+  <string name="auto_call_recording_permissions_message">Wymagany jest mikrofon i kontakty</string>
++  <string name="auto_call_recording_permissions_message">Wymagany jest dostęp do mikrofonu i kontaktów</string>
 +</resources>
 diff --git a/java/com/android/incallui/res/values-de/strings_ext.xml b/java/com/android/incallui/res/values-de/strings_ext.xml
 new file mode 100644

@@ -19,7 +19,7 @@
     <string name="delete">Usuń</string>
     <string name="cancel">Anuluj</string>
     <string name="no_alarms">Brak budzików. Dodasz je przyciskiem +.</string>
-    <string name="alarm_in">Budzik zadzwoni za %1$s</string>
+    <string name="alarm_in">Budzik ustawiony na %1$s</string>
     <string name="hours_minutes">%1$d h %2$d min</string>
     <string name="minutes">%1$d min</string>
     <string name="dismiss">Wyłącz</string>

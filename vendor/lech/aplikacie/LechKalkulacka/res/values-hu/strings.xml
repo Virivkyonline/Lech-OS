@@ -15,7 +15,7 @@
     <string name="err_div_zero">Nullával nem lehet osztani</string>
     <string name="err_domain">Nincs értelmezve</string>
     <string name="err_overflow">Túl nagy szám</string>
-    <string name="err_syntax">Hiányos művelet</string>
+    <string name="err_syntax">Hiányos kifejezés</string>
     <string name="backspace">Karakter törlése</string>
     <string name="clear">Összes törlése</string>
     <string name="plus_minus">Előjel váltása</string>

@@ -275,7 +275,7 @@ index 0000000..8f9ee67
 +    <string name="cross_profile_clipboard_access_allow_export_defaults_summary">Die Zwischenablage wird gemäß den Standardeinstellungen des Systems an den übergeordneten Nutzer und seine weiteren Profile gesendet.</string>
 +    <string name="cross_profile_clipboard_access_disallow_title">Nicht erlaubt</string>
 +    <string name="cross_profile_clipboard_access_disallow_summary">Die Zwischenablage wird nicht mit dem übergeordneten Nutzer und seinen weiteren Profilen geteilt.</string>
-+    <string name="cross_profile_clipboard_access_footer">Mit dieser Einstellung erlauben oder verbieten Sie das Teilen der Zwischenablage mit den anderen Profilen desselben übergeordneten Nutzers, einschließlich ihm selbst. Nach dem Verbot sind neue Inhalte der Zwischenablage zwischen Profilen nicht mehr verfügbar – zum Beispiel zwischen privatem Bereich und übergeordnetem Nutzer oder zwischen privatem Bereich und Arbeitsprofil. Inhalte, die vor der Wahl der strengeren Option geteilt wurden, bleiben verfügbar, bis sich die Zwischenablage ändert.</string>
++    <string name="cross_profile_clipboard_access_footer">Mit dieser Einstellung erlauben oder verbieten Sie das Teilen der Zwischenablage mit den anderen Profilen desselben übergeordneten Nutzers, einschließlich seiner selbst. Nach dem Verbot sind neue Inhalte der Zwischenablage zwischen Profilen nicht mehr verfügbar – zum Beispiel zwischen privatem Bereich und übergeordnetem Nutzer oder zwischen privatem Bereich und Arbeitsprofil. Inhalte, die vor der Wahl der strengeren Option geteilt wurden, bleiben verfügbar, bis sich die Zwischenablage ändert.</string>
 +    <string name="ps_disallow_delayed_locking_title">Sitzung beim Sperren sofort beenden</string>
 +    <string name="ps_disallow_delayed_locking_description">Verhindert das verzögerte Sperren des Speichers beim Anhalten oder Sperren des aktuellen privaten Profils. Das Sperren wirkt dann wie das Beenden der Sitzung eines weiteren Nutzers: Zum Entsperren des Speichers ist eine starke Authentifizierung nötig.</string>
 +    <string name="geocoder_title">Umwandlung von Koordinaten in Adressen</string>
@@ -684,12 +684,12 @@ index 0000000..edff01f
 +    <string name="carrier_settings_override_5g_disabled">Kényszerítve kikapcsolva</string>
 +    <string name="carrier_settings_default_5g_disabled">Kikapcsolva</string>
 +    <string name="carrier_settings_override_wfc_availability">Wi-Fi-hívás elérhetősége</string>
-+    <string name="carrier_settings_override_wfc_availability_description">A szolgáltató beállításaitól és elérhetőségétől függ. A VoLTE / Vo4G lehetőségnek elérhetőre kell lennie állítva.</string>
++    <string name="carrier_settings_override_wfc_availability_description">A szolgáltató beállításaitól és elérhetőségétől függ. A VoLTE / Vo4G lehetőséget elérhetőre kell állítani.</string>
 +    <string name="carrier_settings_override_wfc_availability_on_summary">A roaming közbeni Wi-Fi-hívást is beleértve</string>
 +    <string name="carrier_settings_override_wfc_availability_enabled_not_editable">Elérhető, az állapot nem módosítható</string>
 +    <string name="carrier_settings_override_wfc_availability_enabled_roaming_not_editable">Elérhető, a roaming nem módosítható</string>
 +    <string name="carrier_settings_override_cross_sim">Hívás elérhetősége a másik SIM-en keresztül (tartalék hívás)</string>
-+    <string name="carrier_settings_override_cross_sim_description">Csak két SIM-kártya esetén. Ha ez a SIM roamingban van vagy nincs jele, és a Wi-Fi nem érhető el, a hívások a másik SIM adatkapcsolatán keresztül mehetnek. A Wi-Fi-hívásnak elérhetőre kell lennie állítva.</string>
++    <string name="carrier_settings_override_cross_sim_description">Csak két SIM-kártya esetén. Ha ez a SIM roamingban van vagy nincs jele, és a Wi-Fi nem érhető el, a hívások a másik SIM adatkapcsolatán keresztül mehetnek. A Wi-Fi-hívást elérhetőre kell állítani.</string>
 +    <string name="exploit_protection_title">Támadások elleni védelem</string>
 +    <string name="exploit_protection_summary">Az eszköz és az alkalmazások biztonságának fejlesztései</string>
 +    <string name="cert_transparency_dl_title">Certificate Transparency listák letöltése</string>

@@ -34,7 +34,7 @@
     <string name="select_one">Szerkesztéshez válasszon ki egy fotót.</string>
     <string name="selected" formatted="false">Kijelölve: %d</string>
     <string name="select_all">Összes kijelölése</string>
-    <string name="cancel_selection">Kijelölés törlése</string>
+    <string name="cancel_selection">Kijelölés megszüntetése</string>
     <string name="add_favorite">Hozzáadás a kedvencekhez</string>
     <string name="remove_favorite">Eltávolítás a kedvencek közül</string>
     <string name="restore">Visszaállítás</string>

@@ -42,7 +42,7 @@
     <string name="reset_sub">Reset Wi-Fi i Bluetooth, aplikacji, wymazanie wszystkiego</string>
     <string name="about">Informacje o telefonie</string>
     <string name="about_sub">LECH OS %1$s, model, wersja Androida</string>
-    <string name="developer">Dla programistów</string>
+    <string name="developer">Opcje programisty</string>
     <string name="developer_sub">Debugowanie USB i inne</string>
     <string name="search_system">Szukaj we wszystkich ustawieniach</string>
     <string name="empty_search">Nic nie znaleziono</string>
@@ -88,7 +88,7 @@
     <string name="screen_timeout">Wyłącz ekran po</string>
     <string name="seconds">%1$d sekundach</string>
     <string name="minutes">%1$d minutach</string>
-    <string name="auto_rotate">Autoobracanie</string>
+    <string name="auto_rotate">Automatyczne obracanie</string>
     <string name="font_size">Rozmiar czcionki i wyświetlania</string>
     <string name="font_size_sub">Większa lub mniejsza czcionka</string>
     <string name="more_display">Więcej ustawień wyświetlacza</string>
@@ -98,8 +98,8 @@
     <string name="not_charging">Zasilanie z baterii</string>
     <string name="health">Stan: %1$s</string>
     <string name="health_good">dobry</string>
-    <string name="health_hot">przegrzana</string>
-    <string name="health_bad">zużyta</string>
+    <string name="health_hot">przegrzanie</string>
+    <string name="health_bad">zużycie</string>
     <string name="health_unknown">nieznany</string>
     <string name="cycles">Cykle ładowania: %1$d</string>
     <string name="battery_state">Stan baterii</string>
@@ -120,9 +120,9 @@
     <string name="gplay_sub">Aplikacje bankowe i inne, strefa Google</string>
     <string name="gplay_intro">LECH OS nie zawiera usług Google i niczego do Google nie wysyła. Niektórych aplikacji (na przykład bankowych) nie ma w Sklepie z aplikacjami albo do działania potrzebują usług Google.</string>
     <string name="gplay_zone_title">Strefa Google</string>
-    <string name="gplay_zone_text">Możesz zainstalować oficjalny Google Play jako zwykłe aplikacje bez specjalnych uprawnień w systemie. Nie widzą one danych pozostałych aplikacji i otrzymają tylko te uprawnienia, które im przyznasz. W każdej chwili możesz je usunąć.</string>
+    <string name="gplay_zone_text">Możesz zainstalować oficjalne aplikacje Google Play jako zwykłe aplikacje bez specjalnych uprawnień w systemie. Nie widzą one danych pozostałych aplikacji i otrzymają tylko te uprawnienia, które im przyznasz. W każdej chwili możesz je usunąć.</string>
     <string name="gplay_zone_button">Włącz Strefę Google</string>
-    <string name="gplay_zone_sees">Na następnym ekranie wybierz Zainstaluj. Logowanie na konto Google jest dobrowolne; Sklep Play potrzebuje go do pobierania aplikacji. Przy włączonej strefie Google widzi Twój adres internetowy, podstawowe dane o urządzeniu oraz to, co wyślą mu aplikacje, które z niego korzystają.</string>
+    <string name="gplay_zone_sees">Na następnym ekranie wybierz Zainstaluj. Logowanie na konto Google jest dobrowolne; Sklep Play potrzebuje go do pobierania aplikacji. Gdy strefa Google jest włączona, Google widzi Twój adres IP, podstawowe dane o urządzeniu oraz to, co wyślą mu aplikacje, które z niego korzystają.</string>
     <string name="gplay_state_on">Strefa Google: włączona</string>
     <string name="gplay_state_off">Strefa Google: wyłączona</string>
     <string name="gplay_other_title">Inne źródła</string>

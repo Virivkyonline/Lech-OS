@@ -254,7 +254,7 @@ index 0000000..7aa4190
 +    <string name="install">Telepítés</string>
 +
 +    <string name="notif_channel_bg_activity_start">Képernyő megjelenítésének kérése</string>
-+    <string name="notif_bg_activity_start">A(z) %s képernyőt szeretne megjeleníteni. Koppintson az engedélyezéshez</string>
++    <string name="notif_bg_activity_start">A(z) %s alkalmazás egy képernyőt szeretne megjeleníteni. Koppintson az engedélyezéshez.</string>
 +
 +    <string name="notif_gmscore_missing_nearby_devices_perm_generic">A Play-szolgáltatásoknak „Közeli eszközök” engedély kell</string>
 +
@@ -503,10 +503,10 @@ index 0000000..fe956aa
 +
 +    <string name="optional_deps_category">Opcjonalne dodatki</string>
 +
-+    <string name="app_dep_missing_summary">Nie jest zainstalowana, kliknij, aby otworzyć Sklep Play</string>
-+    <string name="app_dep_missing_summary_no_play_store">Nie jest zainstalowana</string>
-+    <string name="app_dep_installed">Zainstalowana, kliknij, aby otworzyć informacje o aplikacji</string>
-+    <string name="app_dep_disabled">Wyłączona, kliknij, aby otworzyć informacje o aplikacji</string>
++    <string name="app_dep_missing_summary">Nie zainstalowano – kliknij, aby otworzyć Sklep Play</string>
++    <string name="app_dep_missing_summary_no_play_store">Nie zainstalowano</string>
++    <string name="app_dep_installed">Zainstalowano – kliknij, aby otworzyć informacje o aplikacji</string>
++    <string name="app_dep_disabled">Wyłączono – kliknij, aby otworzyć informacje o aplikacji</string>
 +
 +    <string name="google_maps_app">Mapy Google</string>
 +    <string name="speech_services_app">Rozpoznawanie i synteza mowy</string>

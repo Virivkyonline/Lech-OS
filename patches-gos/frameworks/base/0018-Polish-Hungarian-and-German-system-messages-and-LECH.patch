@@ -33,7 +33,7 @@ index 8c4243f..b7fc0d6 100644
      private static final String[][] SYSTEM_PARTS = {
 -        {"com.android.settings", "Nastavenia systému", "System settings", "Nastavení systému"},
 -        {"com.android.documentsui", "Výber súborov", "File picker", "Výběr souborů"},
--        {"app.grapheneos.pdfviewer", "Zobrazovač PDF", "PDF renderer", "Zobrazovač PDF"},
+-        {"app.grapheneos.pdfviewer", "Zobrazovač PDF", "PDF renderer", "Prohlížeč PDF"},
 -        {"com.android.launcher3", "Plocha", "Home screen", "Plocha"},
 -        {"org.fdroid.fdroid", "Obchod aplikácií", "App store", "Obchod s aplikacemi"},
 -        {"app.organicmaps", "Mapy", "Maps", "Mapy"},
@@ -42,7 +42,7 @@ index 8c4243f..b7fc0d6 100644
 +            "Rendszerbeállítások", "Systemeinstellungen"},
 +        {"com.android.documentsui", "File picker", "Výber súborov", "Výběr souborů", "Wybór plików", "Fájlválasztó",
 +            "Dateiauswahl"},
-+        {"app.grapheneos.pdfviewer", "PDF renderer", "Zobrazovač PDF", "Zobrazovač PDF", "Podgląd PDF",
++        {"app.grapheneos.pdfviewer", "PDF renderer", "Zobrazovač PDF", "Prohlížeč PDF", "Podgląd PDF",
 +            "PDF-megjelenítő", "PDF-Anzeige"},
 +        {"com.android.launcher3", "Home screen", "Plocha", "Plocha", "Ekran główny", "Kezdőképernyő",
 +            "Startbildschirm"},

@@ -26,7 +26,7 @@
     <string name="storage_sub">Felhasznált: %1$d %%, szabad: %2$s</string>
     <string name="battery">Akkumulátor</string>
     <string name="battery_sub">%1$d %% · %2$s</string>
-    <string name="battery_charging">töltés</string>
+    <string name="battery_charging">töltődik</string>
     <string name="battery_not_charging">állapot, energiatakarékos mód</string>
     <string name="security">Biztonság és adatvédelem</string>
     <string name="security_sub">Alkalmazások biztonsága, eszközzár, engedélyek</string>

@@ -59,7 +59,7 @@
     <string name="file_path">Speicherort</string>
     <string name="file_size">Größe</string>
     <string name="file_date">Geändert</string>
-    <string name="recent">Zuletzt</string>
+    <string name="recent">Zuletzt verwendet</string>
     <string name="dir_documents">Dokumente</string>
     <string name="dir_download">Downloads</string>
     <string name="dir_dcim">Fotos</string>
@@ -67,7 +67,7 @@
     <string name="dir_movies">Videos</string>
     <string name="dir_music">Musik</string>
     <string name="dir_ringtones">Klingeltöne</string>
-    <string name="dir_alarms">Wecker</string>
+    <string name="dir_alarms">Weckertöne</string>
     <string name="dir_notifications">Benachrichtigungen</string>
     <string name="dir_recordings">Aufnahmen</string>
     <string name="dir_podcasts">Podcasts</string>
