@@ -668,6 +668,11 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    **4. 12. 14:47: ostré kľúče vytvorené** (vlastník, `vytvor-ostre.sh`): USB „EPOPTAVKA“ (1,9 GB, nový) →
    `lech-os-ostre-kluce/` (21 súborov, zašifrované), verejné časti `~/lech-keys/ostre-verejne`, odtlačok AVB
    6ff918c0886f4510…; v RAM nič neostalo. **Chýba záloha na druhý USB.** Prvé ostré vydanie: **0.7.0**.
+   **4. 12. 14:51–16:00: ostré vydanie 0.7.0 zostavené** (`17-ostre-vydanie.sh 0.7.0`, služba `lech-ostre-0-7-0`,
+   ~1 h 10 min): `/mnt/zalohy/lech-ostre/0.7.0/` – `lech-tokay-ota-0.7.0.zip` (1,7 GB, sha256 54f4b0f3…),
+   `lech-tokay-img.zip` (4,4 GB, sha256 b3e4f413…), `signed-target_files.zip`; kontroly AVB a `otacert` prešli,
+   v `/dev/shm` nič neostalo. Obsahuje aj Updater 0002 (hlásenie po „Skontrolovať aktualizácie“).
+   Ďalej: prechod telefónu (body 3–6 nižšie), potom `zverejni.sh 0.7.0`.
    Postup prechodu telefónu (vymaže dáta): 1. USB + `vytvor-ostre.sh`, záloha na druhý USB; 2. `17-ostre-vydanie.sh`;
    3. v telefóne Pre vývojárov → Odomknutie OEM zapnuté; 4. `gos.sh 11-pixel.sh odomknut`;
    5. `LECH_PIXEL_FULL_DIR=/mnt/zalohy/lech-ostre/<v> gos.sh 11-pixel.sh nahrat-uplne`;
