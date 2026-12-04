@@ -617,6 +617,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    ak relácia `claude` beží, pripojí sa k nej, inak spustí Claude Code v `~/Lech-OS`. Odpojiť bez ukončenia:
    Ctrl+b potom d (alebo zavrieť Termius). Veľkosť okna sa riadi zariadením, ktoré písalo naposledy. Prvý presun
    tohto rozhovoru: v Claude `/exit`, potom `cl --pokracuj` (pokračuje posledný rozhovor spustený v `~`).
+   **4. 12. 10:49: zostava 0.6.22-dev hotová** (`--ulohy 8`, dokončenie 13 min po páde na pamäť; opravené
+   preklady pl/hu/de/cs). OTA `lech-tokay-ota-0.6.22-dev.zip` (1646 MB), podpis AVB overený skriptom. Čaká na
+   aktualizáciu telefónu (`gos.sh 11-pixel.sh aktualizovat`).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
