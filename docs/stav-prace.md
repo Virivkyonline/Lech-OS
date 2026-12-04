@@ -554,6 +554,12 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    9 h 07 min, **Errors: 0**, teplota procesora 57 °C (najviac 68 °C). Pamäte sú pri základnej rýchlosti
    v poriadku. Secure Boot je od 3. 12. večera dočasne vypnutý (memtest nemá podpis). Ďalej: zapnúť EXPO 1
    (6000 MT/s), druhý memtest; pri chybách nechať EXPO vypnuté. Po testoch Secure Boot znova zapnúť.
+   **4. 12. dopoludnia: druhý memtest po zapnutí EXPO 1 PREŠIEL** – 2 celé prechody, 2 h 01 min, **Errors: 0**,
+   teplota 63 °C (najviac 69 °C). Že pamäte naozaj bežia na 6000 MT/s, treba ešte potvrdiť v Ubuntu
+   (`sudo dmidecode -t memory | grep -i speed`) – obrazovka memtestu rýchlosť neukazuje. EXPO ostáva zapnuté;
+   ak by zostavy padali náhodnými chybami, prvé podozrenie je EXPO. **Secure Boot treba znova zapnúť**
+   (BIOS → Boot → Secure Boot → Enabled). Rozhodnutie vlastníka: prihlásenie SSH kľúčom riešiť až vtedy,
+   keď bude server dostupný zvonku (teraz nie je).
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
    `~/Lech-OS` (vetva `claude/lech-os-vision-tudkiw`, Claude Code sa spúšťa v ňom). UFW zapnutý aj pri štarte
    (prichádzajúce zakázané, odchádzajúce povolené; SSH na serveri nebeží, žiadne výnimky). Pozor: príkazy so
