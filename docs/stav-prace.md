@@ -567,6 +567,9 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    Docker** (`sudo bash ~/Lech-OS/tools/server/03-docker.sh`: oficiálny repozitár Docker s overeným odtlačkom
    kľúča `9DC8…CD88`, Compose; zverejnené porty kontajnerov len na 127.0.0.1, lebo Docker obchádza UFW).
    Používateľ zatiaľ nie je v skupine `docker` (tá = práva root) – príkazy cez `sudo docker`.
+   **4. 12.: Docker nainštalovaný** (vlastník, `DOCKER-OK`). Ďalej: **Portainer CE** (`tools/server/compose/
+   portainer/compose.yaml`, obraz `portainer/portainer-ce:lts`, len `https://localhost:9443` na serveri; účet
+   správcu treba vytvoriť do 5 min od štartu, inak `sudo docker restart portainer`).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do

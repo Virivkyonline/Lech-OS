@@ -1,0 +1,16 @@
+# Portainer CE (Docker management UI) for lech-server.
+# Bound to 127.0.0.1 only: open https://localhost:9443 in Firefox on the server itself.
+# Start: sudo docker compose -f ~/Lech-OS/tools/server/compose/portainer/compose.yaml up -d
+name: portainer
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+volumes:
+  portainer_data:
