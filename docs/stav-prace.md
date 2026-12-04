@@ -639,6 +639,15 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    - **4. 12. 11:48: nastavené a overené** (vlastník cez Termius): `Linger=yes`, spánok zamaskovaný,
      `claude-tmux.service` enabled + active, tmux relácia `claude` beží, v nej Claude Code 2.1.336 s `/rc active`
      (Remote Control zapnutý). Neoverené: štart po reštarte bez prihlásenia, nastavenie AC BACK v BIOS-e.
+   **4. 12. 12:27: odovzdanie práce – ďalej sa pokračuje v relácii `lech-server` (Remote Control z aplikácie
+   Claude v telefóne), nie v cloudovej relácii.** Po reštarte servera sa `claude-tmux.service` spustil sám
+   (overené cez Termius: `active`, tmux `claude` vytvorený 12:25:40) a relácia odpovedá z telefónu. Tailscale
+   na telefóne kolidoval so súkromným serverom DNS – pomáha vypnúť „Use Tailscale DNS“ v aplikácii Tailscale.
+   Termius: host „LECH server“ = `100.98.70.24`, používateľ `stanislav`, kľúč `mobil-termius` (v Termiuse je aj
+   iný server vlastníka „Lech GPS server“ – nepliesť). Otvorené z cloudovej relácie: jazyky pl/hu/de sú
+   strojový preklad a v telefóne neskúšané (aj čeština); ostrá zostava `user` + ostré kľúče mimo servera;
+   server aktualizácií (OTA z hostingu); druhá kópia zálohy kľúčov na inom USB; UPS cez USB; na počítači
+   `DESKTOP-87QGCGN` sú v `~/lech-keys` cudzie kľúče (nezostavovať tam).
    **4. 12.: Telefón: LECH OS 0.6.22-dev** (OTA zo servera, slot _a, yellow = zamknutý s kľúčom LECH OS, štart
    dokončený; overené cez adb). V nej opravené preklady pl/hu/de/cs. **Ďalšia zostava 0.6.23-dev.**
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
