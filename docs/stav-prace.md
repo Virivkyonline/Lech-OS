@@ -589,6 +589,8 @@ Súčasná línia `~/aosp` (0.5.x) ostáva, kým prechod neprejde; nový strom j
    `tools/server/06-code-server.sh`, 4.146.0, SHA-256 z GitHub overený; len `http://localhost:8080`, heslo
    v `~/.config/code-server/config.yaml`). Sprístupnenie cez Tailscale = plný prístup k serveru ako SSH → až
    na rozhodnutie vlastníka.
+   **4. 12.: code-server beží** (`CODE-SERVER-OK`, `code-server@stanislav`). Vlastník chce neskôr návod na
+   prístup z notebooku (Tailscale; vtedy rozhodnúť aj o SSH).
    **Kľúče `~/lech-keys` sú na serveri** (záloha na USB, šifrovaná, overená); pred tým, než bude server dostupný
    zvonku (Nginx Proxy Manager s otvoreným portom, SSH), ich zo servera zmazať a pri podpisovaní rozbaliť z USB.
    **3. 12. večer: kroky 1 a 2 hotové.** `gh` nainštalovaný a prihlásený (HTTPS), projekt naklonovaný do
